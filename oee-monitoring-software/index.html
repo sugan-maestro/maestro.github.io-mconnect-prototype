@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>OEE Monitoring Software | OEE Tracking System | M-Connect</title>
+<meta name="description" content="M-Connect OEE monitoring software tracks availability, performance and quality live on every machine. See a worked shift example and try the OEE calculator.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+/* ---- OEE page additions ---- */
+.formula{margin-top:28px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;font:700 22px/30px Montserrat,sans-serif;color:var(--ink)}
+.formula span{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1.5px solid var(--or);border-radius:999px;background:#fff}
+.formula span.res{background:var(--navy);border-color:var(--navy);color:#fff}
+.formula i{font-style:normal;color:var(--ort)}
+.wex{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:32px;align-items:start;margin-top:40px}
+.wex .top{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.wres{margin-top:20px;background:var(--navy);border-radius:12px;padding:20px 24px;color:#fff}
+.wres b{display:block;font:700 40px/44px Montserrat,sans-serif}
+.wres span{font-size:15px;line-height:24px;color:#DCE3F2}
+.calc{background:var(--panel);border:1px solid var(--bd);border-radius:12px;padding:28px}
+.calc .ins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 20px}
+.calc .fld input[type=number]{width:100%;min-height:48px;border:1px solid #BFC3C7;border-radius:12px;padding:10px 14px;font:600 18px/24px Montserrat,sans-serif;color:var(--ink);background:#fff}
+.calc .fld input:focus{outline:2px solid var(--navy);outline-offset:1px;border-color:var(--navy)}
+.calc .fld input[aria-invalid=true]{border-color:var(--ort)}
+.couts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:24px}
+.cout{background:#fff;border:1px solid var(--bd);border-radius:12px;padding:14px 16px}
+.cout .k{font:600 11.5px/1.3 Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mu)}
+.cout output{display:block;font:700 26px/34px Montserrat,sans-serif;color:var(--ink);margin-top:4px}
+.cout .w{font-size:13px;line-height:20px;color:var(--mu)}
+.cout.oee{grid-column:1/-1;background:var(--navy);border-color:var(--navy)}
+.cout.oee .k,.cout.oee .w{color:#DCE3F2}
+.cout.oee output{color:#fff;font-size:40px;line-height:44px}
+.cmsg{margin-top:14px;font-size:15px;line-height:24px;color:var(--ort);min-height:24px}
+@media (max-width:900px){.wex{grid-template-columns:minmax(0,1fr)}.calc{padding:20px}.calc .ins{grid-template-columns:minmax(0,1fr)}.couts{grid-template-columns:minmax(0,1fr)}.formula{font-size:18px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- Release B menu (final): Product, Solutions, Customers, Resources, About, Contact, phone, one orange button -->
+<header class="hdr" id="hdr">
+<div class="wrap">
+  <a class="logo" href="../" aria-label="M-Connect home"><img src="../assets/img/mconnect-navy.png" alt="M-Connect Industrial IoT" width="192" height="28"></a>
+  <ul class="menu" id="menu" aria-label="Main">
+    <li><button class="dt" type="button" aria-haspopup="true">Product <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+      <div class="dd"><ul>
+        <li><a href="../how-it-works/">How it works<small>Direct or through a gateway</small></a></li>
+        <li><a href="../plant-hub/">Plant Hub<small>The on-premises server</small></a></li>
+        <li><a href="../manufacturing-monitoring-software/">Software platform<small>What your team sees and does</small></a></li>
+        <li><a href="../industrial-iot-gateways/">Gateways<small>Four models, one for each machine</small></a></li>
+      </ul></div></li>
+    <li><button class="dt cur" type="button" aria-haspopup="true">Solutions <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+      <div class="dd"><ul>
+        <li><a href="../oee-monitoring-software/">OEE monitoring</a></li>
+        <li><a href="../production-monitoring-software/">Production monitoring</a></li>
+        <li><a href="../manufacturing-execution-system/">MES</a></li>
+      </ul></div></li>
+    <li><a href="../case-studies/">Customers</a></li>
+    <li><button class="dt" type="button" aria-haspopup="true">Resources <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+      <div class="dd"><ul>
+        <li><a href="../blogs/">Blog</a></li>
+        <li><a href="../blogs/#m-connect-4-1">Product updates</a></li>
+        <li><a href="../faq/">FAQ</a></li>
+        <li><a href="#brochure-pdf-to-add">Brochure (PDF)</a></li>
+      </ul></div></li>
+    <li><a href="../about/">About</a></li>
+    <li><a href="../contact/">Contact</a></li>
+  </ul>
+  <div class="hdr-r">
+    <a class="tel" href="tel:+919788817888" aria-label="Call +91 97888 17888"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg><span>+91 97888 17888</span></a>
+    <a class="btn btn-p" href="../request-demo/" style="min-height:44px;padding:0 20px">Request a demo</a>
+    <a class="maestro" href="https://themaestro.in" aria-label="Maestro Technology Services"><img src="../assets/img/maestro.png" alt="Maestro" width="100" height="24"></a>
+  </div>
+  <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+</div>
+</header>
+
+<main id="main">
+<!-- HERO -->
+<section class="hero" aria-labelledby="h1">
+<div class="wrap">
+  <nav class="crumb" aria-label="Breadcrumb"><a href="../">Home</a> / OEE monitoring software</nav>
+  <div class="hero-g">
+    <div>
+      <p class="eb">OEE monitoring</p>
+      <h1 id="h1">OEE Monitoring Software for Real-Time Equipment Performance</h1>
+      <p class="accent">See which of the three is costing you, and on which shift.</p>
+      <p class="lead">OEE measures how much of your planned production time turns into good parts. M-Connect works it out live from machine signals, availability × performance × quality, for every machine on the floor.</p>
+      <div class="ctas">
+        <a class="btn btn-p" href="../request-demo/">Request a demo <span aria-hidden="true">→</span></a>
+        <a class="btn btn-wa" href="https://wa.me/917448295779"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>WhatsApp us</a>
+      </div>
+    </div>
+    <figure class="frame" style="margin:0">
+      <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
+      <img src="../assets/img/oee-screen.webp" width="1382" height="540" alt="M-Connect OEE report screen showing availability, performance, quality and OEE for each machine">
+      <figcaption class="cap"><span>M-Connect OEE report</span><span class="tag">Demo data</span></figcaption>
+    </figure>
+  </div>
+  <div class="hero-pad"></div>
+</div>
+</section>
+
+<!-- 1 A x P x Q -->
+<section class="sec" aria-labelledby="s1">
+<div class="wrap">
+  <div class="shead fi">
+    <p class="eb">What OEE is</p>
+    <h2 id="s1">Three factors, multiplied.</h2>
+    <div class="rule" aria-hidden="true"></div>
+    <p class="lead measure">Availability asks: was the machine running when it should have been? Performance asks: did it run at the right speed? Quality asks: were the parts good? OEE multiplies the three.</p>
+  </div>
+  <p class="formula fi" aria-label="OEE equals availability times performance times quality"><span>Availability</span><i aria-hidden="true">×</i><span>Performance</span><i aria-hidden="true">×</i><span>Quality</span><i aria-hidden="true">=</i><span class="res">OEE</span></p>
+  <div class="tblw fi">
+    <table class="lt">
+      <caption class="sr">The three OEE factors, how each is worked out, how M-Connect captures it, and the losses that pull it down</caption>
+      <thead><tr><th scope="col">Factor</th><th scope="col">How it is worked out</th><th scope="col">How M-Connect captures it</th><th scope="col">What pulls it down</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Availability<span>Was it running when planned?</span></th>
+          <td data-l="How it is worked out">Running time ÷ planned production time</td>
+          <td data-l="How M-Connect captures it">The machine’s run, idle, stop and alarm signals are read all the time, so every stop is timed automatically. The operator picks a reason at the machine. An optional interlock stops a restart until a reason is picked.</td>
+          <td data-l="What pulls it down">Breakdowns, setup and changeover, tool change, waiting for material, operator away from the machine.</td></tr>
+        <tr><th scope="row">Performance<span>Did it run at the right speed?</span></th>
+          <td data-l="How it is worked out">(Ideal cycle time × total parts) ÷ running time</td>
+          <td data-l="How M-Connect captures it">Part counts and cycle times are captured part by part and compared with the ideal cycle time set for that machine or job.</td>
+          <td data-l="What pulls it down">Slow cycles, running below rated speed, short stops too brief to log as downtime.</td></tr>
+        <tr><th scope="row">Quality<span>Were the parts good?</span></th>
+          <td data-l="How it is worked out">Good parts ÷ total parts</td>
+          <td data-l="How M-Connect captures it">Reject and rework counts are entered against the running job, or taken from quality checksheets and inspection data.</td>
+          <td data-l="What pulls it down">Rejects, rework, first-off scrap after a changeover.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="point fi"><b class="mont">Why multiply?</b> A machine at 90% on all three is at 72.9% OEE, not 90%. Plants that only track downtime think they are doing better than they are.</p>
+</div>
+</section>
+
+<!-- 2 WORKED EXAMPLE -->
+<section class="sec cv" aria-labelledby="s2">
+<div class="wrap">
+  <div class="shead fi">
+    <p class="eb">A worked example</p>
+    <h2 id="s2">One shift, worked out by hand.</h2>
+    <div class="rule" aria-hidden="true"></div>
+    <p class="lead measure">One machine, one shift. Here is how the five numbers M-Connect collects turn into an OEE figure.</p>
+  </div>
+  <div class="wex fi">
+    <div class="kf">
+      <div class="top"><p class="eb" style="margin:0">The shift</p><span class="badge line">Illustrative</span></div>
+      <dl>
+        <div><dt>Planned production time</dt><dd>480 minutes</dd></div>
+        <div><dt>Running time</dt><dd>420 minutes</dd></div>
+        <div><dt>Ideal cycle time</dt><dd>2 minutes per part</dd></div>
+        <div><dt>Total parts made</dt><dd>190</dd></div>
+        <div><dt>Good parts</dt><dd>180</dd></div>
+      </dl>
+    </div>
+    <div>
+      <div class="tblw" style="margin-top:0">
+        <table class="lt">
+          <caption class="sr">Working out availability, performance, quality and OEE for the example shift</caption>
+          <thead><tr><th scope="col">Factor</th><th scope="col">Working</th><th scope="col">Result</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Availability</th><td data-l="Working">420 ÷ 480</td><td data-l="Result"><b>87.5%</b></td></tr>
+            <tr><th scope="row">Performance</th><td data-l="Working">(2 × 190) ÷ 420 = 380 ÷ 420</td><td data-l="Result"><b>90.5%</b></td></tr>
+            <tr><th scope="row">Quality</th><td data-l="Working">180 ÷ 190</td><td data-l="Result"><b>94.7%</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="wres"><b>75.0% OEE</b><span>87.5% × 90.5% × 94.7%. The machine lost 60 minutes to stops, ran a little slow, and made 10 rejects. Each loss is small; together they cost a quarter of the shift.</span></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- 3 CALCULATOR -->
+<section class="sec" aria-labelledby="s3">
+<div class="wrap size-g">
+  <div class="fi">
+    <p class="eb">OEE calculator</p>
+    <h2 id="s3">Work out OEE for one of your shifts.</h2>
+    <div class="rule" aria-hidden="true"></div>
+    <p class="lead">Put in the numbers from one machine for one shift. The calculator starts with the worked example above.</p>
+    <div class="facts">
+      <div class="fact"><span class="n">1</span><span><b>Planned minutes.</b> Shift length minus planned breaks.</span></div>
+      <div class="fact"><span class="n">2</span><span><b>Running minutes.</b> Time the machine was actually running.</span></div>
+      <div class="fact"><span class="n">3</span><span><b>Ideal cycle time.</b> The fastest the machine should make one part, in minutes.</span></div>
+      <div class="fact"><span class="n">4</span><span><b>Parts.</b> Everything made, and how many of those were good.</span></div>
+    </div>
+    <p class="note">M-Connect collects these numbers from the machine for you, every shift, for every machine.</p>
+  </div>
+  <form class="calc fi" id="oeeCalc" aria-labelledby="calcT" onsubmit="return false" novalidate>
+    <p class="mont" id="calcT" style="font-weight:600;font-size:18px;line-height:26px;margin-bottom:18px">OEE for one shift</p>
+    <div class="ins">
+      <div class="fld"><label for="cPl">Planned minutes</label><input type="number" id="cPl" min="0" step="any" inputmode="decimal" value="480"></div>
+      <div class="fld"><label for="cRun">Running minutes</label><input type="number" id="cRun" min="0" step="any" inputmode="decimal" value="420"></div>
+      <div class="fld"><label for="cIc">Ideal cycle time <span class="opt">minutes per part</span></label><input type="number" id="cIc" min="0" step="any" inputmode="decimal" value="2"></div>
+      <div class="fld"><label for="cTot">Total parts</label><input type="number" id="cTot" min="0" step="1" inputmode="numeric" value="190"></div>
+      <div class="fld"><label for="cGood">Good parts</label><input type="number" id="cGood" min="0" step="1" inputmode="numeric" value="180"></div>
+    </div>
+    <div class="couts" aria-live="polite" aria-atomic="true">
+      <div class="cout"><span class="k">Availability</span><output id="oA" for="cRun cPl">87.5%</output><span class="w" id="wA">420 ÷ 480</span></div>
+      <div class="cout"><span class="k">Performance</span><output id="oP" for="cIc cTot cRun">90.5%</output><span class="w" id="wP">(2 × 190) ÷ 420</span></div>
+      <div class="cout"><span class="k">Quality</span><output id="oQ" for="cGood cTot">94.7%</output><span class="w" id="wQ">180 ÷ 190</span></div>
+      <div class="cout oee"><span class="k">OEE</span><output id="oO">75.0%</output><span class="w" id="wO">87.5% × 90.5% × 94.7%</span></div>
+    </div>
+    <p class="cmsg" id="cMsg" role="status"></p>
+    <div class="cact">
+      <button class="btn btn-s" type="button" id="cEx">Back to the worked example</button>
+    </div>
+    <p class="note">A guide for one machine and one shift. Results are rounded to one decimal place.</p>
+  </form>
+</div>
+</section>
+
+<!-- 4 DASHBOARD -->
+<section class="sec cv" aria-labelledby="s4">
+<div class="wrap">
+  <div class="shead fi">
+    <p class="eb">What you see</p>
+    <h2 id="s4">What you see on the OEE screens.</h2>
+    <div class="rule" aria-hidden="true"></div>
+    <p class="lead measure">The numbers above, worked out for you on every machine, with the losses behind each one.</p>
+  </div>
+  <div class="grid4 fi">
+    <div class="fcard"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18a8 8 0 1 1 16 0"/><path d="m12 18 4-6"/><path d="M8 18h8"/></svg><h3>Live OEE</h3></div><p>Availability, performance and quality in one view. Compare machines and shifts while the shift is still running.</p></div>
+    <div class="fcard"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><h3>Downtime tracking</h3></div><p>Every stop is timed automatically. See which machines stop most, for how long, and why.</p></div>
+    <div class="fcard"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V4M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-6"/></svg><h3>Speed losses</h3></div><p>Slow cycles and short stops, measured against the ideal cycle time for each job.</p></div>
+    <div class="fcard"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg><h3>Shift-wise reports</h3></div><p>OEE by shift, operator, machine, product and period, to track improvement week by week.</p></div>
+  </div>
+</div>
+</section>
+
+<!-- 5 WHERE TO LOOK -->
+<section class="sec" aria-labelledby="s5">
+<div class="wrap">
+  <div class="shead fi">
+    <p class="eb">Where to look first</p>
+    <h2 id="s5">The lowest factor tells you where to look.</h2>
+    <div class="rule" aria-hidden="true"></div>
+    <p class="lead measure">Downtime alone is not the whole story. A machine can run all shift and still lose output to slow cycles or rejects. That is why all three are measured together.</p>
+  </div>
+  <div class="grid3 fi">
+    <div class="qa"><h3>Availability is low</h3><p>Look at breakdowns, changeovers and material waits. The downtime reasons show which stops cost the most.</p></div>
+    <div class="qa"><h3>Performance is low</h3><p>Look at short stops, slow cycles, how the job is being run, and bottlenecks feeding the machine.</p></div>
+    <div class="qa"><h3>Quality is low</h3><p>Trace rejects back to the machine, shift and order that made them, and fix the cause at the source.</p></div>
+  </div>
+  <p class="point fi"><b class="mont">Get the reasons right first.</b> OEE only helps once the downtime reasons on the operator’s screen are the reasons your supervisors actually use. Our engineers set those up with your team on the shop floor.</p>
+</div>
+</section>
+
+<!-- 6 MACHINES + RELATED -->
+<section class="sec cv" aria-labelledby="s6">
+<div class="wrap">
+  <div class="shead fi">
+    <p class="eb">Your machines</p>
+    <h2 id="s6">Works with the machines you already own.</h2>
+    <div class="rule" aria-hidden="true"></div>
+    <p class="lead measure">CNC, welding, stamping, injection moulding and conventional machines, old and new, with no changes to the machine’s controller. Compatible machines connect directly to Plant Hub over your network; others connect through an M-Connect gateway.</p>
+  </div>
+  <div class="grid3 fi">
+    <a class="lcard" href="../manufacturing-monitoring-software/"><p class="eb" style="margin:0">Software platform</p><h3>Everything M-Connect shows your team</h3><p>OEE is one part of it. See the dashboards, reports and mobile app.</p><span class="more">Explore the software <span aria-hidden="true">→</span></span></a>
+    <a class="lcard" href="../how-it-works/"><p class="eb" style="margin:0">How it works</p><h3>Direct or through a gateway?</h3><p>Check how each of your machines would connect, in four questions.</p><span class="more">See how it works <span aria-hidden="true">→</span></span></a>
+    <a class="lcard" href="../case-studies/welding-machine-digital-monitoring/"><p class="eb" style="margin:0">Case study</p><h3>Bull Machines</h3><p>How a fabrication shop replaced estimated welding utilisation with measured arc-on and idle time.</p><span class="more">Read the story <span aria-hidden="true">→</span></span></a>
+  </div>
+  <p style="margin-top:24px">Also see <a class="tlink" href="../production-monitoring-software/">production monitoring</a> for plan versus actual, and <a class="tlink" href="../manufacturing-execution-system/">MES</a> for work orders.</p>
+</div>
+</section>
+
+<!-- 7 FAQ -->
+<section class="sec" aria-labelledby="s7">
+<div class="wrap">
+  <div class="shead fi">
+    <p class="eb">Common questions</p>
+    <h2 id="s7">OEE questions we hear most.</h2>
+    <div class="rule" aria-hidden="true"></div>
+  </div>
+  <div class="faq fi">
+    <details><summary>What is a good OEE score?</summary><div class="a"><p>World-class OEE is commonly put at 85% or more. More useful than any benchmark is your own number, shift by shift, and which of the three factors is pulling it down.</p></div></details>
+    <details><summary>Can M-Connect show OEE by shift or machine?</summary><div class="a"><p>Yes. OEE is worked out per machine, shift, operator, product and time period, so you can compare them and see what the best shifts do differently.</p></div></details>
+    <details><summary>Does it count short stops and slow running?</summary><div class="a"><p>Yes, through performance. Short stops and slow cycles show up when the actual cycle time is compared with the ideal cycle time. Machines that need deeper speed data can be connected at the controller or with extra sensors.</p></div></details>
+    <details><summary>How soon will we see OEE improve?</summary><div class="a"><p>The first week usually goes on getting the downtime reasons right. After that, the pattern shows quickly: often the same few machines and the same few shifts. Many plants see a measurable change within 2 to 4 weeks. <span class="tbc">To confirm</span></p></div></details>
+    <details><summary>Will it work on older machines?</summary><div class="a"><p>Yes. Machines without a supported machine language connect through an M-Connect gateway, with no changes to the controller. A free machine survey confirms the route for each machine. <a href="../how-it-works/">How it works</a></p></div></details>
+  </div>
+</div>
+</section>
+</main>
+
+<section class="band on-navy " aria-labelledby="sb">
+<div class="wrap">
+  <div>
+    <p class="eb">Request a demo</p>
+    <h2 id="sb">See OEE worked out live on machines like yours.</h2>
+    <p>We’ll show you M-Connect calculating availability, performance and quality from real machine signals, shift by shift.</p>
+    <div class="ctas">
+      <a class="btn btn-p" href="../request-demo/">Request a demo <span aria-hidden="true">→</span></a>
+      <a class="btn btn-wa" href="https://wa.me/917448295779"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>WhatsApp us</a>
+    </div>
+  </div>
+  <div class="reach">
+    <span class="k">CALL</span><a href="tel:+919788817888">+91 97888 17888</a>
+    <span class="k">EMAIL</span><a href="mailto:sales@themaestro.in">sales@themaestro.in</a>
+    <span class="k">HOURS</span>Mon–Sat, 9 AM–6 PM IST
+  </div>
+</div>
+</section>
+
+<footer class="ftr">
+<div class="wrap">
+  <div class="fg">
+    <div>
+      <img src="../assets/img/mconnect-white.png" alt="M-Connect Industrial IoT" width="192" height="28" style="height:28px;width:auto">
+      <div class="lockup" aria-label="Connect, Monitor, Improve"><span>CONNECT</span><span class="m">MONITOR</span><span>IMPROVE</span></div>
+      <div class="stats"><div><b>900+</b><span>projects completed</span></div><div><b>14+</b><span>years in software &amp; IIoT</span></div><div><b>12+</b><span>countries served</span></div></div>
+      <div class="apps"><a href="https://play.google.com/store/apps/details?id=com.maestro.mconnect">Get it on Google Play</a><a href="https://apps.apple.com/in/app/mconnecti4/id6769354511">Download on the App Store</a></div>
+    </div>
+    <div><p class="fh">PRODUCT</p><ul>
+      <li><a href="../how-it-works/">How it works</a></li><li><a href="../plant-hub/">Plant Hub</a></li>
+      <li><a href="../manufacturing-monitoring-software/">Software platform</a></li><li><a href="../industrial-iot-gateways/">Gateways</a></li></ul></div>
+    <div><p class="fh">SOLUTIONS</p><ul>
+      <li><a href="../oee-monitoring-software/">OEE monitoring</a></li><li><a href="../production-monitoring-software/">Production monitoring</a></li>
+      <li><a href="../manufacturing-execution-system/">MES</a></li><li><a href="../case-studies/">Case studies</a></li></ul></div>
+    <div><p class="fh">RESOURCES</p><ul>
+      <li><a href="../blogs/">Blog</a></li><li><a href="../blogs/#m-connect-4-1">Product updates</a></li>
+      <li><a href="../faq/">FAQ</a></li><li><a href="#brochure-pdf-to-add">Brochure (PDF)</a></li></ul></div>
+    <div><p class="fh">CONTACT</p>
+      <p>Maestro Technology Services Pvt. Ltd.<br>Site No. 4, Maestro Building, SP Garden,<br>Sathy Road, Vilankurichi, Coimbatore 641035</p>
+      <p style="margin-top:10px"><a href="tel:+919788817888">+91 97888 17888</a> · <a href="https://wa.me/917448295779">WhatsApp</a><br><a href="mailto:sales@themaestro.in">sales@themaestro.in</a><br>Mon–Sat, 9 AM–6 PM IST</p>
+      <div class="qr"><div class="box" aria-hidden="true">QR to the demo page</div><span class="small">Scan to book a demo</span></div>
+    </div>
+  </div>
+  <div class="fbar">
+    <span>© 2026 Maestro Technology Services Pvt. Ltd.</span>
+    <a class="maestro" href="https://themaestro.in" aria-label="Maestro Technology Services website"><img src="../assets/img/maestro.png" alt="Maestro" width="100" height="24"></a>
+    <a href="../privacy-policy/">Privacy</a><a href="../terms/">Terms</a>
+    <span class="soc">
+      <a href="https://www.linkedin.com/company/maestrotech" aria-label="Maestro on LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.2c0-1.24-.02-2.84-1.73-2.84-1.73 0-2 1.35-2 2.75V21h-4z"/></svg></a>
+      <a href="https://www.youtube.com/user/TheMaestrotechnology" aria-label="Maestro on YouTube"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.1V8.9l5.8 3.1z"/></svg></a>
+      <a href="https://www.instagram.com/maestrotechnology/" aria-label="Maestro on Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+    </span>
+  </div>
+  <span class="concept">Concept site for review · not the live site · phone and WhatsApp numbers pending the MD’s decision 1.</span>
+</div>
+</footer>
+
+<div class="mbar" role="region" aria-label="Quick contact">
+  <a class="btn btn-p" href="../request-demo/">Request a demo</a>
+  <a class="btn btn-wa" href="https://wa.me/917448295779"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>WhatsApp</a>
+</div>
+
+<script>
+document.documentElement.classList.add('js');
+(function(){var b=document.getElementById('burger'),h=document.getElementById('hdr');
+b.addEventListener('click',function(){var o=h.classList.toggle('open');b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu');});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&h.classList.contains('open')){h.classList.remove('open');b.setAttribute('aria-expanded','false');b.focus();}});})();
+(function(){var els=document.querySelectorAll('.fi');if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){els.forEach(function(e){e.classList.add('in')});return;}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px'});els.forEach(function(e){io.observe(e)});})();
+</script>
+<script>
+// OEE calculator
+(function(){
+var f=document.getElementById('oeeCalc');if(!f)return;
+var I={pl:'cPl',run:'cRun',ic:'cIc',tot:'cTot',good:'cGood'},E={};
+for(var k in I)E[k]=document.getElementById(I[k]);
+var EX={pl:480,run:420,ic:2,tot:190,good:180};
+function $(id){return document.getElementById(id);}
+function pc(x){return (Math.round(x*1000)/10).toFixed(1)+'%';}
+function num(x){return String(Math.round(x*100)/100);}
+function bad(el,on){el.setAttribute('aria-invalid',on?'true':'false');}
+function calc(){
+  var v={},msg=[],k;
+  for(k in E){var s=E[k].value.trim(),n=parseFloat(s);v[k]=(s===''||isNaN(n))?null:n;bad(E[k],false);}
+  for(k in v){if(v[k]!==null&&v[k]<0){v[k]=null;bad(E[k],true);msg.push('Numbers can’t be negative.');}}
+  var A=null,P=null,Q=null;
+  // availability
+  if(v.pl===null||v.run===null){}
+  else if(v.pl<=0){bad(E.pl,true);msg.push('Planned minutes must be more than zero.');}
+  else if(v.run>v.pl){bad(E.run,true);msg.push('Running minutes can’t be more than planned minutes.');}
+  else A=v.run/v.pl;
+  // performance
+  if(v.run===null||v.ic===null||v.tot===null){}
+  else if(v.run<=0){msg.push('With no running minutes, performance can’t be worked out.');}
+  else if(v.ic<=0){bad(E.ic,true);msg.push('Ideal cycle time must be more than zero.');}
+  else{var p=v.ic*v.tot/v.run;if(p>1.0005){bad(E.ic,true);bad(E.tot,true);msg.push('Performance comes out over 100%. Check the ideal cycle time and the part count: the machine can’t make parts faster than its ideal cycle.');}else P=Math.min(p,1);}
+  // quality
+  if(v.tot===null||v.good===null){}
+  else if(v.tot<=0){msg.push('Enter the total parts made to work out quality.');}
+  else if(v.good>v.tot){bad(E.good,true);msg.push('Good parts can’t be more than total parts.');}
+  else Q=v.good/v.tot;
+  for(k in v)if(v[k]===null&&E[k].value.trim()===''){msg.unshift('Fill in all five numbers.');break;}
+  $('oA').textContent=A===null?'–':pc(A);$('wA').textContent=(v.run!==null&&v.pl!==null)?num(v.run)+' ÷ '+num(v.pl):'running ÷ planned';
+  $('oP').textContent=P===null?'–':pc(P);$('wP').textContent=(v.ic!==null&&v.tot!==null&&v.run!==null)?'('+num(v.ic)+' × '+num(v.tot)+') ÷ '+num(v.run):'(ideal cycle × parts) ÷ running';
+  $('oQ').textContent=Q===null?'–':pc(Q);$('wQ').textContent=(v.good!==null&&v.tot!==null)?num(v.good)+' ÷ '+num(v.tot):'good ÷ total';
+  var ok=A!==null&&P!==null&&Q!==null;
+  $('oO').textContent=ok?pc(A*P*Q):'–';
+  $('wO').textContent=ok?pc(A)+' × '+pc(P)+' × '+pc(Q):'Availability × performance × quality';
+  var seen={};$('cMsg').textContent=msg.filter(function(m){if(seen[m])return false;seen[m]=1;return true;}).join(' ');
+}
+f.addEventListener('input',calc);
+document.getElementById('cEx').addEventListener('click',function(){for(var k in E)E[k].value=EX[k];calc();});
+calc();
+})();
+</script>
+</body>
+</html>

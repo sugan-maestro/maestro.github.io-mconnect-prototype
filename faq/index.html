@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Machine Monitoring & OEE FAQ: 59 Questions | M-Connect</title>
+<meta name="description" content="Straight answers on connecting old and new machines, Plant Hub sizing, where your data is stored, deployment time, OEE and support: 59 questions answered.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+/* ---- FAQ additions ---- */
+.fq{scroll-margin-top:96px}
+.fq .faq{margin-top:8px}
+.fq .a ul{padding-left:22px}
+.fq .a li+li{margin-top:4px}
+.fq .a .tbc{margin-left:4px}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- Release B menu (final): Product, Solutions, Customers, Resources, About, Contact, phone, one orange button -->
+<header class="hdr" id="hdr">
+<div class="wrap">
+  <a class="logo" href="../" aria-label="M-Connect home"><img src="../assets/img/mconnect-navy.png" alt="M-Connect Industrial IoT" width="192" height="28"></a>
+  <ul class="menu" id="menu" aria-label="Main">
+    <li><button class="dt" type="button" aria-haspopup="true">Product <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+      <div class="dd"><ul>
+        <li><a href="../how-it-works/">How it works<small>Direct or through a gateway</small></a></li>
+        <li><a href="../plant-hub/">Plant Hub<small>The on-premises server</small></a></li>
+        <li><a href="../manufacturing-monitoring-software/">Software platform<small>What your team sees and does</small></a></li>
+        <li><a href="../industrial-iot-gateways/">Gateways<small>Four models, one for each machine</small></a></li>
+      </ul></div></li>
+    <li><button class="dt" type="button" aria-haspopup="true">Solutions <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+      <div class="dd"><ul>
+        <li><a href="../oee-monitoring-software/">OEE monitoring</a></li>
+        <li><a href="../production-monitoring-software/">Production monitoring</a></li>
+        <li><a href="../manufacturing-execution-system/">MES</a></li>
+      </ul></div></li>
+    <li><a href="../case-studies/">Customers</a></li>
+    <li><button class="dt cur" type="button" aria-haspopup="true">Resources <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+      <div class="dd"><ul>
+        <li><a href="../blogs/">Blog</a></li>
+        <li><a href="../blogs/#m-connect-4-1">Product updates</a></li>
+        <li><a href="../faq/">FAQ</a></li>
+        <li><a href="#brochure-pdf-to-add">Brochure (PDF)</a></li>
+      </ul></div></li>
+    <li><a href="../about/">About</a></li>
+    <li><a href="../contact/">Contact</a></li>
+  </ul>
+  <div class="hdr-r">
+    <a class="tel" href="tel:+919788817888" aria-label="Call +91 97888 17888"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg><span>+91 97888 17888</span></a>
+    <a class="btn btn-p" href="../request-demo/" style="min-height:44px;padding:0 20px">Request a demo</a>
+    <a class="maestro" href="https://themaestro.in" aria-label="Maestro Technology Services"><img src="../assets/img/maestro.png" alt="Maestro" width="100" height="24"></a>
+  </div>
+  <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+</div>
+</header>
+
+<main id="main">
+<!--
+  FAQ: 59 questions in 7 topics (live page: 59 in 5 topics).
+  Gateway answers corrected (compatible machines connect directly; others through a gateway).
+  Hosting answers follow the catalogue (on-premises Plant Hub standard, cloud backup a paid add-on)
+  and are marked To confirm until the MD's decision 2 is made.
+  Claims-register "Remove" items (energy monitoring, ERP/SAP beyond LGB, multi-factory, predictive maintenance) are out.
+-->
+<!-- HERO -->
+<section class="hero plain" aria-labelledby="h1">
+<div class="wrap">
+  <nav class="crumb" aria-label="Breadcrumb"><a href="../">Home</a> / FAQ</nav>
+  <p class="eb">Knowledge base</p>
+  <h1 id="h1">Machine monitoring, OEE and MES — 59 questions answered</h1>
+  <p class="lead measure" style="margin-top:22px">These are the questions manufacturers actually ask us before buying machine monitoring software — 59 of them, answered plainly. If your question is not here, <a href="../contact/">ask the Coimbatore team</a>.</p>
+  <nav class="faq-nav" aria-label="FAQ topics">
+    <a href="#about">About M-Connect</a>
+    <a href="#machines">Machines &amp; connection</a>
+    <a href="#plant-hub">Plant Hub, sizing &amp; cost</a>
+    <a href="#data">Data, hosting &amp; security</a>
+    <a href="#integration">Integration</a>
+    <a href="#features">Features &amp; reports</a>
+    <a href="#support">Rollout, support &amp; upgrades</a>
+  </nav>
+</div>
+</section>
+
+<!-- 1 ABOUT -->
+<section class="sec fq" id="about" aria-labelledby="s1">
+<div class="wrap">
+  <div class="shead fi">
+    <p class="eb">Topic 1 of 7</p>
+    <h2 id="s1">About M-Connect.</h2>
+    <div class="rule" aria-hidden="true"></div>
+  </div>
+  <div class="faq">
+    <details><summary>What is M-Connect?</summary><div class="a">
+      <p>M-Connect is an Industrial IoT platform for real-time monitoring of manufacturing machines. It captures machine signals and turns them into production information: how long each machine ran, sat idle, and how fast every job moved. It combines MES capabilities with OEE analytics and production visibility tools, to help you use your machines better and cut downtime.</p>
+      <p>M-Connect runs on <a href="../plant-hub/">Plant Hub</a>, an on-premises server in your factory. <a href="../manufacturing-monitoring-software/">Explore the software platform</a>.</p>
+    </div></details>
+    <details><summary>What makes M-Connect different?</summary><div class="a">
+      <ul>
+        <li><b>Works with the machines you own.</b> Compatible machines connect directly over your network. Others connect through an M-Connect gateway. No controller changes.</li>
+        <li><b>Runs in your factory.</b> Plant Hub is an on-premises server. Your production data stays on your network.</li>
+        <li><b>One-time investment.</b> 10 to 100+ machines per Plant Hub, added in blocks of 10.</li>
+        <li><b>Views for every role.</b> Role-based dashboards and a mobile app, from operator to MD.</li>
+        <li><b>Built-in AI, plus MCP.</b> M-Connect 4.1 includes built-in AI, and Plant Hub is built on MCP (Model Context Protocol), so your data is ready for external AI tools when you need them.</li>
+      </ul>
+    </div></details>
+    <details><summary>Why do many machine monitoring projects fail?</summary><div class="a">
+      <p>Many projects fail because they focus only on technology and not on real shop-floor problems. M-Connect focuses on capturing real machine data — run, idle, stop, part count — and giving practical information that helps improve production.</p>
+    </div></details>
+    <details><summary>How does real-time machine data help factory management?</summary><div class="a">
+      <p>Real-time machine data shows management how each machine is performing, what is being produced and where time is lost. That lets factory leaders make faster and better decisions to improve productivity.</p>
+    </div></details>
+    <details><summary>Why should factories monitor machines before buying new equipment?</summary><div class="a">
+      <p>Because monitoring usually shows the existing machines have unused capacity — and utilisation recovered is output gained without capex. <a href="../blogs/machine-capacity-analysis/">Measure before you buy</a>.</p>
+    </div></details>
+    <details><summary>What return on investment (ROI) can manufacturers expect from M-Connect?</summary><div class="a">
+      <p>The return comes from:</p>
+      <ul>
+        <li><b>Better machine utilisation:</b> real-time monitoring and OEE show bottlenecks, so you get more out of the machines you have.</li>
+        <li><b>Less downtime:</b> every stop is recorded with its reason, so recurring causes can be fixed.</li>
+        <li><b>Better quality:</b> digital quality checks and traceability help reduce rework and scrap.</li>
+        <li><b>Faster decisions:</b> accurate, real-time data for management.</li>
+      </ul>
+      <p><a href="../case-studies/">Read our customer stories</a>.</p>
+    </div></details>
+    <details><summary>Can you provide customer references, particularly for turning and milling machine shops?</summary><div class="a">
+      <p>Yes. Three of our customer stories are published:</p>
+      <ul>
+        <li><a href="../case-studies/production-monitoring-erp-integration/">L.G. Balakrishnan &amp; Bros (LGB)</a>: stamping machines connected, with live machine data feeding SAP.</li>
+        <li><a href="../case-studies/welding-machine-digital-monitoring/">Bull Machines</a>: welding machine utilisation monitoring.</li>
+        <li><a href="../case-studies/automotive-component-traceability/">Doiter Castings</a>: part-level traceability for die-cast components.</li>
+      </ul>
+      <p>We would be happy to arrange customer references or site visits, especially in Coimbatore.</p>
+    </div></details>
+  </div>
+</div>
+</section>
+
+<!-- 2 MACHINES -->
+<section class="sec cv fq" id="machines" aria-labelledby="s2">
+<div class="wrap">
+  <div class="shead fi">
+    <p class="eb">Topic 2 of 7</p>
+    <h2 id="s2">Machines and connection.</h2>
+    <div class="rule" aria-hidden="true"></div>
+    <p class="lead measure">For the full picture, see <a href="../how-it-works/">how M-Connect connects your machines</a>.</p>
+  </div>
+  <div class="faq">
+    <details><summary>What types of machines can be connected to M-Connect?</summary><div class="a">
+      <p>M-Connect can monitor a wide range of manufacturing equipment, including:</p>
+      <ul>
+        <li>CNC turning centres</li>
+        <li>VMC/HMC machines and machining centres</li>
+        <li>Welding machines — see our <a href="../case-studies/welding-machine-digital-monitoring/">welding monitoring case study</a></li>
+        <li>Laser cutting machines</li>
+        <li>Shearing machines</li>
+        <li>Conventional production machines</li>
+      </ul>
+      <p>CNC, PLC and manual machines all reach the same dashboards. <a href="../how-it-works/">See how each type connects</a>.</p>
+    </div></details>
+    <details><summary>Does every machine need a gateway?</summary><div class="a">
+      <p>No. Machines whose controller speaks a supported machine language, with that language switched on, connect directly to Plant Hub over your network. No extra hardware is needed at the machine.</p>
+      <p>Other machines — such as older controls, manual machines and welding sets — connect through an M-Connect gateway. Most factories have a mix. The free machine survey decides the simplest reliable route for each machine. <a href="../request-demo/?survey=1">Book a free machine survey</a>.</p>
+    </div></details>
+    <details><summary>How does M-Connect collect machine data?</summary><div class="a">
+      <p>By one of two routes, chosen machine by machine:</p>
+      <ul>
+        <li><b>Direct.</b> The machine’s controller sends its data to Plant Hub over your network, in a supported machine language: OPC UA, FANUC FOCAS, Mitsubishi MC Protocol, Siemens S7 OPC UA or EUROMAP 77.</li>
+        <li><b>Through a gateway.</b> An M-Connect gateway at the machine reads its signals, independent of the machine’s make, model or controller type, and passes them to Plant Hub.</li>
+      </ul>
+      <p>Either way, the data is stored on Plant Hub and shown on the same dashboards. <a href="../how-it-works/">How it works</a>.</p>
+    </div></details>
+    <details><summary>Does M-Connect require modification to existing machines?</summary><div class="a">
+      <p>No controller changes. A direct connection uses the machine language the controller already speaks; on some controls it has to be switched on first, and the survey checks this. A gateway reads the machine’s electrical signals from outside the controller, so no CNC program and no machine hardware is changed.</p>
+    </div></details>
+    <details><summary>What machine signals does M-Connect capture?</summary><div class="a">
+      <p>The key operational signals, including:</p>
+      <ul>
+        <li>Machine run status</li>
+        <li>Cycle start and cycle completion</li>
+        <li>Idle states</li>
+        <li>Alarms</li>
+        <li>Production counters</li>
+      </ul>
+      <p>These signals are what make the production reports accurate.</p>
+    </div></details>
+    <details><summary>What level of detail is available for data points?</summary><div class="a">
+      <p>We focus on the business-critical data from each machine:</p>
+      <ul>
+        <li>Running time and idle time</li>
+        <li>Cycle time</li>
+        <li>Machine alarms and interlocks</li>
+        <li>Operator details</li>
+        <li>Shift-wise production data</li>
+        <li>Target vs. actual output</li>
+      </ul>
+      <p>We do not capture low-level parameters like spindle speed or vibration. The software analyses the collected data to show cycle-time deviations, productivity shortfalls and downtime patterns. Additional data points can be added for specific machine types or requirements.</p>
+    </div></details>
+    <details><summary>How do you integrate with different machine brands and controllers (Fanuc, Siemens, etc.), especially older models?</summary><div class="a">
+      <p>If the controller speaks a supported language and it is switched on — for example FANUC FOCAS on a FANUC control, or OPC UA on a Siemens S7 PLC — the machine connects directly. Older models, and controls where that language is not available, connect through a gateway, which reads electrical signals, control panels or external sensors and works independently of make, model and controller. <a href="../how-it-works/">Machine languages and the four-question check</a>.</p>
+    </div></details>
+    <details><summary>What kind of network infrastructure is required?</summary><div class="a">
+      <p>Plant Hub sits on your factory network. It has two LAN ports: one for your users, one dedicated to the shop-floor connection. Machines that connect directly need to be reachable on that network.</p>
+      <p>Gateways connect over Ethernet, Wi-Fi or 4G, and need very little bandwidth — typically 128–256 Kbps per device, because the gateway processes at the edge. <span class="tbc">To confirm</span></p>
+    </div></details>
+    <details><summary>Are there offline or limited-connectivity fallback options?</summary><div class="a">
+      <p>Yes. Each gateway stores up to 12 hours of data locally and syncs automatically when the connection returns. <span class="tbc">To confirm</span></p>
+      <p>Because Plant Hub runs in your factory, machine data reaches it over your own network, not over the internet.</p>
+    </div></details>
+    <details><summary>How does operator input work (touch screen, barcode, HMI panel)?</summary><div class="a">
+      <p>Choose the gateway that suits how your operators work, machine by machine: <span class="tbc">To confirm</span></p>
+      <ul>
+        <li><b>Without HMI (MCWHV5):</b> no screen or keypad; captures machine signals automatically.</li>
+        <li><b>With HMI (MCHMIV5):</b> LCD and keypad for operator interaction at the machine.</li>
+        <li><b>Touch UI (MCTOUV5):</b> touchscreen with graphical dashboards; USB ports for barcode/QR scanners. Suited to quality checks and WIP tracking.</li>
+        <li><b>Industrial IoT edge gateway (MCWHV6):</b> rail-mount; power and data over one Ethernet cable (PoE).</li>
+        <li><b>Custom HMI panels:</b> developed for specific customer requirements and workflows.</li>
+      </ul>
+      <p>Machines that connect directly need no gateway. <a href="../industrial-iot-gateways/">Compare the gateways</a>.</p>
+    </div></details>
+    <details><summary>Can M-Connect monitor welding machines and fabrication equipment?</summary><div class="a">
+      <p>Yes. The platform can monitor welding machine activity, including arc-on time and machine utilisation. It can also monitor fabrication equipment such as laser cutting machines and shearing machines to track production cycles. <a href="../case-studies/welding-machine-digital-monitoring/">How Bull Machines measured welding utilisation</a>.</p>
+    </div></details>
+    <details><summary>Can M-Connect monitor industrial robots?</summary><div class="a">
+      <p>Yes. Through our M-Connect device and middleware, we connect with industrial robots (cobots and traditional) via standard protocols such as Modbus, OPC UA and MQTT, digital I/O or serial interfaces for older robots, and custom API integrations for modern robot controllers. Robot status, cycle times, utilisation and alarms are then monitored alongside the rest of the shop floor.</p>
+    </div></details>
+  </div>
+</div>
+</section>
+
+<!-- 3 PLANT HUB -->
+<section class="sec fq" id="plant-hub" aria-labelledby="s3">
+<div class="wrap">
+  <div class="shead fi">
+    <p class="eb">Topic 3 of 7</p>
+    <h2 id="s3">Plant Hub, sizing and cost.</h2>
+    <div class="rule" aria-hidden="true"></div>
+  </div>
+  <div class="faq">
+    <details><summary>How many machines can one Plant Hub handle?</summary><div class="a">
+      <p>One Plant Hub runs 10 to 100+ machines. Capacity is added in blocks of 10, so you buy for the floor you have and grow from there.</p>
+      <p>We size it from your machine count, your machine types and your floor layout, and confirm it in the free machine survey. <a href="../plant-hub/">Plant Hub sizing</a>.</p>
+    </div></details>
+    <details><summary>How is M-Connect priced?</summary><div class="a">
+      <p>As a one-time investment. It covers the Plant Hub and what is needed to get it running in your factory. WhatsApp and email notifications and cloud backup are optional add-ons. <a href="../plant-hub/">What’s included</a>.</p>
+      <p>The price depends on your machine count, so we quote after sizing. <a href="../request-demo/">Tell us your machine count</a>.</p>
+    </div></details>
+    <details><summary>How does the system scale when adding more machines?</summary><div class="a">
+      <ul>
+        <li><b>Add machines in blocks of 10:</b> Plant Hub capacity grows with your floor, from 10 to 100+ machines.</li>
+        <li><b>Any machine:</b> new machines connect directly or through a gateway, independent of make or model.</li>
+        <li><b>One dashboard:</b> new machines appear in the same dashboards and reports.</li>
+        <li><b>Users and reports:</b> user roles, features and reports can be extended as your needs grow.</li>
+      </ul>
+    </div></details>
+  </div>
+</div>
+</section>
+
+<!-- 4 DATA -->
+<section class="sec cv fq" id="data" aria-labelledby="s4">
+<div class="wrap">
+  <div class="shead fi">
+    <p class="eb">Topic 4 of 7</p>
+    <h2 id="s4">Data, hosting and security.</h2>
+    <div class="rule" aria-hidden="true"></div>
+  </div>
+  <div class="faq">
+    <details><summary>How is data stored and secured? (On-premise, cloud, hybrid?)</summary><div class="a">
+      <p>The standard offer is on-premises: M-Connect runs on Plant Hub in your factory, and your production data is stored on Plant Hub’s RAID SSD storage, on your own network. Cloud backup is available as a paid add-on. <span class="tbc">To confirm</span></p>
+      <p>If you need M-Connect hosted in the cloud instead, ask us. <span class="tbc">To confirm</span></p>
+      <p>Data is protected with signed messages, HTTPS/MQTTS encryption, role-based access and audit logs.</p>
+    </div></details>
+    <details><summary>Who can see our production data?</summary><div class="a">
+      <p>The people you give a login to. Dashboards and the mobile app use role-based logins, so operators, supervisors and managers each see their own view.</p>
+    </div></details>
+    <details><summary>What data leaves the factory, and when?</summary><div class="a">
+      <p>Machine data is stored on Plant Hub, in your factory. Data leaves only for the add-ons and tools you switch on: WhatsApp and email notifications, cloud backup, and external AI tools connected through MCP. <span class="tbc">To confirm</span></p>
+    </div></details>
+    <details><summary>How is data backed up and recovered?</summary><div class="a">
+      <p>Plant Hub stores data on RAID SSD storage, which keeps a redundant copy inside the server. Cloud backup, an extra copy kept off site, is available as a paid add-on. <span class="tbc">To confirm</span></p>
+      <p>We work with your IT team to design automated and manual backup strategies, and provide documentation and training so your team can restore data independently.</p>
+    </div></details>
+    <details><summary>What cybersecurity measures are in place?</summary><div class="a">
+      <ul>
+        <li><b>Secure communication:</b> SSL/TLS encryption (HTTPS and MQTTS); AES-based encryption for protocol-level data exchange.</li>
+        <li><b>Endpoint security:</b> custom salt-based signature validation; role-based authentication prevents unauthorised access.</li>
+        <li><b>Network security:</b> Plant Hub keeps users and the shop floor on separate LAN ports; firewalls, network segmentation, and optional VPN or private network setups.</li>
+        <li><b>Access control and auditing:</b> role-based access with user-level permissions; audit logs for all user and system activity.</li>
+        <li><b>Cloud security, where cloud is used:</b> hosted on SOC 2 and ISO 27001 certified AWS infrastructure with 24/7 monitoring. <span class="tbc">To confirm</span></li>
+        <li><b>Regular security updates:</b> OS-level and application-level patches.</li>
+      </ul>
+    </div></details>
+    <details><summary>Are regular updates and patches provided?</summary><div class="a">
+      <p><b>Security updates:</b> OS-level and application-level patches are included as part of our standard support and maintenance.</p>
+      <p><b>Functionality updates:</b> new features, custom functionality or major version upgrades are delivered as a separate scope and may involve additional cost, depending on your requirements.</p>
+    </div></details>
+  </div>
+</div>
+</section>
+
+<!-- 5 INTEGRATION -->
+<section class="sec fq" id="integration" aria-labelledby="s5">
+<div class="wrap">
+  <div class="shead fi">
+    <p class="eb">Topic 5 of 7</p>
+    <h2 id="s5">Integration.</h2>
+    <div class="rule" aria-hidden="true"></div>
+  </div>
+  <div class="faq">
+    <details><summary>Can the system correlate machine data with production plans or material flow?</summary><div class="a">
+      <p>Yes. M-Connect links machine data to production plans and work orders through built-in modules, including Work Order Management, Production Scheduling, and Target vs. Actual Performance Tracking. <a href="../manufacturing-execution-system/">See MES</a>.</p>
+    </div></details>
+    <details><summary>What are the part count, WIP tracking and traceability capabilities?</summary><div class="a">
+      <ul>
+        <li><b>Part count:</b> real-time count of parts produced per machine, operator, shift or work order.</li>
+        <li><b>WIP tracking:</b> part movement across production stages, for live visibility of work in progress.</li>
+        <li><b>Part-level traceability:</b> operators scan part IDs with barcode, QR code or RFID scanners at each stage; each scan is logged with machine data, operator and time.</li>
+        <li><b>Custom workflows:</b> batch tracking, serial number mapping and stage-wise part checks, set up for your process and compliance needs.</li>
+      </ul>
+      <p><a href="../case-studies/automotive-component-traceability/">How Doiter Castings traced every component</a>.</p>
+    </div></details>
+    <details><summary>Can it integrate with barcode/QR code systems?</summary><div class="a">
+      <p>Yes. The gateways’ USB ports connect directly to barcode scanners, QR code readers and RFID scanners. <span class="tbc">To confirm</span> This supports part identification and tracking, operator logins, work order checks, and WIP and traceability workflows, set up for your production process.</p>
+    </div></details>
+    <details><summary>What APIs or data connectors are available for integration with other systems?</summary><div class="a">
+      <ul>
+        <li><b>REST APIs</b> for real-time and historical data: machine status, production data, alarms and maintenance logs.</li>
+        <li><b>Webhooks</b> for event-driven data push: on cycle completion, alarm, production start or stop.</li>
+        <li><b>MQTT with a Unified Namespace (UNS)</b> for topic-based data distribution to other systems.</li>
+      </ul>
+    </div></details>
+    <details><summary>Can M-Connect integrate with our ERP (SAP preferred)?</summary><div class="a">
+      <p>M-Connect has been connected to SAP at L.G. Balakrishnan &amp; Bros, where live machine data from the stamping machines feeds SAP. <a href="../case-studies/production-monitoring-erp-integration/">Read the LGB story</a>.</p>
+      <p>For your ERP, tell us which system you use and what you want to exchange, and we will tell you what is possible.</p>
+    </div></details>
+    <details><summary>Is DNC (Distributed Numerical Control) or program pushing to machines supported?</summary><div class="a">
+      <p>Not at present. M-Connect does not push CNC programs to machines; it focuses on machine data, analysis and production information. If you need DNC, we can evaluate it as a future or custom requirement.</p>
+    </div></details>
+    <details><summary>Are simulation capabilities available to test production scenarios or optimise layouts?</summary><div class="a">
+      <p>Not at present. M-Connect focuses on real-time data from your machines, monitoring and analysis. We are open to exploring simulation as a future or custom development, based on specific customer requirements.</p>
+    </div></details>
+  </div>
+</div>
+</section>
+
+<!-- 6 FEATURES -->
+<section class="sec cv fq" id="features" aria-labelledby="s6">
+<div class="wrap">
+  <div class="shead fi">
+    <p class="eb">Topic 6 of 7</p>
+    <h2 id="s6">Features and reports.</h2>
+    <div class="rule" aria-hidden="true"></div>
+  </div>
+  <div class="faq">
+    <details><summary>Can M-Connect monitor machine downtime?</summary><div class="a">
+      <p>Yes. M-Connect detects downtime events automatically and records how long each stop lasted, so you can see downtime patterns and where time is lost.</p>
+    </div></details>
+    <details><summary>How does M-Connect help improve machine utilisation?</summary><div class="a">
+      <p>It shows each machine’s run time, idle time and downtime in real time. That shows which machines are under-used, so production planning can make better use of them.</p>
+    </div></details>
+    <details><summary>Does M-Connect calculate OEE (Overall Equipment Effectiveness)?</summary><div class="a">
+      <p>Yes. M-Connect calculates OEE automatically from availability, performance and quality, machine by machine. This works on mixed CNC fleets too, including older and proprietary controllers that connect through a gateway. <a href="../oee-monitoring-software/">OEE monitoring software</a>.</p>
+    </div></details>
+    <details><summary>Can M-Connect help identify hidden production losses?</summary><div class="a">
+      <p>Yes. By monitoring machine signals continuously, M-Connect shows idle time between cycles, frequent short stops and unplanned downtime — losses that are hard to see on the floor.</p>
+    </div></details>
+    <details><summary>How much hidden machine capacity exists in most factories?</summary><div class="a">
+      <p>Most plants lose capacity to idle time, gaps between cycles and unplanned stoppages, and cannot put a number on it until it is measured per machine. <a href="../blogs/machine-capacity-analysis/">How much capacity is hidden</a>.</p>
+    </div></details>
+    <details><summary>Can the system provide root cause analysis for downtime, maintenance and performance drops?</summary><div class="a">
+      <p>Yes — by correlating run and idle time, cycle-time variation, alarm logs and operator logs to trace a stoppage back to a machine, shift or operator.</p>
+    </div></details>
+    <details><summary>Does the system support tool life and usage monitoring?</summary><div class="a">
+      <p>Yes. Tool-life tracking is new in M-Connect 4.1. The system can track tool change events, tool usage by time or cycle count, and tool wear patterns where the data is available. Linked with production cycles, it alerts operators or maintenance teams when a tool is nearing end of life.</p>
+    </div></details>
+    <details><summary>What level of customisation is available for dashboards and reports?</summary><div class="a">
+      <p>Pre-built dashboards cover the key machine and production measures. On top of that:</p>
+      <ul>
+        <li><b>Personal dashboards:</b> choose widgets, KPIs and layouts by role and preference.</li>
+        <li><b>Custom dashboards:</b> built for your requirements.</li>
+        <li><b>Reports:</b> tables and charts, including trend analysis and shift-wise performance.</li>
+        <li><b>Collaboration:</b> commenting and sharing, available on request.</li>
+      </ul>
+    </div></details>
+    <details><summary>Can your system provide role-based dashboards for different users (operators, supervisors, managers, CEO)?</summary><div class="a">
+      <p>Yes. Role-based access control gives each role its own view:</p>
+      <ul>
+        <li><b>Operators:</b> real-time machine status, work orders, cycle times, shift-wise performance and alerts.</li>
+        <li><b>Supervisors:</b> operator performance, machine utilisation, downtime reasons, and target vs. actual production.</li>
+        <li><b>Managers:</b> line and plant KPIs, OEE trends and productivity analysis.</li>
+        <li><b>CEO / MD:</b> plant efficiency, capacity utilisation and performance summaries.</li>
+      </ul>
+    </div></details>
+    <details><summary>Is browser and mobile access supported, including remote access?</summary><div class="a">
+      <p>Yes. M-Connect is web-based, so authorised users can open it from any modern browser without installing anything, and use it securely away from the plant. We also offer role-specific mobile apps:</p>
+      <ul>
+        <li>Supervisor app</li>
+        <li>Quality control (QC) app</li>
+        <li>Maintenance app</li>
+        <li>Operator interface (optional)</li>
+      </ul>
+    </div></details>
+    <details><summary>Does M-Connect support mobile applications?</summary><div class="a">
+      <p>Yes. The M-Connect mobile app, on Google Play and the App Store, gives role-based dashboards for executives, production heads, production managers and shop-floor supervisors.</p>
+    </div></details>
+    <details><summary>Can alerts be customised based on thresholds or events?</summary><div class="a">
+      <p>Yes. You can set alerts for cycle-time deviations, excessive idle time, machine alarms or interlocks, and production target shortfalls. Alerts are delivered as in-app notifications, SMS, email or mobile push notifications. <span class="tbc">To confirm</span></p>
+      <p>Automatic WhatsApp and email notifications are an optional add-on.</p>
+    </div></details>
+    <details><summary>How do notification credits work for WhatsApp and email alerts?</summary><div class="a">
+      <p>WhatsApp and email notifications are an optional add-on. Shift reports, downtime alerts and quality exceptions are sent automatically — shift-wise, daily, weekly or monthly — to the people who need them.</p>
+      <p>How the add-on is charged, including any notification credits and how they are topped up, is being confirmed. <span class="tbc">To confirm</span></p>
+    </div></details>
+    <details><summary>Does the OEE calculation account for minor stoppages and reduced speed?</summary><div class="a">
+      <p>Yes — minor stoppages are detected through cycle-time variation and idle-pattern analysis, and speed loss by comparing actual against expected cycle time. <a href="../oee-monitoring-software/">How OEE handles short stops and speed loss</a>.</p>
+    </div></details>
+    <details><summary>Does the system provide MTTR and MTBF analytics?</summary><div class="a">
+      <p>Yes. From machine alarms, downtime events and repair logs, M-Connect calculates:</p>
+      <ul>
+        <li><b>MTTR (Mean Time To Repair):</b> the average time taken to get a machine running again after a failure.</li>
+        <li><b>MTBF (Mean Time Between Failures):</b> the average time a machine runs before a failure.</li>
+      </ul>
+      <p>Both appear in dashboards and reports, to help maintenance teams respond faster.</p>
+    </div></details>
+    <details><summary>What quality management capabilities are available (check sheets, CMM integration, measuring instruments)?</summary><div class="a">
+      <p>Digital quality checksheets with configurable parameters and limits, at the operator interface, per part, process or machine. M-Connect 4.1 adds per-part and batch quality checks. <span class="tbc">To confirm</span></p>
+      <p>Available as custom implementations:</p>
+      <ul>
+        <li>Quality document sharing on the operator panel</li>
+        <li>CMM integration for automatic quality data collection</li>
+        <li>Standard quality reports</li>
+        <li>Integration with measuring instruments</li>
+        <li>Auto offset correction system interface</li>
+      </ul>
+    </div></details>
+    <details><summary>What level of detail does operator performance tracking provide?</summary><div class="a">
+      <p>M-Connect links operator activity with machine data and output. It tracks:</p>
+      <ul>
+        <li>Login and logout times</li>
+        <li>Shift-wise machine utilisation</li>
+        <li>Parts produced per operator</li>
+        <li>Cycle time efficiency</li>
+        <li>Downtime and idle time during the operator’s shift</li>
+        <li>Quality check pass/fail rates (where applicable)</li>
+        <li>Target vs. actual production per operator</li>
+      </ul>
+    </div></details>
+    <details><summary>How does programme comparison (cycle comparison) work? Can it flag deviations automatically?</summary><div class="a">
+      <p>Yes. M-Connect compares the actual cycle time with the standard cycle time for that program or work order, with:</p>
+      <ul>
+        <li>Automatic detection when the actual cycle time is above or below the expected limits</li>
+        <li>Alerts for abnormal cycle patterns</li>
+        <li>Trends to show recurring issues over time</li>
+        <li>Program-wise performance reports for comparison</li>
+      </ul>
+    </div></details>
+    <details><summary>How robust are the preventive maintenance alerts and history? Can it integrate with an existing CMMS?</summary><div class="a">
+      <p>The preventive maintenance module lets you: <span class="tbc">To confirm</span></p>
+      <ul>
+        <li>Set several maintenance schedules per machine (weekly, monthly or by run time)</li>
+        <li>Define a checklist for each maintenance task</li>
+        <li>Raise service requests and alerts automatically in the mobile apps and dashboards</li>
+        <li>Log every maintenance activity for audit trails</li>
+      </ul>
+      <p>Integration with an existing CMMS is possible as a custom implementation.</p>
+    </div></details>
+    <details><summary>What kind of alarm and event logging is provided?</summary><div class="a">
+      <ul>
+        <li>Real-time logging of machine alarms, interlocks and custom events</li>
+        <li>Alarm and event history with time, operator and machine status</li>
+        <li>Alarms classed as critical, warning or information, so the right ones come first</li>
+        <li>Custom alerts for cycle-time deviations, idle time and production shortfalls</li>
+        <li>Alerts on dashboards and mobile notifications, and by email or SMS <span class="tbc">To confirm</span></li>
+      </ul>
+    </div></details>
+  </div>
+</div>
+</section>
+
+<!-- 7 SUPPORT -->
+<section class="sec fq" id="support" aria-labelledby="s7">
+<div class="wrap">
+  <div class="shead fi">
+    <p class="eb">Topic 7 of 7</p>
+    <h2 id="s7">Rollout, support and upgrades.</h2>
+    <div class="rule" aria-hidden="true"></div>
+  </div>
+  <div class="faq">
+    <details><summary>How quickly can M-Connect be deployed in a factory?</summary><div class="a">
+      <p>A standard deployment is running within 30 days. <span class="tbc">To confirm</span> Custom dashboards, reports or integrations take longer, and we give you a timeline once the scope is agreed. Machines can be added gradually without stopping production.</p>
+      <p>Every rollout follows the same steps: survey, network plan, configure, validate and go live. <a href="../how-it-works/">From survey to live dashboard</a>.</p>
+    </div></details>
+    <details><summary>What kind of training is provided for operators, maintenance and management?</summary><div class="a">
+      <p>Training for each role:</p>
+      <ul>
+        <li><b>Operators:</b> hands-on training on the M-Connect screens, scanning work orders and parts, quality checks, and responding to alerts.</li>
+        <li><b>Maintenance team:</b> alarm and event handling, maintenance scheduling, logging service requests and finding maintenance history.</li>
+        <li><b>Supervisors and management:</b> dashboards, performance analysis, reports and OEE.</li>
+      </ul>
+      <p>Training is given on site during deployment, live and remote for teams in other places, and through manuals and videos for later reference.</p>
+    </div></details>
+    <details><summary>What are the ongoing support and maintenance plans after installation?</summary><div class="a">
+      <p>We offer ongoing support through AMC (Annual Maintenance Contract) plans, which include remote assistance, periodic health checks, on-site visits if required, and performance reviews.</p>
+    </div></details>
+    <details><summary>We already use M-Connect. How do we upgrade to M-Connect 4.1?</summary><div class="a">
+      <p>Contact us and we will check your current setup and tell you what the upgrade involves. Major version upgrades are a separate scope from security updates. <a href="../contact/">Contact the M-Connect team</a> · <a href="../blogs/#m-connect-4-1">Read the M-Connect 4.1 release notes</a>.</p>
+    </div></details>
+  </div>
+</div>
+</section>
+</main>
+
+<section class="band on-navy " aria-labelledby="sb">
+<div class="wrap">
+  <div>
+    <p class="eb">Still have questions?</p>
+    <h2 id="sb">Ask the Coimbatore team.</h2>
+    <p>Our team is ready to walk you through everything and set up a live demo.</p>
+    <div class="ctas">
+      <a class="btn btn-p" href="../request-demo/">Request a demo <span aria-hidden="true">→</span></a>
+      <a class="btn btn-wa" href="https://wa.me/917448295779"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>WhatsApp us</a>
+    </div>
+  </div>
+  <div class="reach">
+    <span class="k">CALL</span><a href="tel:+919788817888">+91 97888 17888</a>
+    <span class="k">EMAIL</span><a href="mailto:sales@themaestro.in">sales@themaestro.in</a>
+    <span class="k">HOURS</span>Mon–Sat, 9 AM–6 PM IST
+  </div>
+</div>
+</section>
+
+<footer class="ftr">
+<div class="wrap">
+  <div class="fg">
+    <div>
+      <img src="../assets/img/mconnect-white.png" alt="M-Connect Industrial IoT" width="192" height="28" style="height:28px;width:auto">
+      <div class="lockup" aria-label="Connect, Monitor, Improve"><span>CONNECT</span><span class="m">MONITOR</span><span>IMPROVE</span></div>
+      <div class="stats"><div><b>900+</b><span>projects completed</span></div><div><b>14+</b><span>years in software &amp; IIoT</span></div><div><b>12+</b><span>countries served</span></div></div>
+      <div class="apps"><a href="https://play.google.com/store/apps/details?id=com.maestro.mconnect">Get it on Google Play</a><a href="https://apps.apple.com/in/app/mconnecti4/id6769354511">Download on the App Store</a></div>
+    </div>
+    <div><p class="fh">PRODUCT</p><ul>
+      <li><a href="../how-it-works/">How it works</a></li><li><a href="../plant-hub/">Plant Hub</a></li>
+      <li><a href="../manufacturing-monitoring-software/">Software platform</a></li><li><a href="../industrial-iot-gateways/">Gateways</a></li></ul></div>
+    <div><p class="fh">SOLUTIONS</p><ul>
+      <li><a href="../oee-monitoring-software/">OEE monitoring</a></li><li><a href="../production-monitoring-software/">Production monitoring</a></li>
+      <li><a href="../manufacturing-execution-system/">MES</a></li><li><a href="../case-studies/">Case studies</a></li></ul></div>
+    <div><p class="fh">RESOURCES</p><ul>
+      <li><a href="../blogs/">Blog</a></li><li><a href="../blogs/#m-connect-4-1">Product updates</a></li>
+      <li><a href="../faq/">FAQ</a></li><li><a href="#brochure-pdf-to-add">Brochure (PDF)</a></li></ul></div>
+    <div><p class="fh">CONTACT</p>
+      <p>Maestro Technology Services Pvt. Ltd.<br>Site No. 4, Maestro Building, SP Garden,<br>Sathy Road, Vilankurichi, Coimbatore 641035</p>
+      <p style="margin-top:10px"><a href="tel:+919788817888">+91 97888 17888</a> · <a href="https://wa.me/917448295779">WhatsApp</a><br><a href="mailto:sales@themaestro.in">sales@themaestro.in</a><br>Mon–Sat, 9 AM–6 PM IST</p>
+      <div class="qr"><div class="box" aria-hidden="true">QR to the demo page</div><span class="small">Scan to book a demo</span></div>
+    </div>
+  </div>
+  <div class="fbar">
+    <span>© 2026 Maestro Technology Services Pvt. Ltd.</span>
+    <a class="maestro" href="https://themaestro.in" aria-label="Maestro Technology Services website"><img src="../assets/img/maestro.png" alt="Maestro" width="100" height="24"></a>
+    <a href="../privacy-policy/">Privacy</a><a href="../terms/">Terms</a>
+    <span class="soc">
+      <a href="https://www.linkedin.com/company/maestrotech" aria-label="Maestro on LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.2c0-1.24-.02-2.84-1.73-2.84-1.73 0-2 1.35-2 2.75V21h-4z"/></svg></a>
+      <a href="https://www.youtube.com/user/TheMaestrotechnology" aria-label="Maestro on YouTube"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.1V8.9l5.8 3.1z"/></svg></a>
+      <a href="https://www.instagram.com/maestrotechnology/" aria-label="Maestro on Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+    </span>
+  </div>
+  <span class="concept">Concept site for review · not the live site · phone and WhatsApp numbers pending the MD’s decision 1.</span>
+</div>
+</footer>
+
+<div class="mbar" role="region" aria-label="Quick contact">
+  <a class="btn btn-p" href="../request-demo/">Request a demo</a>
+  <a class="btn btn-wa" href="https://wa.me/917448295779"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>WhatsApp</a>
+</div>
+
+<script>
+document.documentElement.classList.add('js');
+(function(){var b=document.getElementById('burger'),h=document.getElementById('hdr');
+b.addEventListener('click',function(){var o=h.classList.toggle('open');b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu');});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&h.classList.contains('open')){h.classList.remove('open');b.setAttribute('aria-expanded','false');b.focus();}});})();
+(function(){var els=document.querySelectorAll('.fi');if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){els.forEach(function(e){e.classList.add('in')});return;}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px'});els.forEach(function(e){io.observe(e)});})();
+</script>
+
+</body>
+</html>

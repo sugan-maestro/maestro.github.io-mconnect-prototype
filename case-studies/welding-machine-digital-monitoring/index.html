@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Welding Machine Monitoring Case Study | Bull Machines</title>
+<meta name="description" content="Bull Machines, Coimbatore, could not tell how long its welding machines actually welded. How arc-on monitoring turned estimated utilisation into a measured, shift-wise number.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+<style>
+/* ---- customer story additions ---- */
+.st-side{display:grid;gap:16px}
+.st-side .logos{margin-top:0}
+.st-side .slot{min-height:240px}
+.dtop{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
+.dtop .eb{margin:0}
+.shift-g{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:start}
+.shift-g .slot{min-height:320px;background:#fff}
+@media (max-width:900px){.shift-g{grid-template-columns:minmax(0,1fr);gap:24px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- Release B menu (final): Product, Solutions, Customers, Resources, About, Contact, phone, one orange button -->
+<header class="hdr" id="hdr">
+<div class="wrap">
+  <a class="logo" href="../../" aria-label="M-Connect home"><img src="../../assets/img/mconnect-navy.png" alt="M-Connect Industrial IoT" width="192" height="28"></a>
+  <ul class="menu" id="menu" aria-label="Main">
+    <li><button class="dt" type="button" aria-haspopup="true">Product <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+      <div class="dd"><ul>
+        <li><a href="../../how-it-works/">How it works<small>Direct or through a gateway</small></a></li>
+        <li><a href="../../plant-hub/">Plant Hub<small>The on-premises server</small></a></li>
+        <li><a href="../../manufacturing-monitoring-software/">Software platform<small>What your team sees and does</small></a></li>
+        <li><a href="../../industrial-iot-gateways/">Gateways<small>Four models, one for each machine</small></a></li>
+      </ul></div></li>
+    <li><button class="dt" type="button" aria-haspopup="true">Solutions <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+      <div class="dd"><ul>
+        <li><a href="../../oee-monitoring-software/">OEE monitoring</a></li>
+        <li><a href="../../production-monitoring-software/">Production monitoring</a></li>
+        <li><a href="../../manufacturing-execution-system/">MES</a></li>
+      </ul></div></li>
+    <li><a href="../../case-studies/" aria-current="page">Customers</a></li>
+    <li><button class="dt" type="button" aria-haspopup="true">Resources <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+      <div class="dd"><ul>
+        <li><a href="../../blogs/">Blog</a></li>
+        <li><a href="../../blogs/#m-connect-4-1">Product updates</a></li>
+        <li><a href="../../faq/">FAQ</a></li>
+        <li><a href="#brochure-pdf-to-add">Brochure (PDF)</a></li>
+      </ul></div></li>
+    <li><a href="../../about/">About</a></li>
+    <li><a href="../../contact/">Contact</a></li>
+  </ul>
+  <div class="hdr-r">
+    <a class="tel" href="tel:+919788817888" aria-label="Call +91 97888 17888"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg><span>+91 97888 17888</span></a>
+    <a class="btn btn-p" href="../../request-demo/" style="min-height:44px;padding:0 20px">Request a demo</a>
+    <a class="maestro" href="https://themaestro.in" aria-label="Maestro Technology Services"><img src="../../assets/img/maestro.png" alt="Maestro" width="100" height="24"></a>
+  </div>
+  <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+</div>
+</header>
+
+<main id="main">
+<!-- HERO: logo + photo -->
+<section class="hero" aria-labelledby="h1">
+<div class="wrap">
+  <nav class="crumb" aria-label="Breadcrumb"><a href="../../">Home</a> / <a href="../../case-studies/">Case studies</a> / Bull Machines</nav>
+  <div class="hero-g">
+    <div>
+      <p class="eb">Customer story · Construction &amp; agricultural equipment</p>
+      <h1 id="h1">How Bull Machines put a number on welding machine utilisation</h1>
+      <p class="lead">Bull Machines could not measure how much of a shift its welding machines spent actually welding. Utilisation was estimated from observation and manual logs, and supervisors walked the floor to find out what a screen should have told them. M-Connect gateways now read arc-on and arc-off at each welding machine.</p>
+      <div class="meta"><span><b>Client:</b> Bull Machines Pvt. Ltd.</span><span><b>Industry:</b> Construction &amp; agricultural equipment</span><span><b>Location:</b> Trichy Road, Coimbatore</span></div>
+      <div class="ctas">
+        <a class="btn btn-p" href="../../request-demo/">Request a demo <span aria-hidden="true">→</span></a>
+        <a class="btn btn-wa" href="https://wa.me/917448295779"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>WhatsApp us</a>
+      </div>
+    </div>
+    <div class="st-side">
+      <div class="logos"><div class="lg">Bull Machines Pvt. Ltd.<small>Text tile until the logo file is approved</small></div></div>
+      <div class="slot"><div><b>Approved photo goes here</b>A welding station with its M-Connect gateway in the Bull Machines fabrication shop, once approved.</div></div>
+    </div>
+  </div>
+  <div class="hero-pad"></div>
+</div>
+</section>
+
+<!-- STORY -->
+<section class="sec" aria-labelledby="s1">
+<div class="wrap art-g">
+  <article class="prose fi">
+    <h2 id="s1">The problem: nobody knew the real arc-on time</h2>
+    <p>Bull Machines Pvt. Ltd. makes construction and agricultural equipment on Trichy Road, Coimbatore, for domestic and international markets. It is part of the AV Group, which has more than six decades of industrial history. In the fabrication shop, manual and robotic welding decide structural strength, dimensional accuracy and how much the shop can turn out.</p>
+    <p>Yet welding was tracked through manual logs and what operators reported. That caused three problems:</p>
+    <ul>
+      <li><b>Little live visibility.</b> Manual logs and operator inputs gave only a rough picture of what each welding machine was doing.</li>
+      <li><b>Utilisation was guessed.</b> With nothing automatic, nobody could measure real arc running time and idle time across shifts.</li>
+      <li><b>Late, patchy information.</b> Data from manual records arrived late and did not always agree, which made analysis and decisions hard.</li>
+    </ul>
+    <p>Before M-Connect there was no arc-on measurement, utilisation was estimated rather than measured, logs were inconsistent and late, and there was no view by shift.</p>
+
+    <h3>What the shop needed</h3>
+    <ul>
+      <li>Live status for each welding machine, specifically arc running and idle</li>
+      <li>Industrial IoT gateways on the welding machines to detect the arc state automatically</li>
+      <li>Central dashboards so supervisors can see every machine’s state across the shop floor</li>
+    </ul>
+
+    <h2>What was installed</h2>
+    <p>Maestro Technology Services deployed M-Connect across the welding shop, focused on arc running and idle states. It went in with little disruption to production and fitted into the existing shop-floor setup.</p>
+    <table>
+      <caption class="sr">What was installed at Bull Machines</caption>
+      <thead><tr><th scope="col">Item</th><th scope="col">What the record shows</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Machine connection</th><td>An M-Connect industrial IoT gateway at each welding machine. No machine modification was needed.</td></tr>
+        <tr><th scope="row">Plant Hub</th><td>Not stated in the published story. <span class="tbc">To confirm</span></td></tr>
+        <tr><th scope="row">Software</th><td>Central M-Connect dashboard with shift-wise and daily reports.</td></tr>
+      </tbody>
+    </table>
+    <h3>1. Gateway at each welding machine</h3>
+    <p>The gateways read the electrical signals that match each machine’s operating state. That gives continuous, automatic detection of arc-on and arc-off events, with no operator input and no change to the welding machine.</p>
+    <h3>2. Live machine activity</h3>
+    <p>Each welding machine’s state is tracked live, separating arc running (productive) from idle, in every shift. The team sees actual use against available production time, shift by shift and machine by machine.</p>
+    <h3>3. One dashboard for the shop</h3>
+    <p>All machine data comes together in one M-Connect dashboard for supervisors and operations staff. They can spot underperforming machines, long idle periods and anything unusual without walking the floor. Reports come shift-wise and daily for structured reviews.</p>
+
+    <h2>The result</h2>
+    <p>Manual, inconsistent tracking was replaced by automatic machine monitoring. The outcomes in the published story are below, shown once Bull Machines re-approves them. <span class="tbc">To confirm</span></p>
+    <ul>
+      <li>Live arc-on and idle states for every welding machine on the floor</li>
+      <li>Arc running time captured automatically, with no manual estimates</li>
+      <li>Shift-wise and daily utilisation reports produced automatically</li>
+      <li>A central dashboard for supervisors, without floor walks</li>
+      <li>A solid base for improving welding productivity step by step</li>
+    </ul>
+    <p>The honest version of this result is not a percentage. A supervisor who used to walk the shop to see which welding stations were live now opens one screen, and the daily utilisation report is produced without anyone compiling it. What the plant does with that number is a separate decision, but now it has one.</p>
+    <p>The same signals feed M-Connect’s <a href="../../manufacturing-monitoring-software/">machine monitoring software</a> and <a href="../../production-monitoring-software/">production monitoring software</a>. For the background, read <a href="../../blogs/welding-machine-utilization-iot/">how much of a welding shift is actually arc-on time</a>.</p>
+
+    <h2>In their words</h2>
+    <div class="slot"><div><b>Approved customer quote goes here</b>A named quote from Bull Machines, with the person’s name and role, once approved. <span class="tbc">To confirm</span></div></div>
+  </article>
+
+  <aside class="aside" aria-label="Key facts and next steps">
+    <div class="kf">
+      <dl>
+        <div><dt>Client</dt><dd>Bull Machines Pvt. Ltd., Trichy Road, Coimbatore</dd></div>
+        <div><dt>Industry</dt><dd>Construction and agricultural equipment</dd></div>
+        <div><dt>Problem</dt><dd>Welding utilisation estimated, not measured</dd></div>
+        <div><dt>Installed</dt><dd>Gateways at each welding machine, central dashboard</dd></div>
+        <div><dt>Connection</dt><dd>Through gateways, no machine modification</dd></div>
+        <div><dt>Plant Hub</dt><dd><span class="tbc">To confirm</span></dd></div>
+        <div><dt>Result</dt><dd>Arc-on time measured, shift reports automatic <span class="tbc">To confirm</span></dd></div>
+      </dl>
+    </div>
+    <a class="lcard" href="../../production-monitoring-software/"><h3>Production monitoring</h3><p>Live machine state and shift reports against the plan.</p><span class="more">See production monitoring <span aria-hidden="true">→</span></span></a>
+    <a class="btn btn-s" href="../../request-demo/">Request a demo</a>
+  </aside>
+</div>
+</section>
+
+<!-- APPROVED SHIFT VIEW -->
+<section class="sec cv" aria-labelledby="s2">
+<div class="wrap">
+  <div class="shead fi">
+    <p class="eb">The shift view</p>
+    <h2 id="s2">What the supervisor sees for one shift.</h2>
+    <div class="rule" aria-hidden="true"></div>
+  </div>
+  <div class="shift-g fi">
+    <div class="slot"><div><b>Approved shift view goes here</b>A real M-Connect shift screen from the Bull Machines welding shop, once the customer approves it, or the same screen with demo data and a “Demo data” label.</div></div>
+    <div>
+      <p>For each welding machine, the shift view shows:</p>
+      <ul class="incl" style="margin-top:16px">
+        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span><b>Arc-on time.</b> How long the machine was actually welding.</span></li>
+        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span><b>Idle time.</b> How long it was on but not welding.</span></li>
+        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span><b>Live state.</b> Which stations are welding right now.</span></li>
+        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span><b>Shift and daily reports.</b> Produced automatically, for the review meeting.</span></li>
+      </ul>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- MORE STORIES -->
+<section class="sec" aria-labelledby="s3">
+<div class="wrap">
+  <div class="shead fi">
+    <p class="eb">More customer stories</p>
+    <h2 id="s3">Two more Coimbatore factories.</h2>
+    <div class="rule" aria-hidden="true"></div>
+  </div>
+  <div class="grid2 fi">
+    <a class="lcard" href="../../case-studies/automotive-component-traceability/"><p class="eb" style="margin:0">Doiter Castings · Automotive</p><h3>How Doiter Castings told twelve identical components apart</h3><p>Automated inspection and a barcode-linked digital record for every die-cast part.</p><span class="more">Read the story <span aria-hidden="true">→</span></span></a>
+    <a class="lcard" href="../../case-studies/production-monitoring-erp-integration/"><p class="eb" style="margin:0">L.G. Balakrishnan &amp; Bros · Stamping</p><h3>How LGB connected its stamping machines to SAP</h3><p>Handwritten run time and downtime replaced by live machine data, with a reason required before a stopped machine restarts.</p><span class="more">Read the story <span aria-hidden="true">→</span></span></a>
+  </div>
+</div>
+</section>
+</main>
+
+<section class="band on-navy " aria-labelledby="sb">
+<div class="wrap">
+  <div>
+    <p class="eb">Request a demo</p>
+    <h2 id="sb">How much are your welding machines really welding?</h2>
+    <p>Tell us how many welding sets you run and how you track them today. We’ll show you arc-on time on machines like yours.</p>
+    <div class="ctas">
+      <a class="btn btn-p" href="../../request-demo/">Request a demo <span aria-hidden="true">→</span></a>
+      <a class="btn btn-wa" href="https://wa.me/917448295779"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>WhatsApp us</a>
+    </div>
+  </div>
+  <div class="reach">
+    <span class="k">CALL</span><a href="tel:+919788817888">+91 97888 17888</a>
+    <span class="k">EMAIL</span><a href="mailto:sales@themaestro.in">sales@themaestro.in</a>
+    <span class="k">HOURS</span>Mon–Sat, 9 AM–6 PM IST
+  </div>
+</div>
+</section>
+
+<footer class="ftr">
+<div class="wrap">
+  <div class="fg">
+    <div>
+      <img src="../../assets/img/mconnect-white.png" alt="M-Connect Industrial IoT" width="192" height="28" style="height:28px;width:auto">
+      <div class="lockup" aria-label="Connect, Monitor, Improve"><span>CONNECT</span><span class="m">MONITOR</span><span>IMPROVE</span></div>
+      <div class="stats"><div><b>900+</b><span>projects completed</span></div><div><b>14+</b><span>years in software &amp; IIoT</span></div><div><b>12+</b><span>countries served</span></div></div>
+      <div class="apps"><a href="https://play.google.com/store/apps/details?id=com.maestro.mconnect">Get it on Google Play</a><a href="https://apps.apple.com/in/app/mconnecti4/id6769354511">Download on the App Store</a></div>
+    </div>
+    <div><p class="fh">PRODUCT</p><ul>
+      <li><a href="../../how-it-works/">How it works</a></li><li><a href="../../plant-hub/">Plant Hub</a></li>
+      <li><a href="../../manufacturing-monitoring-software/">Software platform</a></li><li><a href="../../industrial-iot-gateways/">Gateways</a></li></ul></div>
+    <div><p class="fh">SOLUTIONS</p><ul>
+      <li><a href="../../oee-monitoring-software/">OEE monitoring</a></li><li><a href="../../production-monitoring-software/">Production monitoring</a></li>
+      <li><a href="../../manufacturing-execution-system/">MES</a></li><li><a href="../../case-studies/">Case studies</a></li></ul></div>
+    <div><p class="fh">RESOURCES</p><ul>
+      <li><a href="../../blogs/">Blog</a></li><li><a href="../../blogs/#m-connect-4-1">Product updates</a></li>
+      <li><a href="../../faq/">FAQ</a></li><li><a href="#brochure-pdf-to-add">Brochure (PDF)</a></li></ul></div>
+    <div><p class="fh">CONTACT</p>
+      <p>Maestro Technology Services Pvt. Ltd.<br>Site No. 4, Maestro Building, SP Garden,<br>Sathy Road, Vilankurichi, Coimbatore 641035</p>
+      <p style="margin-top:10px"><a href="tel:+919788817888">+91 97888 17888</a> · <a href="https://wa.me/917448295779">WhatsApp</a><br><a href="mailto:sales@themaestro.in">sales@themaestro.in</a><br>Mon–Sat, 9 AM–6 PM IST</p>
+      <div class="qr"><div class="box" aria-hidden="true">QR to the demo page</div><span class="small">Scan to book a demo</span></div>
+    </div>
+  </div>
+  <div class="fbar">
+    <span>© 2026 Maestro Technology Services Pvt. Ltd.</span>
+    <a class="maestro" href="https://themaestro.in" aria-label="Maestro Technology Services website"><img src="../../assets/img/maestro.png" alt="Maestro" width="100" height="24"></a>
+    <a href="../../privacy-policy/">Privacy</a><a href="../../terms/">Terms</a>
+    <span class="soc">
+      <a href="https://www.linkedin.com/company/maestrotech" aria-label="Maestro on LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.2c0-1.24-.02-2.84-1.73-2.84-1.73 0-2 1.35-2 2.75V21h-4z"/></svg></a>
+      <a href="https://www.youtube.com/user/TheMaestrotechnology" aria-label="Maestro on YouTube"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.1V8.9l5.8 3.1z"/></svg></a>
+      <a href="https://www.instagram.com/maestrotechnology/" aria-label="Maestro on Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+    </span>
+  </div>
+  <span class="concept">Concept site for review · not the live site · phone and WhatsApp numbers pending the MD’s decision 1.</span>
+</div>
+</footer>
+
+<div class="mbar" role="region" aria-label="Quick contact">
+  <a class="btn btn-p" href="../../request-demo/">Request a demo</a>
+  <a class="btn btn-wa" href="https://wa.me/917448295779"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>WhatsApp</a>
+</div>
+
+<script>
+document.documentElement.classList.add('js');
+(function(){var b=document.getElementById('burger'),h=document.getElementById('hdr');
+b.addEventListener('click',function(){var o=h.classList.toggle('open');b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu');});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&h.classList.contains('open')){h.classList.remove('open');b.setAttribute('aria-expanded','false');b.focus();}});})();
+(function(){var els=document.querySelectorAll('.fi');if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){els.forEach(function(e){e.classList.add('in')});return;}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px'});els.forEach(function(e){io.observe(e)});})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Machine-Level Energy Monitoring in Factories | M-Connect</title>
+<meta name="description" content="Your EB bill is one number for the whole plant. What machine-level energy monitoring shows, the metering hardware it needs, and how it relates to machine idle time.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+<style>
+/* ---- blog post additions ---- */
+.prose .dpanel{margin:28px 0 24px;padding:24px}
+.dtop{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.dtop .eb{margin:0}
+.formula{font:600 16px/24px Montserrat,sans-serif;color:var(--ink);background:var(--panel);border:1px solid var(--bd);border-radius:12px;padding:14px 18px}
+.prose .dpanel p.small{margin:12px 0 0}
+.prose .point{margin:24px 0}
+.prose .point p{margin:8px 0 0}
+.mtr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.mtr .bx{background:#fff;border:1px solid var(--bd);border-radius:12px;padding:16px 18px;font-size:15px;line-height:23px}
+.mtr .bx.need{border:1.5px dashed var(--navy)}
+.mtr .bx .k{display:block;font:700 12px/1 Montserrat,sans-serif;letter-spacing:.1em;color:var(--ort);margin-bottom:8px}
+.mtr .bx.need .k{color:var(--navy)}
+.mtr .bx b{display:block;font:600 16px/24px Montserrat,sans-serif;color:var(--ink);margin-bottom:4px}
+.mtr .join{grid-column:1/-1;position:relative;margin-top:28px;background:var(--navy);border-color:var(--navy);color:#DCE3F2}
+.mtr .join b{color:#fff}.mtr .join .k{color:#FFB083}
+.mtr .join .tbc{color:#FFB083}
+.mtr .join::before{content:"";position:absolute;left:50%;top:-24px;height:18px;border-left:2.5px solid var(--or)}
+.mtr .join::after{content:"";position:absolute;left:calc(50% - 5px);top:-8px;border-left:6px solid transparent;border-right:6px solid transparent;border-top:8px solid var(--or)}
+@media (max-width:700px){.mtr{grid-template-columns:minmax(0,1fr)}}
+.aside .cblock p{margin:8px 0 16px;font-size:15.5px;line-height:24px}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- Release B menu (final): Product, Solutions, Customers, Resources, About, Contact, phone, one orange button -->
+<header class="hdr" id="hdr">
+<div class="wrap">
+  <a class="logo" href="../../" aria-label="M-Connect home"><img src="../../assets/img/mconnect-navy.png" alt="M-Connect Industrial IoT" width="192" height="28"></a>
+  <ul class="menu" id="menu" aria-label="Main">
+    <li><button class="dt" type="button" aria-haspopup="true">Product <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+      <div class="dd"><ul>
+        <li><a href="../../how-it-works/">How it works<small>Direct or through a gateway</small></a></li>
+        <li><a href="../../plant-hub/">Plant Hub<small>The on-premises server</small></a></li>
+        <li><a href="../../manufacturing-monitoring-software/">Software platform<small>What your team sees and does</small></a></li>
+        <li><a href="../../industrial-iot-gateways/">Gateways<small>Four models, one for each machine</small></a></li>
+      </ul></div></li>
+    <li><button class="dt" type="button" aria-haspopup="true">Solutions <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+      <div class="dd"><ul>
+        <li><a href="../../oee-monitoring-software/">OEE monitoring</a></li>
+        <li><a href="../../production-monitoring-software/">Production monitoring</a></li>
+        <li><a href="../../manufacturing-execution-system/">MES</a></li>
+      </ul></div></li>
+    <li><a href="../../case-studies/">Customers</a></li>
+    <li><button class="dt cur" type="button" aria-haspopup="true">Resources <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+      <div class="dd"><ul>
+        <li><a href="../../blogs/">Blog</a></li>
+        <li><a href="../../blogs/#m-connect-4-1">Product updates</a></li>
+        <li><a href="../../faq/">FAQ</a></li>
+        <li><a href="#brochure-pdf-to-add">Brochure (PDF)</a></li>
+      </ul></div></li>
+    <li><a href="../../about/">About</a></li>
+    <li><a href="../../contact/">Contact</a></li>
+  </ul>
+  <div class="hdr-r">
+    <a class="tel" href="tel:+919788817888" aria-label="Call +91 97888 17888"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg><span>+91 97888 17888</span></a>
+    <a class="btn btn-p" href="../../request-demo/" style="min-height:44px;padding:0 20px">Request a demo</a>
+    <a class="maestro" href="https://themaestro.in" aria-label="Maestro Technology Services"><img src="../../assets/img/maestro.png" alt="Maestro" width="100" height="24"></a>
+  </div>
+  <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+</div>
+</header>
+
+<main id="main">
+<!-- HERO -->
+<section class="hero plain" aria-labelledby="h1">
+<div class="wrap">
+  <nav class="crumb" aria-label="Breadcrumb"><a href="../../">Home</a> / <a href="../../blogs/">Blog</a> / Energy monitoring</nav>
+  <p class="eb">Energy management</p>
+  <h1 id="h1">Which machine is burning your electricity?</h1>
+  <p class="lead measure" style="margin-top:22px">Machine-level energy monitoring measures how much electricity each machine draws in each state, instead of one figure for the whole plant at the end of the month. It needs a meter on each machine.</p>
+  <div class="byline"><span><b>Author:</b> <span class="tbc">To confirm</span></span><span><b>Date:</b> <span class="tbc">To confirm</span></span><span>5 min read</span></div>
+</div>
+</section>
+
+<!-- ARTICLE -->
+<section class="sec" aria-labelledby="s1">
+<div class="wrap art-g">
+  <article class="prose fi">
+    <h2 id="s1">Energy as a manufacturing cost</h2>
+    <p>Machine-level energy monitoring measures how much electricity each machine draws in each state (running, idle and standing by) instead of giving you one figure for the whole plant at the end of the month. That is the difference between knowing your EB bill went up and knowing which machine did it.</p>
+    <p>Most plants have one main meter. It cannot tell you that a compressor runs all night, that an induction furnace draws nearly as much idling as cutting, or that one shift consistently costs more per part than the other. A meter on each machine can.</p>
+    <p>Energy sits next to the <a href="../../blogs/machine-capacity-analysis/">idle hours a monitoring system has already found</a>: the same idle machine is both lost output and a standing electricity bill.</p>
+
+    <div class="point">
+      <b class="mont">The metering requirement</b>
+      <p>Energy readings need separate metering hardware: an energy meter on each machine’s supply, installed by an electrician. Machine monitoring on its own records when a machine runs, idles or stops. It does not measure electricity. Energy monitoring is not a standard M-Connect feature. Whether M-Connect can show your meters’ readings alongside machine state is a question for each project. <span class="tbc">To confirm</span></p>
+    </div>
+
+    <h2>Why a plant meter is not enough</h2>
+    <p>Traditional monitoring does not show how individual machines use power in different production states. Machine-level meters show which equipment uses the most energy; a plant meter cannot.</p>
+
+    <h2>Measuring energy machine by machine</h2>
+    <p>With a meter on each machine, you can see power use during:</p>
+    <ul>
+      <li>Machining cycles</li>
+      <li>Idle states</li>
+      <li>Standby</li>
+    </ul>
+
+    <h2>What you need to measure it</h2>
+    <figure class="dpanel">
+      <div class="dtop"><p class="eb">Two sources, one answer</p><span class="badge line">Illustrative</span></div>
+      <div class="mtr">
+        <div class="bx"><span class="k">MACHINE STATE</span><b>Running, idle, stopped</b>From machine monitoring: the machine connects directly or through a gateway. No meter needed for this part.</div>
+        <div class="bx need"><span class="k">ENERGY READING</span><b>kWh per machine</b>From a separate energy meter on the machine’s supply. This is extra hardware.</div>
+        <div class="bx join"><span class="k">TOGETHER</span><b>Energy in each state, and per part</b>Matching the two shows what each machine uses while running and while idle. Whether this is shown in M-Connect: <span class="tbc">To confirm</span></div>
+      </div>
+      <p class="small">A diagram of what is needed, not a description of a standard M-Connect feature. Text version: machine state comes from machine monitoring; energy readings come from a separate meter; combining the two gives energy per state and per part.</p>
+    </figure>
+    <p>The M-Connect catalogue lists energy meters over Modbus among the connections of the MCWHV6 edge gateway. <span class="tbc">To confirm</span> If you want energy figures, raise it during the machine survey so the meters can be planned with the rest of the installation.</p>
+
+    <h2>The metric that matters</h2>
+    <p class="formula">Energy intensity = energy consumed ÷ parts produced</p>
+    <p>This tells you how efficient a process is. Energy intensity, in kWh per part, is the most useful figure for comparing machines across shifts and production runs. You need both the meter reading and the part count to work it out.</p>
+
+    <h2>What energy data shows</h2>
+    <p>With meter readings matched to machine state, a plant can find:</p>
+    <ul>
+      <li>Energy-intensive machines</li>
+      <li>Energy used while machines sit idle</li>
+      <li>Where energy use can be cut</li>
+    </ul>
+
+    <h2>Managing energy</h2>
+    <p>Manufacturers can cut running costs by making machines more energy-efficient and by scheduling production better. The first step costs nothing extra: cut the idle hours, and the electricity those idle machines draw goes with them.</p>
+
+    <h2>Conclusion</h2>
+    <p>Machine-level energy monitoring gives the visibility needed to control energy costs. It needs metering hardware on each machine. Machine monitoring tells you when and for how long each machine sits idle, which is often where the waste starts.</p>
+  </article>
+
+  <aside class="aside" aria-label="Related pages and next steps">
+    <div class="kf">
+      <dl>
+        <div><dt>Topic</dt><dd>Machine-level power use, energy per part</dd></div>
+        <div><dt>Needs</dt><dd>A separate energy meter on each machine</dd></div>
+      </dl>
+    </div>
+    <a class="lcard" href="../../manufacturing-monitoring-software/"><p class="eb" style="margin:0">Related page</p><h3>Machine monitoring software</h3><p>Running, idle and stopped time for every machine, by shift.</p><span class="more">See the software <span aria-hidden="true">→</span></span></a>
+    <div class="cblock"><span class="k">Ask about your plant</span><p>Planning meters? Raise it in the free machine survey.</p><a class="btn btn-p" href="../../request-demo/">Request a demo <span aria-hidden="true">→</span></a></div>
+    <a class="tlink" href="../../how-it-works/">How machines connect to M-Connect <span aria-hidden="true">→</span></a>
+  </aside>
+</div>
+</section>
+</main>
+
+<section class="band on-navy " aria-labelledby="sb">
+<div class="wrap">
+  <div>
+    <p class="eb">Request a demo</p>
+    <h2 id="sb">Start with the idle hours.</h2>
+    <p>Tell us your machine count. We’ll show you how M-Connect measures running and idle time on machines like yours.</p>
+    <div class="ctas">
+      <a class="btn btn-p" href="../../request-demo/">Request a demo <span aria-hidden="true">→</span></a>
+      <a class="btn btn-wa" href="https://wa.me/917448295779"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>WhatsApp us</a>
+    </div>
+  </div>
+  <div class="reach">
+    <span class="k">CALL</span><a href="tel:+919788817888">+91 97888 17888</a>
+    <span class="k">EMAIL</span><a href="mailto:sales@themaestro.in">sales@themaestro.in</a>
+    <span class="k">HOURS</span>Mon–Sat, 9 AM–6 PM IST
+  </div>
+</div>
+</section>
+
+<footer class="ftr">
+<div class="wrap">
+  <div class="fg">
+    <div>
+      <img src="../../assets/img/mconnect-white.png" alt="M-Connect Industrial IoT" width="192" height="28" style="height:28px;width:auto">
+      <div class="lockup" aria-label="Connect, Monitor, Improve"><span>CONNECT</span><span class="m">MONITOR</span><span>IMPROVE</span></div>
+      <div class="stats"><div><b>900+</b><span>projects completed</span></div><div><b>14+</b><span>years in software &amp; IIoT</span></div><div><b>12+</b><span>countries served</span></div></div>
+      <div class="apps"><a href="https://play.google.com/store/apps/details?id=com.maestro.mconnect">Get it on Google Play</a><a href="https://apps.apple.com/in/app/mconnecti4/id6769354511">Download on the App Store</a></div>
+    </div>
+    <div><p class="fh">PRODUCT</p><ul>
+      <li><a href="../../how-it-works/">How it works</a></li><li><a href="../../plant-hub/">Plant Hub</a></li>
+      <li><a href="../../manufacturing-monitoring-software/">Software platform</a></li><li><a href="../../industrial-iot-gateways/">Gateways</a></li></ul></div>
+    <div><p class="fh">SOLUTIONS</p><ul>
+      <li><a href="../../oee-monitoring-software/">OEE monitoring</a></li><li><a href="../../production-monitoring-software/">Production monitoring</a></li>
+      <li><a href="../../manufacturing-execution-system/">MES</a></li><li><a href="../../case-studies/">Case studies</a></li></ul></div>
+    <div><p class="fh">RESOURCES</p><ul>
+      <li><a href="../../blogs/">Blog</a></li><li><a href="../../blogs/#m-connect-4-1">Product updates</a></li>
+      <li><a href="../../faq/">FAQ</a></li><li><a href="#brochure-pdf-to-add">Brochure (PDF)</a></li></ul></div>
+    <div><p class="fh">CONTACT</p>
+      <p>Maestro Technology Services Pvt. Ltd.<br>Site No. 4, Maestro Building, SP Garden,<br>Sathy Road, Vilankurichi, Coimbatore 641035</p>
+      <p style="margin-top:10px"><a href="tel:+919788817888">+91 97888 17888</a> · <a href="https://wa.me/917448295779">WhatsApp</a><br><a href="mailto:sales@themaestro.in">sales@themaestro.in</a><br>Mon–Sat, 9 AM–6 PM IST</p>
+      <div class="qr"><div class="box" aria-hidden="true">QR to the demo page</div><span class="small">Scan to book a demo</span></div>
+    </div>
+  </div>
+  <div class="fbar">
+    <span>© 2026 Maestro Technology Services Pvt. Ltd.</span>
+    <a class="maestro" href="https://themaestro.in" aria-label="Maestro Technology Services website"><img src="../../assets/img/maestro.png" alt="Maestro" width="100" height="24"></a>
+    <a href="../../privacy-policy/">Privacy</a><a href="../../terms/">Terms</a>
+    <span class="soc">
+      <a href="https://www.linkedin.com/company/maestrotech" aria-label="Maestro on LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.2c0-1.24-.02-2.84-1.73-2.84-1.73 0-2 1.35-2 2.75V21h-4z"/></svg></a>
+      <a href="https://www.youtube.com/user/TheMaestrotechnology" aria-label="Maestro on YouTube"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.1V8.9l5.8 3.1z"/></svg></a>
+      <a href="https://www.instagram.com/maestrotechnology/" aria-label="Maestro on Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+    </span>
+  </div>
+  <span class="concept">Concept site for review · not the live site · phone and WhatsApp numbers pending the MD’s decision 1.</span>
+</div>
+</footer>
+
+<div class="mbar" role="region" aria-label="Quick contact">
+  <a class="btn btn-p" href="../../request-demo/">Request a demo</a>
+  <a class="btn btn-wa" href="https://wa.me/917448295779"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>WhatsApp</a>
+</div>
+
+<script>
+document.documentElement.classList.add('js');
+(function(){var b=document.getElementById('burger'),h=document.getElementById('hdr');
+b.addEventListener('click',function(){var o=h.classList.toggle('open');b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu');});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&h.classList.contains('open')){h.classList.remove('open');b.setAttribute('aria-expanded','false');b.focus();}});})();
+(function(){var els=document.querySelectorAll('.fi');if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){els.forEach(function(e){e.classList.add('in')});return;}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px'});els.forEach(function(e){io.observe(e)});})();
+</script>
+
+</body>
+</html>

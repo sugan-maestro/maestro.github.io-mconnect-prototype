@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Industrial IoT Gateway for CNC & Machine Data | M-Connect</title>
+<meta name="description" content="M-Connect gateways read run, idle and stop signals from machines that can’t connect directly. Four models: without HMI, with HMI, touch UI and the new edge gateway.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+/* ---- Gateways additions ---- */
+.hero-prods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.hero-prods figure{margin:0;background:var(--panel);border:1px solid var(--bd);border-radius:12px;aspect-ratio:4/3;display:grid;place-items:center;padding:14px;position:relative}
+.hero-prods img{max-height:100%;width:auto;object-fit:contain}
+.hero-prods figcaption{position:absolute;left:12px;bottom:10px;font:600 11.5px/1 Montserrat,sans-serif;letter-spacing:.08em;color:var(--ort)}
+.prod .pb h3 small{display:block;font:400 14px/22px 'Open Sans',sans-serif;color:var(--mu);margin-top:2px}
+.prod .specs .tbc{margin-left:4px}
+.ctbl tbody td .small{display:block;color:var(--mu)}
+.ctbl thead th small{display:block;font:600 11px/1.3 Montserrat;letter-spacing:.08em;color:var(--ort);margin-top:4px}
+.chooser .pills{margin-top:12px}
+.chooser .q legend{font-size:16px}
+.cres .big a{color:inherit}
+.cres .tag{margin-bottom:8px}
+.cres.sugg{border-color:var(--navy)}
+.cres.sugg .ln{border-top:3px dashed var(--navy)}
+.cres.direct{border-color:var(--or)}
+.cres.ask{border-color:var(--ort)}
+.cres.ask .ln{border-top:3px dotted var(--ort)}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- Release B menu (final): Product, Solutions, Customers, Resources, About, Contact, phone, one orange button -->
+<header class="hdr" id="hdr">
+<div class="wrap">
+  <a class="logo" href="../" aria-label="M-Connect home"><img src="../assets/img/mconnect-navy.png" alt="M-Connect Industrial IoT" width="192" height="28"></a>
+  <ul class="menu" id="menu" aria-label="Main">
+    <li><button class="dt cur" type="button" aria-haspopup="true">Product <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+      <div class="dd"><ul>
+        <li><a href="../how-it-works/">How it works<small>Direct or through a gateway</small></a></li>
+        <li><a href="../plant-hub/">Plant Hub<small>The on-premises server</small></a></li>
+        <li><a href="../manufacturing-monitoring-software/">Software platform<small>What your team sees and does</small></a></li>
+        <li><a href="../industrial-iot-gateways/">Gateways<small>Four models, one for each machine</small></a></li>
+      </ul></div></li>
+    <li><button class="dt" type="button" aria-haspopup="true">Solutions <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+      <div class="dd"><ul>
+        <li><a href="../oee-monitoring-software/">OEE monitoring</a></li>
+        <li><a href="../production-monitoring-software/">Production monitoring</a></li>
+        <li><a href="../manufacturing-execution-system/">MES</a></li>
+      </ul></div></li>
+    <li><a href="../case-studies/">Customers</a></li>
+    <li><button class="dt" type="button" aria-haspopup="true">Resources <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+      <div class="dd"><ul>
+        <li><a href="../blogs/">Blog</a></li>
+        <li><a href="../blogs/#m-connect-4-1">Product updates</a></li>
+        <li><a href="../faq/">FAQ</a></li>
+        <li><a href="#brochure-pdf-to-add">Brochure (PDF)</a></li>
+      </ul></div></li>
+    <li><a href="../about/">About</a></li>
+    <li><a href="../contact/">Contact</a></li>
+  </ul>
+  <div class="hdr-r">
+    <a class="tel" href="tel:+919788817888" aria-label="Call +91 97888 17888"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg><span>+91 97888 17888</span></a>
+    <a class="btn btn-p" href="../request-demo/" style="min-height:44px;padding:0 20px">Request a demo</a>
+    <a class="maestro" href="https://themaestro.in" aria-label="Maestro Technology Services"><img src="../assets/img/maestro.png" alt="Maestro" width="100" height="24"></a>
+  </div>
+  <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+</div>
+</header>
+
+<main id="main">
+<!-- HERO -->
+<section class="hero" aria-labelledby="h1">
+<div class="wrap">
+  <nav class="crumb" aria-label="Breadcrumb"><a href="../">Home</a> / Gateways</nav>
+  <div class="hero-g">
+    <div>
+      <p class="eb">Gateways</p>
+      <h1 id="h1">Industrial IoT Gateways for CNC and Conventional Machines</h1>
+      <p class="accent">Gateways for machines that need them.</p>
+      <p class="lead">An M-Connect gateway sits at the machine and reads its signals (running, idle, stopped, cycle complete, alarm) without touching the controller or its programs. Choose the gateway that suits how your operators work, and mix types freely, machine by machine.</p>
+      <div class="ctas">
+        <a class="btn btn-p" href="../request-demo/">Request a demo <span aria-hidden="true">→</span></a>
+        <a class="btn btn-s" href="../request-demo/">Get a hardware quote</a>
+      </div>
+    </div>
+    <div class="hero-prods" aria-label="The four M-Connect gateways">
+      <figure><img src="../assets/img/mcwhv5.webp" width="729" height="620" alt="MCWHV5 gateway without HMI, a compact metal unit with no screen"><figcaption>MCWHV5</figcaption></figure>
+      <figure><img src="../assets/img/mchmiv5.webp" width="603" height="648" alt="MCHMIV5 gateway with a 20 by 4 LCD and membrane keypad"><figcaption>MCHMIV5</figcaption></figure>
+      <figure><img src="../assets/img/mctouv5.webp" width="563" height="648" alt="MCTOUV5 gateway with an 8 inch touchscreen"><figcaption>MCTOUV5</figcaption></figure>
+      <figure><img src="../assets/img/mcwhv6.webp" width="964" height="614" alt="MCWHV6 industrial IoT edge gateway, a rail-mount unit"><figcaption>MCWHV6</figcaption></figure>
+    </div>
+  </div>
+  <div class="hero-pad"></div>
+</div>
+</section>
+
+<!-- 1 DO YOU NEED ONE -->
+<section class="sec" aria-labelledby="s1">
+<div class="wrap">
+  <div class="shead fi">
+    <p class="eb">Check first</p>
+    <h2 id="s1">Not every machine needs a gateway.</h2>
+    <div class="rule" aria-hidden="true"></div>
+    <p class="lead measure">Machines with compatible connectivity link directly to Plant Hub over your network, with no extra hardware at the machine. A gateway is for the machines that need data acquisition: older controls, manual machines, welding sets, or CNCs where the machine language isn’t switched on.</p>
+  </div>
+  <div class="grid2 fi">
+    <div class="route"><span class="ln" aria-hidden="true"></span><div><p class="eb" style="margin:0">Route 1</p><h3>Direct, no gateway</h3><p>The controller speaks a supported machine language, such as OPC UA or FANUC FOCAS, and it is switched on.</p></div></div>
+    <div class="route gw"><span class="ln" aria-hidden="true"></span><div><p class="eb" style="margin:0;color:var(--navy)">Route 2</p><h3>Through a gateway</h3><p>The gateway reads the machine’s own electrical signals and passes them to Plant Hub. No controller changes.</p></div></div>
+  </div>
+  <p style="margin-top:24px"><a class="tlink" href="../how-it-works/">Check your machine in four questions: how M-Connect connects <span aria-hidden="true">→</span></a></p>
+</div>
+</section>
+
+<!-- 2 PRODUCTS -->
+<section class="sec cv" aria-labelledby="s2">
+<div class="wrap">
+  <div class="shead fi">
+    <p class="eb">The range</p>
+    <h2 id="s2">Four gateways, one for each way of working.</h2>
+    <div class="rule" aria-hidden="true"></div>
+    <p class="lead measure">From a headless unit that captures signals on its own, to a touchscreen at the machine, to the new rail-mount edge gateway.</p>
+  </div>
+  <p class="fi" style="margin-top:28px"><span class="badge line">Specs from the catalogue · to confirm with the product team</span></p>
+  <div class="grid4 fi" style="margin-top:20px">
+    <article class="prod">
+      <div class="pw"><img src="../assets/img/mcwhv5.webp" width="729" height="620" alt="MCWHV5 gateway without HMI" loading="lazy"></div>
+      <div class="pb">
+        <p class="code">MCWHV5</p>
+        <h3>Without HMI</h3>
+        <p>Captures machine signals automatically, with no screen or keypad.</p>
+        <dl class="specs">
+          <dt>Power</dt><dd>5–40 V DC</dd>
+          <dt>Inputs</dt><dd>8 opto-isolated</dd>
+          <dt>Connectivity</dt><dd>Ethernet · Wi-Fi 2.4 GHz · 4G</dd>
+        </dl>
+        <div class="chips"><span class="chip">OTA updates</span><span class="chip">Industrial metal enclosure</span></div>
+      </div>
+    </article>
+    <article class="prod">
+      <div class="pw"><img src="../assets/img/mchmiv5.webp" width="603" height="648" alt="MCHMIV5 gateway with HMI" loading="lazy"></div>
+      <div class="pb">
+        <p class="code">MCHMIV5</p>
+        <h3>With HMI</h3>
+        <p>LCD and keypad for operator interaction at the machine.</p>
+        <dl class="specs">
+          <dt>Power</dt><dd>5–40 V DC</dd>
+          <dt>Display</dt><dd>20×4 wide LCD · membrane keypad</dd>
+          <dt>Inputs</dt><dd>8 opto-isolated</dd>
+          <dt>Connectivity</dt><dd>Ethernet · Wi-Fi 2.4 GHz · 4G</dd>
+        </dl>
+        <div class="chips"><span class="chip">OTA updates</span><span class="chip">Operator interaction</span></div>
+      </div>
+    </article>
+    <article class="prod">
+      <div class="pw"><img src="../assets/img/mctouv5.webp" width="563" height="648" alt="MCTOUV5 gateway with touch UI" loading="lazy"></div>
+      <div class="pb">
+        <p class="code">MCTOUV5</p>
+        <h3>Touch UI</h3>
+        <p>Graphical dashboards on a touchscreen at the machine.</p>
+        <dl class="specs">
+          <dt>Power</dt><dd>12–24 V DC · up to 60 min battery backup</dd>
+          <dt>Display</dt><dd>8″ capacitive touch</dd>
+          <dt>Connectivity</dt><dd>Ethernet · Wi-Fi · 4 × USB</dd>
+        </dl>
+        <div class="chips"><span class="chip">Remote updates</span><span class="chip">Graphical dashboards</span></div>
+      </div>
+    </article>
+    <article class="prod">
+      <div class="pw"><span class="badge">New</span><img src="../assets/img/mcwhv6.webp" width="964" height="614" alt="MCWHV6 industrial IoT edge gateway" loading="lazy"></div>
+      <div class="pb">
+        <p class="code">MCWHV6</p>
+        <h3>Industrial IoT Edge Gateway</h3>
+        <p>Rail-mount and PoE-powered: power and data over one Ethernet cable.</p>
+        <dl class="specs">
+          <dt>Power</dt><dd>PoE (IEEE 802.3af) or 7–36 V DC</dd>
+          <dt>I/O</dt><dd>8 isolated inputs · 8 isolated outputs, 500 mA</dd>
+          <dt>Connectivity</dt><dd>Ethernet · Wi-Fi · BLE · isolated RS485 + CAN</dd>
+        </dl>
+        <div class="chips"><span class="chip">Andon &amp; tower lights</span><span class="chip">Rail-mount</span></div>
+      </div>
+    </article>
+  </div>
+</div>
+</section>
+
+<!-- 3 COMPARISON -->
+<section class="sec" aria-labelledby="s3">
+<div class="wrap">
+  <div class="shead fi">
+    <p class="eb">Side by side</p>
+    <h2 id="s3">The four gateways compared.</h2>
+    <div class="rule" aria-hidden="true"></div>
+    <p class="lead measure">A dash means the catalogue and current product page don’t state it yet.</p>
+  </div>
+  <div class="scrollx fi">
+    <table class="ctbl">
+      <caption class="sr">Comparison of the four M-Connect gateways: power, inputs and outputs, display, connectivity and mounting</caption>
+      <thead><tr><th scope="col">Feature</th><th scope="col">Without HMI<small>MCWHV5</small></th><th scope="col">With HMI<small>MCHMIV5</small></th><th scope="col">Touch UI<small>MCTOUV5</small></th><th scope="col">Edge gateway<small>MCWHV6 · New</small></th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Power</th><td>5–40 V DC</td><td>5–40 V DC</td><td>12–24 V DC<span class="small">Up to 60 min battery backup</span></td><td>PoE (IEEE 802.3af) or 7–36 V DC</td></tr>
+        <tr><th scope="row">Inputs and outputs</th><td>8 opto-isolated inputs</td><td>8 opto-isolated inputs</td><td>—</td><td>8 isolated inputs<span class="small">8 isolated outputs, 500 mA</span></td></tr>
+        <tr><th scope="row">Display</th><td>None (headless)</td><td>20×4 wide LCD<span class="small">Membrane keypad</span></td><td>8″ capacitive touch</td><td>—</td></tr>
+        <tr><th scope="row">Connectivity</th><td>Ethernet · Wi-Fi 2.4 GHz · 4G</td><td>Ethernet · Wi-Fi 2.4 GHz · 4G</td><td>Ethernet · Wi-Fi · 4 × USB</td><td>Ethernet · Wi-Fi · BLE<span class="small">Isolated RS485 + CAN</span></td></tr>
+        <tr><th scope="row">Mounting</th><td>Panel mounting<span class="small">Industrial metal enclosure</span></td><td>—<span class="small">Industrial metal enclosure</span></td><td>At the machine</td><td>Rail-mount</td></tr>
+        <tr><th scope="row">Best for</th><td>Signals captured automatically, no operator input</td><td>Operators entering data at the machine</td><td>Graphical dashboards at the machine</td><td>One-cable PoE installs, RS485 or CAN, tower lights</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="tnote fi"><span class="badge line">Specs from the catalogue · to confirm with the product team</span></div>
+</div>
+</section>
+
+<!-- 4 CHOOSER -->
+<section class="sec cv" aria-labelledby="s4">
+<div class="wrap size-g">
+  <div class="fi">
+    <p class="eb">Gateway chooser</p>
+    <h2 id="s4">Which gateway does this machine need?</h2>
+    <div class="rule" aria-hidden="true"></div>
+    <p class="lead">Answer three questions about one machine. We’ll suggest a route, and a model if it needs a gateway.</p>
+    <div class="facts">
+      <div class="fact"><span class="n">1</span><span><b>Machine type.</b> What kind of machine it is.</span></div>
+      <div class="fact"><span class="n">2</span><span><b>Available signal.</b> What the machine can give out today.</span></div>
+      <div class="fact"><span class="n">3</span><span><b>Operator interaction.</b> What should happen at the machine itself.</span></div>
+    </div>
+    <p class="note">Most floors need a mix. You can choose a different gateway for every machine.</p>
+  </div>
+  <form class="chk chooser fi" id="gch" aria-labelledby="gchT" onsubmit="return false">
+    <p class="mont" id="gchT" style="font-weight:600;font-size:18px;line-height:26px;margin-bottom:18px">Try it for one of your machines</p>
+    <fieldset class="q"><legend><b>1. Machine type</b></legend>
+      <div class="pills">
+        <input type="radio" name="mt" id="mt1" value="cnc"><label for="mt1">CNC or PLC machine</label>
+        <input type="radio" name="mt" id="mt2" value="manual"><label for="mt2">Manual or conventional</label>
+        <input type="radio" name="mt" id="mt3" value="weld"><label for="mt3">Welding set</label>
+        <input type="radio" name="mt" id="mt4" value="other"><label for="mt4">Other</label>
+      </div></fieldset>
+    <fieldset class="q"><legend><b>2. Available signal</b></legend>
+      <div class="pills">
+        <input type="radio" name="sg" id="sg1" value="lang"><label for="sg1">Machine language, switched on</label>
+        <input type="radio" name="sg" id="sg2" value="elec"><label for="sg2">Electrical signals only</label>
+        <input type="radio" name="sg" id="sg3" value="serial"><label for="sg3">RS485 or CAN</label>
+        <input type="radio" name="sg" id="sg4" value="unsure"><label for="sg4">Not sure</label>
+      </div>
+      <span class="hint">Machine language: OPC UA, FANUC FOCAS, Mitsubishi MC Protocol, Siemens S7 OPC UA or EUROMAP 77. Electrical signals: the contactors and relays that show running, cycle complete or alarm.</span></fieldset>
+    <fieldset class="q"><legend><b>3. Operator interaction at the machine</b></legend>
+      <div class="pills">
+        <input type="radio" name="op" id="op1" value="none"><label for="op1">None, capture automatically</label>
+        <input type="radio" name="op" id="op2" value="keypad"><label for="op2">Enter data on a keypad</label>
+        <input type="radio" name="op" id="op3" value="touch"><label for="op3">See dashboards on a touchscreen</label>
+        <input type="radio" name="op" id="op4" value="lights"><label for="op4">Drive andon or tower lights</label>
+      </div></fieldset>
+    <div class="cres" id="gOut" aria-live="polite" aria-atomic="true">
+      <span class="ln" aria-hidden="true"></span>
+      <div><span class="tag">A suggestion only</span><div class="big" id="gBig">Answer the three questions</div><p id="gTxt">A suggested route and model shows here.</p></div>
+    </div>
+    <div class="cact">
+      <a class="btn btn-s" href="../request-demo/">Get a hardware quote</a>
+      <button class="btn btn-s" type="reset">Start again</button>
+    </div>
+    <p class="note">A suggestion only, based on what each model is built for. The free machine survey confirms the right route and gateway for every machine.</p>
+  </form>
+</div>
+</section>
+
+<!-- 5 QUOTE / COMPATIBILITY CHECK -->
+<section class="sec" aria-labelledby="s5">
+<div class="wrap">
+  <div class="offer fi">
+    <div>
+      <p class="eb">Hardware quote</p>
+      <h2 id="s5">Get the right mix, quoted.</h2>
+      <div class="rule" aria-hidden="true"></div>
+      <p class="lead">Tell us the machine types and how many. We check which machines connect directly and which need a gateway, and quote only the gateways you need.</p>
+      <div class="ctas">
+        <a class="btn btn-s" href="../request-demo/">Get a hardware quote</a>
+        <a class="btn btn-wa" href="https://wa.me/917448295779"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>WhatsApp us</a>
+      </div>
+    </div>
+    <ul class="incl" aria-label="Why M-Connect gateways">
+      <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span><b>No machine changes.</b> No controller firmware touched and no CNC program changed.</span></li>
+      <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span><b>Mix freely.</b> A different gateway for each machine, all on the same dashboard.</span></li>
+      <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span><b>Made in Coimbatore.</b> Designed and assembled in-house by Maestro Technology Services.</span></li>
+    </ul>
+  </div>
+  <div class="grid2 fi">
+    <a class="lcard" href="../plant-hub/"><p class="eb" style="margin:0">Plant Hub</p><h3>Where the gateway data goes</h3><p>The on-premise server that runs M-Connect in your factory, direct machines and gateways alike.</p><span class="more">Explore Plant Hub <span aria-hidden="true">→</span></span></a>
+    <a class="lcard" href="../manufacturing-monitoring-software/"><p class="eb" style="margin:0">Software platform</p><h3>What your team sees</h3><p>Running, idle and cycle time, work orders, downtime reasons and reports, on web and mobile.</p><span class="more">See the software <span aria-hidden="true">→</span></span></a>
+  </div>
+</div>
+</section>
+</main>
+
+<section class="band on-navy " aria-labelledby="sb">
+<div class="wrap">
+  <div>
+    <p class="eb">Compatibility check</p>
+    <h2 id="sb">Not sure which gateway? Send us your machine list.</h2>
+    <p>Tell us your machine types and how many. We’ll check each one and tell you which connect directly and which need a gateway, then quote the right mix.</p>
+    <div class="ctas">
+      <a class="btn btn-p" href="../request-demo/">Request a demo <span aria-hidden="true">→</span></a>
+      <a class="btn btn-wa" href="https://wa.me/917448295779"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>WhatsApp us</a>
+    </div>
+  </div>
+  <div class="reach">
+    <span class="k">CALL</span><a href="tel:+919788817888">+91 97888 17888</a>
+    <span class="k">EMAIL</span><a href="mailto:sales@themaestro.in">sales@themaestro.in</a>
+    <span class="k">HOURS</span>Mon–Sat, 9 AM–6 PM IST
+  </div>
+</div>
+</section>
+
+<footer class="ftr">
+<div class="wrap">
+  <div class="fg">
+    <div>
+      <img src="../assets/img/mconnect-white.png" alt="M-Connect Industrial IoT" width="192" height="28" style="height:28px;width:auto">
+      <div class="lockup" aria-label="Connect, Monitor, Improve"><span>CONNECT</span><span class="m">MONITOR</span><span>IMPROVE</span></div>
+      <div class="stats"><div><b>900+</b><span>projects completed</span></div><div><b>14+</b><span>years in software &amp; IIoT</span></div><div><b>12+</b><span>countries served</span></div></div>
+      <div class="apps"><a href="https://play.google.com/store/apps/details?id=com.maestro.mconnect">Get it on Google Play</a><a href="https://apps.apple.com/in/app/mconnecti4/id6769354511">Download on the App Store</a></div>
+    </div>
+    <div><p class="fh">PRODUCT</p><ul>
+      <li><a href="../how-it-works/">How it works</a></li><li><a href="../plant-hub/">Plant Hub</a></li>
+      <li><a href="../manufacturing-monitoring-software/">Software platform</a></li><li><a href="../industrial-iot-gateways/">Gateways</a></li></ul></div>
+    <div><p class="fh">SOLUTIONS</p><ul>
+      <li><a href="../oee-monitoring-software/">OEE monitoring</a></li><li><a href="../production-monitoring-software/">Production monitoring</a></li>
+      <li><a href="../manufacturing-execution-system/">MES</a></li><li><a href="../case-studies/">Case studies</a></li></ul></div>
+    <div><p class="fh">RESOURCES</p><ul>
+      <li><a href="../blogs/">Blog</a></li><li><a href="../blogs/#m-connect-4-1">Product updates</a></li>
+      <li><a href="../faq/">FAQ</a></li><li><a href="#brochure-pdf-to-add">Brochure (PDF)</a></li></ul></div>
+    <div><p class="fh">CONTACT</p>
+      <p>Maestro Technology Services Pvt. Ltd.<br>Site No. 4, Maestro Building, SP Garden,<br>Sathy Road, Vilankurichi, Coimbatore 641035</p>
+      <p style="margin-top:10px"><a href="tel:+919788817888">+91 97888 17888</a> · <a href="https://wa.me/917448295779">WhatsApp</a><br><a href="mailto:sales@themaestro.in">sales@themaestro.in</a><br>Mon–Sat, 9 AM–6 PM IST</p>
+      <div class="qr"><div class="box" aria-hidden="true">QR to the demo page</div><span class="small">Scan to book a demo</span></div>
+    </div>
+  </div>
+  <div class="fbar">
+    <span>© 2026 Maestro Technology Services Pvt. Ltd.</span>
+    <a class="maestro" href="https://themaestro.in" aria-label="Maestro Technology Services website"><img src="../assets/img/maestro.png" alt="Maestro" width="100" height="24"></a>
+    <a href="../privacy-policy/">Privacy</a><a href="../terms/">Terms</a>
+    <span class="soc">
+      <a href="https://www.linkedin.com/company/maestrotech" aria-label="Maestro on LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.2c0-1.24-.02-2.84-1.73-2.84-1.73 0-2 1.35-2 2.75V21h-4z"/></svg></a>
+      <a href="https://www.youtube.com/user/TheMaestrotechnology" aria-label="Maestro on YouTube"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.1V8.9l5.8 3.1z"/></svg></a>
+      <a href="https://www.instagram.com/maestrotechnology/" aria-label="Maestro on Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+    </span>
+  </div>
+  <span class="concept">Concept site for review · not the live site · phone and WhatsApp numbers pending the MD’s decision 1.</span>
+</div>
+</footer>
+
+<div class="mbar" role="region" aria-label="Quick contact">
+  <a class="btn btn-p" href="../request-demo/">Request a demo</a>
+  <a class="btn btn-wa" href="https://wa.me/917448295779"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>WhatsApp</a>
+</div>
+
+<script>
+document.documentElement.classList.add('js');
+(function(){var b=document.getElementById('burger'),h=document.getElementById('hdr');
+b.addEventListener('click',function(){var o=h.classList.toggle('open');b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu');});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&h.classList.contains('open')){h.classList.remove('open');b.setAttribute('aria-expanded','false');b.focus();}});})();
+(function(){var els=document.querySelectorAll('.fi');if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){els.forEach(function(e){e.classList.add('in')});return;}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px'});els.forEach(function(e){io.observe(e)});})();
+</script>
+<script>
+// gateway chooser: suggestion only, based on what the catalogue says each model is for
+(function(){var f=document.getElementById('gch'),out=document.getElementById('gOut'),big=document.getElementById('gBig'),tx=document.getElementById('gTxt');
+function v(n){var c=f.querySelector('input[name="'+n+'"]:checked');return c?c.value:null;}
+var M={none:['MCWHV5 · without HMI','Captures machine signals automatically, with no screen or keypad.'],
+keypad:['MCHMIV5 · with HMI','An LCD and keypad let the operator enter data at the machine.'],
+touch:['MCTOUV5 · touch UI','Graphical dashboards on an 8″ touchscreen at the machine.'],
+lights:['MCWHV6 · edge gateway','Isolated outputs for andon and tower lights. Rail-mount and PoE-powered.']};
+function set(cls,b,t){out.classList.remove('direct','sugg','ask');if(cls)out.classList.add(cls);big.textContent=b;tx.textContent=t;}
+function upd(){var mt=v('mt'),sg=v('sg'),op=v('op'),n=(mt?1:0)+(sg?1:0)+(op?1:0);
+if(sg==='unsure'||mt==='other'){set('ask','Ask for a compatibility check','We’ll look at this machine and tell you whether it connects directly or which gateway it needs.');return;}
+if(sg==='lang'&&(mt==='manual'||mt==='weld')){set('ask','Ask for a compatibility check','Manual machines and welding sets usually have no machine language. We’ll check this one for you.');return;}
+if(n<3){set(null,(3-n)+' more to answer','Answer all three to see a suggestion.');return;}
+if(sg==='lang'&&op==='none'){set('direct','Likely no gateway: direct to Plant Hub','A machine language that is switched on usually connects straight to Plant Hub over your network. See How it works to check.');return;}
+if(sg==='serial'){set('sugg','Suggested: MCWHV6 · edge gateway','It has isolated RS485 and CAN, plus 8 isolated inputs and outputs. Rail-mount and PoE-powered.');return;}
+var m=M[op];set('sugg','Suggested: '+m[0],m[1]+(sg==='lang'?' The machine itself may still connect directly; the gateway adds what the operator needs at the machine.':''));}
+f.addEventListener('change',upd);f.addEventListener('reset',function(){setTimeout(upd,0);});upd();})();
+</script>
+</body>
+</html>

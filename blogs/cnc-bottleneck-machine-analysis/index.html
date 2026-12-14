@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>How to Find the Bottleneck Machine in CNC Production</title>
+<meta name="description" content="Your slowest machine sets your output. How to find the real bottleneck in a multi-machine CNC shop using cycle time, queue and utilisation data, with a worked example.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+<style>
+/* ---- blog post additions ---- */
+.prose .dpanel{margin:28px 0 24px;padding:24px}
+.dtop{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.dtop .eb{margin:0}
+.formula{font:600 16px/24px Montserrat,sans-serif;color:var(--ink);background:var(--panel);border:1px solid var(--bd);border-radius:12px;padding:14px 18px}
+.ovx{overflow-x:auto}
+.prose table.ex{background:#fff;margin:0;min-width:520px}
+.prose table.ex td.hl,.prose table.ex th.hl{background:#FDEBDF;color:var(--ink);font-weight:600}
+.prose .dpanel p.small{margin:12px 0 0}
+.aside .cblock p{margin:8px 0 16px;font-size:15.5px;line-height:24px}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- Release B menu (final): Product, Solutions, Customers, Resources, About, Contact, phone, one orange button -->
+<header class="hdr" id="hdr">
+<div class="wrap">
+  <a class="logo" href="../../" aria-label="M-Connect home"><img src="../../assets/img/mconnect-navy.png" alt="M-Connect Industrial IoT" width="192" height="28"></a>
+  <ul class="menu" id="menu" aria-label="Main">
+    <li><button class="dt" type="button" aria-haspopup="true">Product <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+      <div class="dd"><ul>
+        <li><a href="../../how-it-works/">How it works<small>Direct or through a gateway</small></a></li>
+        <li><a href="../../plant-hub/">Plant Hub<small>The on-premises server</small></a></li>
+        <li><a href="../../manufacturing-monitoring-software/">Software platform<small>What your team sees and does</small></a></li>
+        <li><a href="../../industrial-iot-gateways/">Gateways<small>Four models, one for each machine</small></a></li>
+      </ul></div></li>
+    <li><button class="dt" type="button" aria-haspopup="true">Solutions <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+      <div class="dd"><ul>
+        <li><a href="../../oee-monitoring-software/">OEE monitoring</a></li>
+        <li><a href="../../production-monitoring-software/">Production monitoring</a></li>
+        <li><a href="../../manufacturing-execution-system/">MES</a></li>
+      </ul></div></li>
+    <li><a href="../../case-studies/">Customers</a></li>
+    <li><button class="dt cur" type="button" aria-haspopup="true">Resources <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+      <div class="dd"><ul>
+        <li><a href="../../blogs/">Blog</a></li>
+        <li><a href="../../blogs/#m-connect-4-1">Product updates</a></li>
+        <li><a href="../../faq/">FAQ</a></li>
+        <li><a href="#brochure-pdf-to-add">Brochure (PDF)</a></li>
+      </ul></div></li>
+    <li><a href="../../about/">About</a></li>
+    <li><a href="../../contact/">Contact</a></li>
+  </ul>
+  <div class="hdr-r">
+    <a class="tel" href="tel:+919788817888" aria-label="Call +91 97888 17888"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg><span>+91 97888 17888</span></a>
+    <a class="btn btn-p" href="../../request-demo/" style="min-height:44px;padding:0 20px">Request a demo</a>
+    <a class="maestro" href="https://themaestro.in" aria-label="Maestro Technology Services"><img src="../../assets/img/maestro.png" alt="Maestro" width="100" height="24"></a>
+  </div>
+  <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+</div>
+</header>
+
+<main id="main">
+<!-- HERO -->
+<section class="hero plain" aria-labelledby="h1">
+<div class="wrap">
+  <nav class="crumb" aria-label="Breadcrumb"><a href="../../">Home</a> / <a href="../../blogs/">Blog</a> / Bottleneck machine</nav>
+  <p class="eb">CNC optimisation</p>
+  <h1 id="h1">How to find the bottleneck machine in your CNC shop</h1>
+  <p class="lead measure" style="margin-top:22px">The bottleneck is the machine with the longest queue in front of it and the highest utilisation behind it, and in most CNC shops it is not the machine everyone blames.</p>
+  <div class="byline"><span><b>Author:</b> <span class="tbc">To confirm</span></span><span><b>Date:</b> <span class="tbc">To confirm</span></span><span>5 min read</span></div>
+</div>
+</section>
+
+<!-- ARTICLE -->
+<section class="sec" aria-labelledby="s1">
+<div class="wrap art-g">
+  <article class="prose fi">
+    <h2 id="s1">The bottleneck problem in CNC production</h2>
+    <p>Output for the whole line is capped by the bottleneck machine, so buying capacity anywhere else changes nothing. When one machine’s throughput is much lower than the rest, it restricts the output of the entire line.</p>
+    <p>It is hard to find because the two things you need to see it are the two things a production register does not record: real cycle time per part on each machine, and how long work waits between operations. Both come straight off the machine, through <a href="../../manufacturing-monitoring-software/">machine monitoring software</a> reading cycle time and machine signals.</p>
+    <p>Related: <a href="../../blogs/machine-capacity-analysis/">how much capacity your existing machines are losing</a>, and how performance loss shows up in <a href="../../oee-monitoring-software/">OEE monitoring software</a>.</p>
+
+    <h2>Production flow in multi-machine shops</h2>
+    <p>Machining usually takes several operations, such as turning, milling, drilling and finishing. Each one adds to the final output. If one machine runs slower than the others, it limits the capacity of the whole line.</p>
+
+    <h2>The metrics that identify a bottleneck</h2>
+    <h3>Cycle time</h3>
+    <p class="formula">Cycle time = time to complete one machining operation</p>
+    <h3>Throughput</h3>
+    <p class="formula">Throughput = parts produced per hour</p>
+    <h3>Machine availability</h3>
+    <p class="formula">Availability = operating time ÷ scheduled production time</p>
+    <p>Together these show which machine is holding the flow back. Comparing cycle time across machines points to the CNC that is limiting throughput.</p>
+
+    <h2>A worked example</h2>
+    <figure class="dpanel">
+      <div class="dtop"><p class="eb">Three operations, one part</p><span class="badge line">Illustrative</span></div>
+      <div class="ovx"><table class="ex">
+        <caption class="sr">Worked example: cycle time, availability and effective throughput for three machines</caption>
+        <thead><tr><th scope="col">Operation</th><th scope="col">Cycle time</th><th scope="col">Parts/hour at full run</th><th scope="col">Availability</th><th scope="col">Effective parts/hour</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Turning (CNC 1)</th><td>4 min</td><td>15</td><td>80%</td><td>12</td></tr>
+          <tr><th scope="row" class="hl">Milling (VMC 2)</th><td class="hl">6 min</td><td class="hl">10</td><td class="hl">90%</td><td class="hl">9</td></tr>
+          <tr><th scope="row">Drilling (CNC 3)</th><td>3 min</td><td>20</td><td>70%</td><td>14</td></tr>
+        </tbody>
+      </table></div>
+      <p class="small">Effective parts/hour = (60 ÷ cycle time) × availability. Made-up figures to show the method.</p>
+    </figure>
+    <p>Everyone blames the drilling machine: it has the lowest availability, at 70%, and it is often seen standing. But it can still make 14 parts an hour. The milling machine runs 90% of the time and makes only 9. That is the bottleneck.</p>
+    <p>Over an 8-hour shift, the line can ship at most 9 × 8 = 72 parts. Turning feeds 12 an hour into milling, so the queue in front of the VMC grows by 3 parts every hour, about 24 parts by the end of the shift. Meanwhile drilling waits for work, which is why it looks idle.</p>
+    <p>The data gives the answer the floor walk missed. Spending on drilling changes nothing. Cutting setup time or tool changes on the VMC, or moving some milling work to another machine, raises output for the whole line.</p>
+
+    <h2>The machine signals you need</h2>
+    <p>Machine signal data shows how each machine really performs. The important signals are:</p>
+    <ul>
+      <li>Cycle start signals</li>
+      <li>Cycle complete signals</li>
+      <li>Machine run status</li>
+      <li>Alarm conditions</li>
+      <li>Production counters</li>
+    </ul>
+    <p>With these signals you can measure cycle time accurately and compare machines with each other.</p>
+
+    <h2>How M-Connect supports bottleneck analysis</h2>
+    <p>M-Connect collects machine signals continuously, from machines connected directly or through a gateway, and analyses production performance. It provides:</p>
+    <ul>
+      <li>Machine comparison dashboards</li>
+      <li>Live cycle time monitoring</li>
+      <li>Throughput analytics</li>
+      <li>Bottleneck identification reports <span class="tbc">To confirm</span></li>
+    </ul>
+    <p>Because M-Connect compares machines live, a bottleneck becomes visible to supervisors as it forms, not at the end of the month.</p>
+
+    <h2>What to do once you have found it</h2>
+    <p>Once the bottleneck is known, typical fixes are:</p>
+    <ul>
+      <li>Better production scheduling</li>
+      <li>Balancing work across machines</li>
+      <li>Shorter setups</li>
+      <li>Better tool management</li>
+    </ul>
+
+    <h2>What it means for factory owners</h2>
+    <p>Knowing the real constraint leads to better investment decisions and better use of what you already have. Many factories can raise throughput by improving existing equipment before adding machines.</p>
+
+    <h2>Conclusion</h2>
+    <p>Without accurate machine data, bottlenecks stay hidden. Industrial IoT platforms like M-Connect give the visibility needed to find the constraint and raise output for the whole line.</p>
+  </article>
+
+  <aside class="aside" aria-label="Related pages and next steps">
+    <div class="kf">
+      <dl>
+        <div><dt>Topic</dt><dd>CNC machines, bottleneck analysis, throughput</dd></div>
+        <div><dt>You’ll learn</dt><dd>The three metrics, a worked example, and the signals to capture</dd></div>
+      </dl>
+    </div>
+    <a class="lcard" href="../../oee-monitoring-software/"><p class="eb" style="margin:0">Related solution</p><h3>OEE monitoring software</h3><p>See availability and performance loss per machine, shift by shift.</p><span class="more">See OEE monitoring <span aria-hidden="true">→</span></span></a>
+    <div class="cblock"><span class="k">See it on your machines</span><p>We’ll show you cycle time and utilisation side by side on machines like yours.</p><a class="btn btn-p" href="../../request-demo/">Request a demo <span aria-hidden="true">→</span></a></div>
+    <a class="tlink" href="../../blogs/machine-capacity-analysis/">Next: measure the capacity you already have <span aria-hidden="true">→</span></a>
+  </aside>
+</div>
+</section>
+</main>
+
+<section class="band on-navy " aria-labelledby="sb">
+<div class="wrap">
+  <div>
+    <p class="eb">Request a demo</p>
+    <h2 id="sb">Find the bottleneck on your own floor.</h2>
+    <p>Tell us your machines and operations. We’ll show you cycle time and utilisation side by side, machine by machine.</p>
+    <div class="ctas">
+      <a class="btn btn-p" href="../../request-demo/">Request a demo <span aria-hidden="true">→</span></a>
+      <a class="btn btn-wa" href="https://wa.me/917448295779"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>WhatsApp us</a>
+    </div>
+  </div>
+  <div class="reach">
+    <span class="k">CALL</span><a href="tel:+919788817888">+91 97888 17888</a>
+    <span class="k">EMAIL</span><a href="mailto:sales@themaestro.in">sales@themaestro.in</a>
+    <span class="k">HOURS</span>Mon–Sat, 9 AM–6 PM IST
+  </div>
+</div>
+</section>
+
+<footer class="ftr">
+<div class="wrap">
+  <div class="fg">
+    <div>
+      <img src="../../assets/img/mconnect-white.png" alt="M-Connect Industrial IoT" width="192" height="28" style="height:28px;width:auto">
+      <div class="lockup" aria-label="Connect, Monitor, Improve"><span>CONNECT</span><span class="m">MONITOR</span><span>IMPROVE</span></div>
+      <div class="stats"><div><b>900+</b><span>projects completed</span></div><div><b>14+</b><span>years in software &amp; IIoT</span></div><div><b>12+</b><span>countries served</span></div></div>
+      <div class="apps"><a href="https://play.google.com/store/apps/details?id=com.maestro.mconnect">Get it on Google Play</a><a href="https://apps.apple.com/in/app/mconnecti4/id6769354511">Download on the App Store</a></div>
+    </div>
+    <div><p class="fh">PRODUCT</p><ul>
+      <li><a href="../../how-it-works/">How it works</a></li><li><a href="../../plant-hub/">Plant Hub</a></li>
+      <li><a href="../../manufacturing-monitoring-software/">Software platform</a></li><li><a href="../../industrial-iot-gateways/">Gateways</a></li></ul></div>
+    <div><p class="fh">SOLUTIONS</p><ul>
+      <li><a href="../../oee-monitoring-software/">OEE monitoring</a></li><li><a href="../../production-monitoring-software/">Production monitoring</a></li>
+      <li><a href="../../manufacturing-execution-system/">MES</a></li><li><a href="../../case-studies/">Case studies</a></li></ul></div>
+    <div><p class="fh">RESOURCES</p><ul>
+      <li><a href="../../blogs/">Blog</a></li><li><a href="../../blogs/#m-connect-4-1">Product updates</a></li>
+      <li><a href="../../faq/">FAQ</a></li><li><a href="#brochure-pdf-to-add">Brochure (PDF)</a></li></ul></div>
+    <div><p class="fh">CONTACT</p>
+      <p>Maestro Technology Services Pvt. Ltd.<br>Site No. 4, Maestro Building, SP Garden,<br>Sathy Road, Vilankurichi, Coimbatore 641035</p>
+      <p style="margin-top:10px"><a href="tel:+919788817888">+91 97888 17888</a> · <a href="https://wa.me/917448295779">WhatsApp</a><br><a href="mailto:sales@themaestro.in">sales@themaestro.in</a><br>Mon–Sat, 9 AM–6 PM IST</p>
+      <div class="qr"><div class="box" aria-hidden="true">QR to the demo page</div><span class="small">Scan to book a demo</span></div>
+    </div>
+  </div>
+  <div class="fbar">
+    <span>© 2026 Maestro Technology Services Pvt. Ltd.</span>
+    <a class="maestro" href="https://themaestro.in" aria-label="Maestro Technology Services website"><img src="../../assets/img/maestro.png" alt="Maestro" width="100" height="24"></a>
+    <a href="../../privacy-policy/">Privacy</a><a href="../../terms/">Terms</a>
+    <span class="soc">
+      <a href="https://www.linkedin.com/company/maestrotech" aria-label="Maestro on LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.2c0-1.24-.02-2.84-1.73-2.84-1.73 0-2 1.35-2 2.75V21h-4z"/></svg></a>
+      <a href="https://www.youtube.com/user/TheMaestrotechnology" aria-label="Maestro on YouTube"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.1V8.9l5.8 3.1z"/></svg></a>
+      <a href="https://www.instagram.com/maestrotechnology/" aria-label="Maestro on Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+    </span>
+  </div>
+  <span class="concept">Concept site for review · not the live site · phone and WhatsApp numbers pending the MD’s decision 1.</span>
+</div>
+</footer>
+
+<div class="mbar" role="region" aria-label="Quick contact">
+  <a class="btn btn-p" href="../../request-demo/">Request a demo</a>
+  <a class="btn btn-wa" href="https://wa.me/917448295779"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>WhatsApp</a>
+</div>
+
+<script>
+document.documentElement.classList.add('js');
+(function(){var b=document.getElementById('burger'),h=document.getElementById('hdr');
+b.addEventListener('click',function(){var o=h.classList.toggle('open');b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu');});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&h.classList.contains('open')){h.classList.remove('open');b.setAttribute('aria-expanded','false');b.focus();}});})();
+(function(){var els=document.querySelectorAll('.fi');if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){els.forEach(function(e){e.classList.add('in')});return;}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px'});els.forEach(function(e){io.observe(e)});})();
+</script>
+
+</body>
+</html>
