@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1F4A99">
 <meta name="robots" content="noindex, nofollow">
 <title>How to Track Welding Machine Utilisation | Arc-On Time</title>
 <meta name="description" content="Arc-on time is the only honest measure of welding utilisation. How to capture it automatically from the machine’s signal, and how that signal becomes a shift report.">
@@ -12,24 +13,11 @@
 <link rel="preload" href="../../assets/fonts/OpenSans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/site.css">
 <style>
-/* ---- blog post additions ---- */
-.prose .dpanel{margin:28px 0 24px;padding:24px}
-.dtop{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
-.dtop .eb{margin:0}
-.formula{font:600 16px/24px Montserrat,sans-serif;color:var(--ink);background:var(--panel);border:1px solid var(--bd);border-radius:12px;padding:14px 18px}
-.prose .dpanel p.small{margin:12px 0 0}
-.prose ol.vflow{list-style:none;margin:0;padding:0;display:grid;gap:30px}
-.prose ol.vflow li{margin:0;position:relative;display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:center;background:#fff;border:1px solid var(--bd);border-radius:12px;padding:16px 18px;font-size:15px;line-height:23px}
-.vflow li:not(:last-child)::after{content:"";position:absolute;left:50%;bottom:-25px;height:18px;border-left:2.5px solid var(--or)}
-.vflow li:not(:last-child)::before{content:"";position:absolute;left:calc(50% - 5px);bottom:-30px;border-left:6px solid transparent;border-right:6px solid transparent;border-top:8px solid var(--or)}
-.vflow .k{font:700 12px/1.3 Montserrat,sans-serif;letter-spacing:.1em;color:var(--ort)}
-.vflow b{display:block;font:600 16px/24px Montserrat,sans-serif;color:var(--ink)}
-.prose ol.vflow li.gw{border:1.5px dashed var(--navy)}
-.vflow li.gw .k{color:var(--navy)}
-.prose ol.vflow li.hub{background:var(--navy);border-color:var(--navy);color:#DCE3F2}
-.vflow li.hub b{color:#fff}.vflow li.hub .k{color:#FFB083}
-@media (max-width:600px){.prose ol.vflow li{grid-template-columns:minmax(0,1fr);gap:6px}}
-.aside .cblock p{margin:8px 0 16px;font-size:15.5px;line-height:24px}
+/* ---- blog post ---- */
+.formula{font:600 16px/24px Montserrat,sans-serif;color:var(--ink);background:var(--panel);border-radius:8px;padding:12px 16px}
+.prose ol.flow li b{color:var(--ink)}
+.aside{gap:0;border-top:1px solid var(--bd);padding-top:20px}
+.aside p{margin:0 0 16px;font-size:15.5px;line-height:24px}
 </style>
 </head>
 <body>
@@ -78,19 +66,17 @@
 <section class="hero plain" aria-labelledby="h1">
 <div class="wrap">
   <nav class="crumb" aria-label="Breadcrumb"><a href="../../">Home</a> / <a href="../../blogs/">Blog</a> / Welding utilisation</nav>
-  <p class="eb">Industrial IoT</p>
   <h1 id="h1">How much of a welding shift is actually arc-on time?</h1>
-  <p class="lead measure" style="margin-top:22px">Arc-on time is the share of a shift during which a welding machine is actually laying weld. The only honest way to measure it is to capture the arc signal off the machine.</p>
-  <div class="byline"><span><b>Author:</b> <span class="tbc">To confirm</span></span><span><b>Date:</b> <span class="tbc">To confirm</span></span><span>7 min read</span></div>
+  <p class="lead measure" style="margin-top:22px">Arc-on time is the share of a shift during which a welding machine is laying weld. The only honest way to measure it is to capture the arc signal off the machine.</p>
 </div>
 </section>
 
 <!-- ARTICLE -->
 <section class="sec" aria-labelledby="s1">
 <div class="wrap art-g">
-  <article class="prose fi">
+  <article class="prose">
     <h2 id="s1">The welding productivity problem</h2>
-    <p>In most welding shops arc-on time is only 30–40% of the shift. <span class="tbc">To confirm</span> The rest goes to setup, changeover, fixture and fit-up work, material handling, and plain waiting.</p>
+    <p>A welding shift is not all welding. Part of it goes to setup, changeover, fixture and fit-up work, material handling, and plain waiting, and few shops know how large that part is.</p>
     <p>Almost nobody measures it, because the only honest way is to capture the arc signal off the machine. A supervisor walking the floor sees a busy shop. The welder’s own estimate is generous. The production count tells you what was welded, not how long the machine stood idle to weld it. An <a href="../../industrial-iot-gateways/">industrial IoT gateway</a> reads that signal directly. See also <a href="../../blogs/fabrication-shop-productivity-monitoring/">fabrication shop productivity</a>.</p>
     <p>Welding is a critical operation in fabrication, yet its productivity is rarely measured accurately. Common problems include:</p>
     <ul>
@@ -103,29 +89,20 @@
     <h2>Measuring arc-on time and utilisation</h2>
     <p>The key figure for welding productivity is arc-on time.</p>
     <p class="formula">Arc efficiency = arc-on time ÷ total shift time</p>
-    <p>It shows how much of the shift the arc is actually producing welds.</p>
+    <p>It shows how much of the shift the arc spends producing welds.</p>
 
     <h2>From arc signal to shift report</h2>
-    <figure class="dpanel">
-      <div class="dtop"><p class="eb">Signal to report, for one welding machine</p><span class="badge line">Illustrative</span></div>
-      <ol class="vflow" aria-label="From arc signal to shift report">
-        <li><span class="k">AT THE MACHINE</span><span><b>Arc and current signal</b>When the welder strikes an arc, current flows. When the arc stops, it stops.</span></li>
-        <li class="gw"><span class="k">GATEWAY</span><span><b>Arc-on and arc-off events</b>A gateway reads the signal, through a current sensor, and records each arc start and stop. No change to the welding machine.</span></li>
-        <li class="hub"><span class="k">M-CONNECT</span><span><b>Live state per machine</b>Each machine shows as arc running or idle, live, on the dashboard.</span></li>
-        <li><span class="k">REPORT</span><span><b>Shift and daily utilisation</b>Arc-on time, idle time and arc efficiency per machine, produced automatically for each shift and day.</span></li>
-      </ol>
-      <p class="small">Text version: the welding current signal is read by a gateway, which records arc-on and arc-off events; M-Connect shows each machine’s live state and produces shift-wise and daily utilisation reports.</p>
-    </figure>
+    <p>For one welding machine, the path from signal to report has four steps.</p>
+    <ol class="flow">
+      <li><b>Arc and current signal at the machine.</b> When the welder strikes an arc, current flows, and when the arc stops, so does the current.</li>
+      <li><b>Arc-on and arc-off events at the gateway.</b> A gateway reads the signal through a current sensor and records each arc start and stop, with no change to the welding machine.</li>
+      <li><b>Live state in M-Connect.</b> Each machine shows on the dashboard as arc running or idle, live.</li>
+      <li><b>Shift and daily report.</b> Arc-on time, idle time and arc efficiency per machine are produced automatically for each shift and day.</li>
+    </ol>
     <p><a href="../../case-studies/welding-machine-digital-monitoring/">Bull Machines</a> uses the same approach: a gateway at each welding machine reads the arc state, and supervisors open one screen instead of walking the shop.</p>
 
     <h2>Monitoring shielding gas</h2>
-    <p>Shielding gases such as argon, CO2 and argon-CO2 mixes are a significant running cost. IoT gas monitoring systems, using flow sensors on the gas line, measure:</p>
-    <ul>
-      <li>Gas flow rate</li>
-      <li>Total gas used</li>
-      <li>Leaks</li>
-    </ul>
-    <p>Flow and total use show leaks and help tune the gas used per joint.</p>
+    <p>Shielding gases such as argon, CO2 and argon-CO2 mixes are a significant running cost. IoT gas monitoring systems, using flow sensors on the gas line, measure gas flow rate, total gas used and leaks. Flow and total use show leaks and help tune the gas used per joint.</p>
 
     <h2>The signals used in welding</h2>
     <p>Signals used for monitoring include:</p>
@@ -135,47 +112,17 @@
       <li>Machine power status</li>
       <li>Production counters</li>
     </ul>
-    <p>Together they show what the welding machines are really doing. M-Connect captures arc-on and arc-off events through current sensors, with no change to the welding machine.</p>
+    <p>Together they show what each welding machine does through the shift. M-Connect captures arc-on and arc-off events through current sensors, with no change to the welding machine.</p>
 
     <h2>How M-Connect monitors welding</h2>
-    <p>M-Connect combines welding machine signals with industrial sensors to give live information. It covers:</p>
-    <ul>
-      <li>Welding machine utilisation tracking</li>
-      <li>Arc-on time monitoring</li>
-      <li>Gas consumption analytics, where gas flow sensors are fitted <span class="tbc">To confirm</span></li>
-      <li>Welding productivity dashboards</li>
-    </ul>
-
-    <h2>Welding reports</h2>
-    <p>The reports include:</p>
-    <ul>
-      <li>Welding efficiency figures</li>
-      <li>Gas used per component <span class="tbc">To confirm</span></li>
-      <li>Comparison of welding stations</li>
-    </ul>
-
-    <h2>What it means for fabrication plants</h2>
-    <p>Live welding data helps manufacturers:</p>
-    <ul>
-      <li>Put welders and stations where they are needed</li>
-      <li>Waste less gas</li>
-      <li>Weld more in the same shift</li>
-    </ul>
-
-    <h2>Conclusion</h2>
-    <p>Industrial IoT platforms such as M-Connect let welding be monitored as precisely as CNC machining, which leads to better productivity and smoother operations.</p>
+    <p>M-Connect combines welding machine signals with industrial sensors to give live information. It covers welding machine utilisation tracking, arc-on time monitoring and welding productivity dashboards, and its reports show welding efficiency and compare welding stations.</p>
+    <p>With that data a fabrication plant can put welders and stations where they are needed, waste less gas and weld more in the same shift. Welding can then be monitored as precisely as CNC machining.</p>
   </article>
 
-  <aside class="aside" aria-label="Related pages and next steps">
-    <div class="kf">
-      <dl>
-        <div><dt>Topic</dt><dd>Welding analytics, arc-on time, fabrication</dd></div>
-        <div><dt>You’ll learn</dt><dd>The arc efficiency formula, and how an arc signal becomes a shift report</dd></div>
-      </dl>
-    </div>
-    <a class="lcard" href="../../production-monitoring-software/"><p class="eb" style="margin:0">Related solution</p><h3>Production monitoring software</h3><p>Live machine state and shift reports, against the plan.</p><span class="more">See production monitoring <span aria-hidden="true">→</span></span></a>
-    <div class="cblock"><span class="k">See it on your welding sets</span><p>We’ll show you arc-on and idle time on machines like yours.</p><a class="btn btn-p" href="../../request-demo/">Request a demo <span aria-hidden="true">→</span></a></div>
-    <a class="tlink" href="../../case-studies/welding-machine-digital-monitoring/">Customer story: Bull Machines <span aria-hidden="true">→</span></a>
+  <aside class="aside" aria-label="Related pages">
+    <p>For live machine state and shift reports against the plan, read about <a href="../../production-monitoring-software/">production monitoring software</a>.</p>
+    <p>Customer story: <a href="../../case-studies/welding-machine-digital-monitoring/">welding monitoring at Bull Machines</a>.</p>
+    <p><a class="btn btn-p" href="../../request-demo/">Request a demo</a></p>
   </aside>
 </div>
 </section>
@@ -184,18 +131,17 @@
 <section class="band on-navy " aria-labelledby="sb">
 <div class="wrap">
   <div>
-    <p class="eb">Request a demo</p>
     <h2 id="sb">Measure arc-on time on your welding sets.</h2>
     <p>Tell us how many welding machines you run. We’ll show you arc-on and idle time, shift by shift, machine by machine.</p>
     <div class="ctas">
-      <a class="btn btn-p" href="../../request-demo/">Request a demo <span aria-hidden="true">→</span></a>
+      <a class="btn btn-p" href="../../request-demo/">Request a demo</a>
       <a class="btn btn-wa" href="https://wa.me/917448295779"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>WhatsApp us</a>
     </div>
   </div>
   <div class="reach">
-    <span class="k">CALL</span><a href="tel:+919788817888">+91 97888 17888</a>
-    <span class="k">EMAIL</span><a href="mailto:sales@themaestro.in">sales@themaestro.in</a>
-    <span class="k">HOURS</span>Mon–Sat, 9 AM–6 PM IST
+    <span class="k">Call</span><a href="tel:+919788817888">+91 97888 17888</a>
+    <span class="k">Email</span><a href="mailto:sales@themaestro.in">sales@themaestro.in</a>
+    <span class="k">Hours</span>Mon–Sat, 9 AM–6 PM IST
   </div>
 </div>
 </section>
@@ -220,8 +166,8 @@
       <li><a href="../../faq/">FAQ</a></li><li><a href="#brochure-pdf-to-add">Brochure (PDF)</a></li></ul></div>
     <div><p class="fh">CONTACT</p>
       <p>Maestro Technology Services Pvt. Ltd.<br>Site No. 4, Maestro Building, SP Garden,<br>Sathy Road, Vilankurichi, Coimbatore 641035</p>
-      <p style="margin-top:10px"><a href="tel:+919788817888">+91 97888 17888</a> · <a href="https://wa.me/917448295779">WhatsApp</a><br><a href="mailto:sales@themaestro.in">sales@themaestro.in</a><br>Mon–Sat, 9 AM–6 PM IST</p>
-      <div class="qr"><div class="box" aria-hidden="true">QR to the demo page</div><span class="small">Scan to book a demo</span></div>
+      <p style="margin-top:10px"><a href="tel:+919788817888">+91 97888 17888</a>, <a href="https://wa.me/917448295779">WhatsApp</a><br><a href="mailto:sales@themaestro.in">sales@themaestro.in</a><br>Mon–Sat, 9 AM–6 PM IST</p>
+      <a class="qr" href="../../request-demo/?src=qr"><img loading="lazy" decoding="async" src="../../assets/img/qr-demo.svg" alt="QR code for the Request a demo page" width="84" height="84"><span class="small">Scan to book a demo</span></a>
     </div>
   </div>
   <div class="fbar">
@@ -234,7 +180,7 @@
       <a href="https://www.instagram.com/maestrotechnology/" aria-label="Maestro on Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
     </span>
   </div>
-  <span class="concept">Concept site for review · not the live site · phone and WhatsApp numbers pending the MD’s decision 1.</span>
+  <span class="concept">Concept site for review, not the live site. Phone and WhatsApp numbers follow the MD’s decision 1.</span>
 </div>
 </footer>
 
@@ -248,8 +194,6 @@ document.documentElement.classList.add('js');
 (function(){var b=document.getElementById('burger'),h=document.getElementById('hdr');
 b.addEventListener('click',function(){var o=h.classList.toggle('open');b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu');});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&h.classList.contains('open')){h.classList.remove('open');b.setAttribute('aria-expanded','false');b.focus();}});})();
-(function(){var els=document.querySelectorAll('.fi');if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){els.forEach(function(e){e.classList.add('in')});return;}
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px'});els.forEach(function(e){io.observe(e)});})();
 </script>
 
 </body>

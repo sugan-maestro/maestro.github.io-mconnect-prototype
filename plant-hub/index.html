@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1F4A99">
 <meta name="robots" content="noindex, nofollow">
 <title>Plant Hub: On-Premises Machine Monitoring Server | M-Connect</title>
 <meta name="description" content="Plant Hub is the on-premises server that runs M-Connect inside your factory. Two LAN ports, RAID SSD storage, plug-and-play. One-time investment, 10 to 100+ machines per Plant Hub.">
@@ -11,7 +12,89 @@
 <link rel="preload" href="../assets/fonts/Montserrat.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/OpenSans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/site.css">
-
+<style>
+.hero .hubd{margin-top:48px}
+.hero .after{margin-top:20px}
+.hw2 li{display:grid;grid-template-columns:200px 1fr;gap:24px}
+/* sizer, rebuilt from the earlier prototype */
+.sz{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:56px;align-items:start}
+.szp{background:#fff;border:1px solid var(--bd);border-radius:16px;overflow:hidden}
+.szp .in{padding:28px}
+.szp .hd{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.szp .hd p{font:600 16px/24px Montserrat,sans-serif;color:var(--ink)}
+.szp .hd span{font-size:13px;line-height:20px;color:var(--mu)}
+.cnt{display:flex;align-items:center;gap:16px;margin-top:16px;flex-wrap:wrap}
+.cnt .st{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--bd);background:#fff;font:600 22px/1 Montserrat,sans-serif;color:var(--ink);cursor:pointer;display:grid;place-items:center;transition:border-color .15s}
+.cnt .st:hover{border-color:var(--navy)}
+.cnt .val{display:flex;align-items:baseline;gap:8px;min-width:200px}
+.cnt input{width:120px;border:0;background:none;font:700 64px/1 Montserrat,sans-serif;color:var(--ink);letter-spacing:-.03em;font-variant-numeric:tabular-nums;padding:0;-moz-appearance:textfield}
+.cnt input::-webkit-outer-spin-button,.cnt input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.cnt input:focus-visible{outline:2px solid var(--navy);outline-offset:4px;border-radius:6px}
+.cnt .u{font-size:16px;color:var(--mu)}
+.pre{display:flex;gap:8px;margin-left:auto}
+.pre button{min-width:52px;height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--bd);background:#fff;font:600 14px/1 Montserrat,sans-serif;color:var(--ink);cursor:pointer;transition:border-color .15s,background-color .15s,color .15s}
+.pre button:hover{border-color:var(--navy)}
+.pre button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.rack{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;margin-top:26px}
+.mods{display:flex;gap:6px}
+.mod{width:24px;height:92px;border:1.5px dashed #C9CDD3;border-radius:5px;padding:14px 4px 4px;display:flex;flex-direction:column-reverse;gap:2px;position:relative;transition:border-color .3s}
+.mod::before{content:"";position:absolute;top:4px;left:50%;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:#D5D8DC;transition:background-color .3s}
+.mod.on{border-style:solid;border-color:var(--navy)}
+.mod.on::before{background:var(--or)}
+.mod i{display:block;height:5px;border-radius:1px;background:#E6E8EB;transform-origin:left;transition:background-color .25s ease}
+.mod i.f{background:var(--navy)}
+.cap b{display:block;font:700 26px/32px Montserrat,sans-serif;color:var(--ink)}
+.cap .c{font:600 15px/22px Montserrat,sans-serif;color:var(--navy);margin-top:2px}
+.cap p{font-size:15px;line-height:22px;margin-top:6px;color:var(--body)}
+.typ{border-top:1px solid var(--bd)}
+.tys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.ty{position:relative}
+.ty input{position:absolute;opacity:0;width:100%;height:100%;inset:0;margin:0;cursor:pointer}
+.ty label{display:block;border:1.5px solid var(--bd);border-radius:12px;padding:14px 16px;min-height:44px;transition:border-color .15s,background-color .15s}
+.ty label b{display:block;font:600 15px/22px Montserrat,sans-serif;color:var(--ink)}
+.ty label span{font-size:13.5px;line-height:20px;color:var(--mu)}
+.ty input:hover+label{border-color:var(--navy)}
+.ty input:checked+label{border-color:var(--navy);background:var(--diag)}
+.ty input:focus-visible+label{outline:2px solid var(--navy);outline-offset:2px}
+.setup{background:var(--panel);border-top:1px solid var(--bd)}
+.flow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:14px;align-items:center;margin-top:14px}
+.flow .src{display:flex;flex-direction:column;gap:6px}
+.flow .src span{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--bd);border-radius:10px;padding:8px 12px;font:600 14px/20px Montserrat,sans-serif;color:var(--ink)}
+.flow .src span i{width:18px;border-top:2.5px solid var(--or)}
+.flow .src span.g i{border-top:2.5px dashed var(--navy)}
+.flow .src em{font-style:normal;font-size:14px;color:var(--mu)}
+.flow .ln{width:56px;border-top:2px dashed var(--navy);position:relative}
+.flow .ln::after{content:"";position:absolute;right:-1px;top:-6px;width:8px;height:10px;background:var(--navy);clip-path:polygon(0 0,100% 50%,0 100%)}
+.flow .hub{background:var(--navy);color:#fff;border-radius:12px;padding:14px 16px}
+.flow .hub b{display:block;font:700 15px/22px Montserrat,sans-serif;color:#fff}
+.flow .hub span{font-size:13.5px;line-height:20px;color:#DCE3F2}
+.setup .btn{margin-top:20px}
+.setup .note{margin-top:12px}
+.buy{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:32px}
+.buy h3{font-size:18px;line-height:26px;margin-bottom:8px}
+.it dl{display:grid;grid-template-columns:minmax(0,.38fr) minmax(0,.62fr);margin:32px 0 0;border-top:1px solid var(--bd)}
+.it dt,.it dd{padding:16px 0;border-bottom:1px solid var(--bd);margin:0}
+.it dt{font:600 16px/24px Montserrat,sans-serif;color:var(--ink);padding-right:24px}
+@media (prefers-reduced-motion:reduce){.mod,.mod::before,.mod i{transition:none}}
+@media (max-width:900px){
+  .sz,.buy{grid-template-columns:minmax(0,1fr);gap:32px}
+  .hw2 li{grid-template-columns:1fr;gap:4px}
+  .cnt{gap:12px}
+  .cnt .val{min-width:0;flex:1;justify-content:center}
+  .cnt input{width:96px;font-size:52px;text-align:right}
+  .cnt .u{font-size:14px}
+  .pre{margin-left:0;width:100%}
+  .pre button{flex:1}
+  .rack{grid-template-columns:1fr;gap:16px}
+  .mod{width:calc((100vw - 140px) / 10);max-width:24px}
+  .tys{grid-template-columns:1fr}
+  .flow{grid-template-columns:1fr}
+  .flow .ln{width:2px;height:28px;border-top:0;border-left:2px dashed var(--navy);margin-left:20px}
+  .flow .ln::after{right:auto;left:-6px;top:auto;bottom:-1px;width:10px;height:8px;clip-path:polygon(0 0,100% 0,50% 100%)}
+  .it dl{grid-template-columns:1fr}
+  .it dt{border-bottom:0;padding-bottom:0}
+}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -55,45 +138,16 @@
 </header>
 
 <main id="main">
-<!-- HERO -->
 <section class="hero" aria-labelledby="h1">
 <div class="wrap">
   <nav class="crumb" aria-label="Breadcrumb"><a href="../">Home</a> / Plant Hub</nav>
-  <div class="hero-g">
-    <div>
-      <p class="eb">Plant Hub</p>
-      <h1 id="h1">Plant Hub: On-Premises Machine Monitoring Server</h1>
-      <p class="accent">Your production data stays in your factory.</p>
-      <p class="lead">Plant Hub is the on-premise server that brings every machine’s data together and runs M-Connect inside your factory. Compatible machines connect to it directly; others connect through an M-Connect gateway.</p>
-      <div class="ctas">
-        <a class="btn btn-p" href="../request-demo/">Request a demo <span aria-hidden="true">→</span></a>
-        <a class="btn btn-wa" href="https://wa.me/917448295779"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>WhatsApp us</a>
-      </div>
-    </div>
-    <figure class="well" style="margin:0">
-      <div class="ph-slot">
-        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h10M7 16h4"/><circle cx="16.5" cy="16" r=".8" fill="currentColor"/></svg>
-        <b>Real Plant Hub photo goes here</b>
-        <span class="small">Shot on the warm panel colour, like the catalogue.</span>
-      </div>
-      <figcaption class="sr">Placeholder for a photo of the Plant Hub server</figcaption>
-    </figure>
+  <h1 id="h1">Plant Hub: On-Premises Machine Monitoring Server</h1>
+  <p class="lead measure">Plant Hub is the server that runs M-Connect inside your factory. Machines report to it directly or through a gateway, it stores their data on site, and it serves your dashboards, the mobile app and alerts.</p>
+  <div class="ctas">
+    <a class="btn btn-p" href="#size">Size Plant Hub for your floor</a>
+    <a class="btn btn-s" href="../request-demo/">Request a demo</a>
   </div>
-  <p class="own"><b>Own it.</b> One-time investment · 10 to 100+ machines per Plant Hub, added in blocks of 10 · notifications and cloud backup as optional add-ons.</p>
-  <div class="hero-pad"></div>
-</div>
-</section>
-
-<!-- 1 WHAT IT IS -->
-<section class="sec" aria-labelledby="s1">
-<div class="wrap">
-  <div class="shead fi">
-    <p class="eb">What Plant Hub is</p>
-    <h2 id="s1">The heart of M-Connect, inside your factory.</h2>
-    <div class="rule" aria-hidden="true"></div>
-    <p class="lead measure">Plant Hub sits between your machines and the people who need their data. Machines report to it, directly or through a gateway. It stores the data on site and serves your dashboards, the mobile app and alerts.</p>
-  </div>
-  <div class="dpanel hubd fi">
+  <div class="dpanel hubd">
     <svg class="d-desk" viewBox="0 0 1100 452" role="img" aria-labelledby="dgT dgD">
       <title id="dgT">How M-Connect works</title>
       <desc id="dgD">Inside your factory network, networked CNC and PLC machines connect to Plant Hub directly. Older and manual machines, including welding sets, connect through an M-Connect gateway. Plant Hub, the on-premise server with two LAN ports and RAID SSD storage, shows running, idle and cycle time, operator performance, downtime reasons and OEE, delivered via live dashboards and the mobile app, WhatsApp and email alerts, and built-in AI and MCP tools.</desc>
@@ -131,7 +185,7 @@
           <text x="360" y="338" text-anchor="middle" font-family="Montserrat" font-weight="700" font-size="11" letter-spacing="1" fill="#fff">GATEWAY</text>
           <text x="360" y="354" text-anchor="middle" font-family="Open Sans" font-size="10.5" fill="#DCE3F2">if needed</text>
         </a>
-        <text x="360" y="406" text-anchor="middle" font-family="Open Sans" font-size="12" fill="#3F454B">MCWHV5 · MCHMIV5 · MCTOUV5 · MCWHV6</text>
+        <text x="360" y="406" text-anchor="middle" font-family="Open Sans" font-size="12" fill="#3F454B">MCWHV5, MCHMIV5, MCTOUV5, MCWHV6</text>
       </g>
       <!-- Plant Hub -->
       <circle cx="544" cy="230" r="102" fill="none" stroke="#1F4A99" stroke-opacity=".25" stroke-dasharray="3 5"/>
@@ -139,7 +193,7 @@
       <g fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" transform="translate(533 176)"><rect x="0" y="0" width="22" height="26" rx="3"/><path d="M5 7h12M5 13h12M5 19h6"/></g>
       <text x="544" y="237" text-anchor="middle" font-family="Montserrat" font-weight="700" font-size="17" letter-spacing="1.5" fill="#fff">PLANT HUB</text>
       <text x="544" y="259" text-anchor="middle" font-family="Open Sans" font-size="12.5" fill="#DCE3F2">on-premise</text>
-      <text x="544" y="358" text-anchor="middle" font-family="Open Sans" font-size="12.5" fill="#3F454B">2 LAN ports · RAID SSD storage</text>
+      <text x="544" y="358" text-anchor="middle" font-family="Open Sans" font-size="12.5" fill="#3F454B">2 LAN ports, RAID SSD storage</text>
       <!-- what you see -->
       <text x="820" y="40" font-family="Montserrat" font-weight="700" font-size="11.5" letter-spacing="1.2" fill="#C4480C">WHAT YOU SEE</text>
       <g font-family="Montserrat" font-weight="600" font-size="13.5" fill="#1F2328">
@@ -197,7 +251,7 @@
       <circle cx="170" cy="272" r="60" fill="#1F4A99"/>
       <text x="170" y="276" text-anchor="middle" font-family="Montserrat" font-weight="700" font-size="15" letter-spacing="1.2" fill="#fff">PLANT HUB</text>
       <text x="170" y="296" text-anchor="middle" font-family="Open Sans" font-size="11.5" fill="#DCE3F2">on-premise</text>
-      <text x="170" y="370" text-anchor="middle" font-family="Open Sans" font-size="11.5" fill="#3F454B">2 LAN ports · RAID SSD storage</text>
+      <text x="170" y="370" text-anchor="middle" font-family="Open Sans" font-size="11.5" fill="#3F454B">2 LAN ports, RAID SSD storage</text>
       <path d="M170 380 V 424" stroke="#F26B21" stroke-width="2" marker-end="url(#ao2)"/>
       <text x="20" y="448" font-family="Montserrat" font-weight="700" font-size="11" letter-spacing="1" fill="#C4480C">WHAT YOU SEE</text>
       <g font-family="Montserrat" font-weight="600" font-size="12.5" fill="#1F2328">
@@ -222,124 +276,132 @@
       </ul>
     </details>
   </div>
-  <p style="margin-top:24px"><a class="tlink" href="../how-it-works/">Will it work with my machines? See how M-Connect connects <span aria-hidden="true">→</span></a></p>
+  <p class="after"><a class="tlink" href="../how-it-works/">Check whether your machines connect directly or need a gateway</a></p>
+  <div class="hero-pad"></div>
 </div>
 </section>
 
-<!-- 2 HARDWARE -->
-<section class="sec cv" aria-labelledby="s2">
+<section class="sec" aria-labelledby="s2">
 <div class="wrap">
-  <div class="shead fi">
-    <p class="eb">Hardware</p>
-    <h2 id="s2">Built for the shop floor, not the server room.</h2>
+  <div class="shead">
+    <h2 id="s2">Hardware built for the shop floor</h2>
     <div class="rule" aria-hidden="true"></div>
   </div>
-  <div class="grid3 fi">
-    <div class="fcard"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 4l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><h3>On-premise</h3></div><p>Your production data stays on your own network, in your own factory.</p></div>
-    <div class="fcard"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="6" rx="1"/><rect x="14" y="3" width="7" height="6" rx="1"/><rect x="8.5" y="15" width="7" height="6" rx="1"/><path d="M6.5 9v3h11V9M12 12v3"/></svg><h3>Two LAN ports</h3></div><p>One for your users. One dedicated to the shop-floor connection.</p></div>
-    <div class="fcard"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="8" ry="2.5"/><path d="M4 5.5v6c0 1.4 3.6 2.5 8 2.5s8-1.1 8-2.5v-6M4 11.5v6c0 1.4 3.6 2.5 8 2.5s8-1.1 8-2.5v-6"/></svg><h3>SSD storage with RAID</h3></div><p>Fast and reliable, with built-in redundancy.</p></div>
-    <div class="fcard"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg><h3>Rugged casing</h3></div><p>Built to sit on a shop floor, not just in an office rack.</p></div>
-    <div class="fcard"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2v5M15 2v5M6 7h12v4a6 6 0 0 1-12 0zM12 17v5"/></svg><h3>Plug-and-play</h3></div><p>No complex IT setup.</p></div>
-    <div class="fcard"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg><h3>Runs M-Connect on site</h3></div><p>The M-Connect software runs on Plant Hub itself, inside your factory.</p></div>
+  <ul class="plist hw2" style="margin-top:32px">
+    <li><b>On-premise</b><span>Your production data stays on your own network, in your own factory.</span></li>
+    <li><b>Two LAN ports</b><span>One for your users and one dedicated to the shop-floor connection.</span></li>
+    <li><b>SSD storage with RAID</b><span>Fast storage with built-in redundancy.</span></li>
+    <li><b>Rugged casing</b><span>Built to sit on a shop floor, not only in an office rack.</span></li>
+    <li><b>Plug-and-play</b><span>It needs no complex IT setup.</span></li>
+  </ul>
+</div>
+</section>
+
+<section class="sec cv" id="size" aria-labelledby="s3">
+<div class="wrap sz">
+  <div>
+    <h2 id="s3">How big a Plant Hub your floor needs</h2>
+    <div class="rule" aria-hidden="true"></div>
+    <p class="lead">One Plant Hub runs 10 to 100+ machines. Capacity comes in blocks of 10, so you buy for the floor you have and add blocks as you grow.</p>
+    <p style="margin-top:18px">Final sizing also depends on the machine types and where they sit on your floor. The free machine survey confirms all three.</p>
+  </div>
+  <div class="szp">
+    <div class="in">
+      <div class="hd"><p id="cntL">How many machines do you want to connect?</p></div>
+      <div class="cnt">
+        <button type="button" class="st" id="dec" aria-label="One machine fewer">−</button>
+        <div class="val"><input type="number" id="cnt" min="1" max="999" value="25" inputmode="numeric" aria-labelledby="cntL"><span class="u">machines</span></div>
+        <button type="button" class="st" id="inc" aria-label="One machine more">+</button>
+        <div class="pre" role="group" aria-label="Common sizes">
+          <button type="button" data-v="10" aria-pressed="false">10</button>
+          <button type="button" data-v="25" aria-pressed="true">25</button>
+          <button type="button" data-v="50" aria-pressed="false">50</button>
+          <button type="button" data-v="100" aria-pressed="false">100+</button>
+        </div>
+      </div>
+      <div class="rack">
+        <div class="mods" id="mods" aria-hidden="true"></div>
+        <div class="cap" aria-live="polite"><b id="capB">3 blocks</b><p class="c" id="capC">30-machine capacity, 5 spare</p><p>Each module in the rack is one block of 10 machines.</p></div>
+      </div>
+    </div>
+    <div class="in typ">
+      <div class="hd"><p id="tyL">What runs on your floor?</p><span>Choose all that apply</span></div>
+      <div class="tys" role="group" aria-labelledby="tyL">
+        <div class="ty"><input type="checkbox" id="ty1" value="cnc" checked><label for="ty1"><b>CNC</b><span>Controller-based</span></label></div>
+        <div class="ty"><input type="checkbox" id="ty2" value="plc"><label for="ty2"><b>PLC</b><span>Automated lines</span></label></div>
+        <div class="ty"><input type="checkbox" id="ty3" value="manual"><label for="ty3"><b>Manual or welding</b><span>Operator-run</span></label></div>
+      </div>
+    </div>
+    <div class="in setup">
+      <div class="hd"><p>Your setup</p></div>
+      <div class="flow">
+        <div class="src" id="src"></div>
+        <span class="ln" aria-hidden="true"></span>
+        <div class="hub"><b>Plant Hub</b><span id="hubT">On-premise, 3 blocks</span></div>
+      </div>
+      <a class="btn btn-p" id="szBtn" href="../request-demo/?machines=25&amp;types=cnc">Request a demo for this setup</a>
+      <p class="note">This is an estimate. The free machine survey confirms the route for each machine and the final size.</p>
+    </div>
   </div>
 </div>
 </section>
 
-<!-- 3 SIZING -->
-<section class="sec" aria-labelledby="s3">
-<div class="wrap size-g">
-  <div class="fi">
-    <p class="eb">Capacity and sizing</p>
-    <h2 id="s3">Sized to your machine count.</h2>
-    <div class="rule" aria-hidden="true"></div>
-    <p class="lead">One Plant Hub runs 10 to 100+ machines. Capacity is added in blocks of 10, so you buy for the floor you have and grow from there.</p>
-    <p class="mont" style="font-weight:600;font-size:16px;margin-top:28px">We size it from three things:</p>
-    <div class="facts">
-      <div class="fact"><span class="n">1</span><span><b>Machine count.</b> How many machines you want on the screen.</span></div>
-      <div class="fact"><span class="n">2</span><span><b>Machine types.</b> CNC, PLC, manual, welding and others, and which need a gateway.</span></div>
-      <div class="fact"><span class="n">3</span><span><b>Layout.</b> Where the machines sit on your floor and how the network reaches them.</span></div>
-    </div>
-  </div>
-  <div class="sizer fi" aria-labelledby="szl">
-    <label id="szl" for="szn">How many machines do you have?</label>
-    <div class="srow">
-      <input type="range" id="szr" min="1" max="150" value="24" aria-label="Machine count slider">
-      <input type="number" id="szn" min="1" max="999" value="24" inputmode="numeric">
-    </div>
-    <div class="blocks" id="blocks" aria-hidden="true"></div>
-    <div class="bl-cap" aria-hidden="true"><span>10</span><span>Each square = a block of 10 machines</span><span>100</span></div>
-    <div class="sout" aria-live="polite">
-      <div class="big" id="szBig">3 blocks of 10</div>
-      <p id="szTxt">Plant Hub capacity for 30 machines, with room for 6 more.</p>
-    </div>
-    <a class="btn btn-p" id="szBtn" href="../request-demo/">Request a demo for 24 machines <span aria-hidden="true">→</span></a>
-    <p class="note">An estimate only. Final sizing also depends on machine types and layout, and is confirmed in the free machine survey.</p>
-  </div>
-</div>
-</section>
-
-<!-- 4 INCLUDED -->
-<section class="sec cv" aria-labelledby="s4">
+<section class="sec" aria-labelledby="s4">
 <div class="wrap">
-  <div class="shead fi">
-    <p class="eb">What’s included</p>
-    <h2 id="s4">What you buy, and what you can add.</h2>
+  <div class="shead">
+    <h2 id="s4">What you buy, and what you can add</h2>
     <div class="rule" aria-hidden="true"></div>
-    <p class="lead measure">A one-time investment covers the Plant Hub and everything needed to get it running. Two add-ons are optional.</p>
+    <p class="lead measure">A one-time investment covers Plant Hub and everything needed to get it running. Two add-ons are optional.</p>
   </div>
-  <div class="grid2 fi">
+  <div class="buy">
     <div>
-      <p class="colh">Included</p>
-      <ul class="incl">
-        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span><b>Plant Hub hardware.</b> The on-premise server, sized to your machine count.</span></li>
-        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span><b>M-Connect software.</b> Dashboards, reports and the mobile app, running on Plant Hub.</span></li>
-        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span><b>Setup.</b> Installation and configuration on your network, with your machines connected.</span></li>
-        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span><b>Support.</b> From the M-Connect team that installed it.</span></li>
+      <h3>Included</h3>
+      <ul class="plist">
+        <li><b>Plant Hub hardware</b>, sized to your machine count.</li>
+        <li><b>M-Connect software</b>: dashboards, reports and the mobile app, running on Plant Hub.</li>
+        <li><b>Setup</b>: installation and configuration on your network, with your machines connected.</li>
+        <li><b>Support</b> from the M-Connect team that installed it.</li>
       </ul>
     </div>
     <div>
-      <p class="colh">Optional add-ons</p>
-      <div style="display:grid;gap:16px">
-        <div class="ccard"><div class="top"><span class="badge">Add-on</span><p class="eb">Automatic notifications</p></div><h3>WhatsApp &amp; email</h3><p>Shift reports, downtime alerts and quality exceptions, sent automatically shift-wise, daily, weekly or monthly to the people who need them.</p></div>
-        <div class="ccard"><div class="top"><span class="badge">Add-on</span><p class="eb">Backup</p></div><h3>Cloud backup</h3><p>An extra copy of your Plant Hub data, kept off site.</p></div>
-      </div>
+      <h3>Optional add-ons</h3>
+      <ul class="plist">
+        <li><b>WhatsApp and email notifications</b>: shift reports, downtime alerts and quality exceptions, sent shift-wise, daily, weekly or monthly to the people who need them.</li>
+        <li><b>Cloud backup</b>: an extra copy of your Plant Hub data, kept off site.</li>
+      </ul>
     </div>
   </div>
 </div>
 </section>
 
-<!-- 5 NEW IN 4.1 -->
-<section class="sec" aria-labelledby="s5">
+<section class="sec cv" aria-labelledby="s5">
 <div class="wrap">
-  <div class="shead fi">
-    <p class="eb">M-Connect 4.1</p>
-    <h2 id="s5">What’s new in M-Connect 4.1.</h2>
+  <div class="shead">
+    <h2 id="s5">New in M-Connect 4.1</h2>
     <div class="rule" aria-hidden="true"></div>
   </div>
-  <div class="grid3 fi">
-    <div class="ccard"><div class="top"><span class="badge">New</span><p class="eb">Maintain</p></div><h3>Tool-life tracking</h3><p>Track the life of each tool from the shop floor.</p></div>
-    <div class="ccard"><div class="top"><span class="badge">New</span><p class="eb">Quality</p></div><h3>Per-part and batch quality checks</h3><p>Record quality checks for each part or for a whole batch, on digital checksheets.</p></div>
-    <div class="ccard"><div class="top"><span class="badge">New</span><p class="eb">AI connectivity</p></div><h3>Built-in AI, plus MCP</h3><p>M-Connect 4.1 includes built-in AI. Plant Hub is also built on MCP (Model Context Protocol), the open standard for connecting AI tools, so your production data is ready for external AI tools when you need them.</p></div>
-  </div>
-  <p style="margin-top:24px"><a class="tlink" href="../blogs/#m-connect-4-1">Read the M-Connect 4.1 release notes <span aria-hidden="true">→</span></a></p>
+  <ul class="plist hw2" style="margin-top:32px">
+    <li><b>Tool-life tracking</b><span>Track the life of each tool from the shop floor.</span></li>
+    <li><b>Quality checks</b><span>Record quality checks for each part or for a whole batch, on digital checksheets.</span></li>
+    <li><b>Built-in AI and MCP</b><span>M-Connect 4.1 includes built-in AI, and Plant Hub supports MCP (Model Context Protocol), the open standard for connecting AI tools to your production data.</span></li>
+  </ul>
+  <p style="margin-top:28px"><a class="tlink" href="../blogs/#m-connect-4-1">Read the M-Connect 4.1 release notes</a></p>
 </div>
 </section>
 
-<!-- 6 DATA & IT -->
-<section class="sec cv" aria-labelledby="s6">
+<section class="sec it" aria-labelledby="s6">
 <div class="wrap">
-  <div class="shead fi">
-    <p class="eb">Data and IT</p>
-    <h2 id="s6">What your IT team will ask.</h2>
+  <div class="shead">
+    <h2 id="s6">Questions from your IT team</h2>
     <div class="rule" aria-hidden="true"></div>
   </div>
-  <div class="grid2 fi">
-    <div class="qa"><h3>Where is our production data stored?</h3><p>On Plant Hub’s RAID SSD storage, in your factory and on your network.</p></div>
-    <div class="qa"><h3>How does it sit on our network?</h3><p>Plant Hub has two LAN ports: one for your users, one dedicated to the shop-floor connection.</p></div>
-    <div class="qa"><h3>Who can see the data?</h3><p>The people you give a login to. Dashboards and the mobile app use role-based logins, so operators, supervisors and managers each see their own view.</p></div>
-    <div class="qa"><h3>How is it backed up?</h3><p>RAID keeps a redundant copy inside Plant Hub. Cloud backup is available as an optional add-on.</p></div>
-    <div class="qa" style="grid-column:1/-1"><h3>What leaves the factory, and when?</h3><p>Data leaves only for the add-ons and tools you switch on: WhatsApp and email notifications, cloud backup, and external AI tools connected through MCP.</p><span class="badge line">Draft · wording to confirm with the product team</span></div>
-  </div>
+  <dl>
+    <dt>Where is our production data stored?</dt><dd>On Plant Hub’s RAID SSD storage, in your factory and on your network.</dd>
+    <dt>How does it sit on our network?</dt><dd>Plant Hub has two LAN ports: one for your users and one dedicated to the shop-floor connection.</dd>
+    <dt>Who can see the data?</dt><dd>The people you give a login to. Dashboards and the mobile app use role-based logins, so operators, supervisors and managers each see their own view.</dd>
+    <dt>How is it backed up?</dt><dd>RAID keeps a redundant copy inside Plant Hub. Cloud backup is available as an optional add-on.</dd>
+    <dt>Does any data leave the factory?</dt><dd>Production data is stored on Plant Hub. The optional add-ons, WhatsApp and email notifications and cloud backup, send data outside the factory once you switch them on.</dd>
+  </dl>
 </div>
 </section>
 </main>
@@ -347,18 +409,17 @@
 <section class="band on-navy after-cv" aria-labelledby="sb">
 <div class="wrap">
   <div>
-    <p class="eb">Request a demo</p>
-    <h2 id="sb">Tell us your machine count.</h2>
-    <p>We’ll size Plant Hub for your floor and show you M-Connect running on machines like yours.</p>
+    <h2 id="sb">Tell us your machine count and we’ll size Plant Hub for your floor.</h2>
+    <p>We’ll show you M-Connect running on machines like yours.</p>
     <div class="ctas">
-      <a class="btn btn-p" href="../request-demo/">Request a demo <span aria-hidden="true">→</span></a>
+      <a class="btn btn-p" href="../request-demo/">Request a demo</a>
       <a class="btn btn-wa" href="https://wa.me/917448295779"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>WhatsApp us</a>
     </div>
   </div>
   <div class="reach">
-    <span class="k">CALL</span><a href="tel:+919788817888">+91 97888 17888</a>
-    <span class="k">EMAIL</span><a href="mailto:sales@themaestro.in">sales@themaestro.in</a>
-    <span class="k">HOURS</span>Mon–Sat, 9 AM–6 PM IST
+    <span class="k">Call</span><a href="tel:+919788817888">+91 97888 17888</a>
+    <span class="k">Email</span><a href="mailto:sales@themaestro.in">sales@themaestro.in</a>
+    <span class="k">Hours</span>Mon–Sat, 9 AM–6 PM IST
   </div>
 </div>
 </section>
@@ -383,8 +444,8 @@
       <li><a href="../faq/">FAQ</a></li><li><a href="#brochure-pdf-to-add">Brochure (PDF)</a></li></ul></div>
     <div><p class="fh">CONTACT</p>
       <p>Maestro Technology Services Pvt. Ltd.<br>Site No. 4, Maestro Building, SP Garden,<br>Sathy Road, Vilankurichi, Coimbatore 641035</p>
-      <p style="margin-top:10px"><a href="tel:+919788817888">+91 97888 17888</a> · <a href="https://wa.me/917448295779">WhatsApp</a><br><a href="mailto:sales@themaestro.in">sales@themaestro.in</a><br>Mon–Sat, 9 AM–6 PM IST</p>
-      <div class="qr"><div class="box" aria-hidden="true">QR to the demo page</div><span class="small">Scan to book a demo</span></div>
+      <p style="margin-top:10px"><a href="tel:+919788817888">+91 97888 17888</a>, <a href="https://wa.me/917448295779">WhatsApp</a><br><a href="mailto:sales@themaestro.in">sales@themaestro.in</a><br>Mon–Sat, 9 AM–6 PM IST</p>
+      <a class="qr" href="../request-demo/?src=qr"><img loading="lazy" decoding="async" src="../assets/img/qr-demo.svg" alt="QR code for the Request a demo page" width="84" height="84"><span class="small">Scan to book a demo</span></a>
     </div>
   </div>
   <div class="fbar">
@@ -397,7 +458,7 @@
       <a href="https://www.instagram.com/maestrotechnology/" aria-label="Maestro on Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
     </span>
   </div>
-  <span class="concept">Concept site for review · not the live site · phone and WhatsApp numbers pending the MD’s decision 1.</span>
+  <span class="concept">Concept site for review, not the live site. Phone and WhatsApp numbers follow the MD’s decision 1.</span>
 </div>
 </footer>
 
@@ -411,22 +472,39 @@ document.documentElement.classList.add('js');
 (function(){var b=document.getElementById('burger'),h=document.getElementById('hdr');
 b.addEventListener('click',function(){var o=h.classList.toggle('open');b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu');});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&h.classList.contains('open')){h.classList.remove('open');b.setAttribute('aria-expanded','false');b.focus();}});})();
-(function(){var els=document.querySelectorAll('.fi');if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){els.forEach(function(e){e.classList.add('in')});return;}
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px'});els.forEach(function(e){io.observe(e)});})();
 </script>
 <script>
-// sizer
-(function(){var r=document.getElementById('szr'),n=document.getElementById('szn'),bl=document.getElementById('blocks'),big=document.getElementById('szBig'),tx=document.getElementById('szTxt'),btn=document.getElementById('szBtn');
-for(var i=0;i<10;i++){var d=document.createElement('span');d.className='blk';bl.appendChild(d);}
-function upd(v){v=Math.max(1,Math.min(999,parseInt(v,10)||1));var k=Math.ceil(v/10),cap=k*10,s=bl.children;
-for(var i=0;i<10;i++)s[i].classList.toggle('on',i<k);
-if(v>100){big.textContent='100+ machines';tx.textContent='Above 100 machines, our team plans the Plant Hub sizing with you, block by block.';}
-else{big.textContent=k+(k===1?' block':' blocks')+' of 10';tx.textContent='Plant Hub capacity for '+cap+' machines'+(cap>v?', with room for '+(cap-v)+' more.':'.');}
-btn.firstChild.nodeValue='Request a demo for '+v+(v===1?' machine ':' machines ');return v;}
-r.addEventListener('input',function(){n.value=upd(r.value);});
-n.addEventListener('input',function(){if(n.value==='')return;var v=upd(n.value);r.value=Math.min(150,v);});
-n.addEventListener('blur',function(){n.value=upd(n.value);});
-upd(r.value);})();
+// Plant Hub sizer: machine count fills the rack one block of 10 at a time
+(function(){
+  var inp=document.getElementById('cnt'),mods=document.getElementById('mods'),capB=document.getElementById('capB'),capC=document.getElementById('capC'),
+      pres=document.querySelectorAll('.pre button'),tys=document.querySelectorAll('.ty input'),src=document.getElementById('src'),hubT=document.getElementById('hubT'),btn=document.getElementById('szBtn');
+  var base=btn.getAttribute('href').split('?')[0];
+  for(var m=0;m<10;m++){var d=document.createElement('div');d.className='mod';for(var k=0;k<10;k++)d.appendChild(document.createElement('i'));mods.appendChild(d);}
+  var NAMES={cnc:['CNC machines','Direct or gateway',false],plc:['PLC lines','Direct or gateway',false],manual:['Manual or welding','Through a gateway',true]};
+  function clamp(v){v=parseInt(v,10);return isNaN(v)?1:Math.max(1,Math.min(999,v));}
+  function render(){
+    var v=clamp(inp.value),blocks=Math.min(10,Math.ceil(v/10)),shown=Math.min(v,100);
+    for(var m=0;m<10;m++){var md=mods.children[m];md.classList.toggle('on',m<blocks);
+      for(var k=0;k<10;k++){md.children[k].classList.toggle('f',m*10+k<shown);}}
+    if(v>100){capB.textContent='100+ machines';capC.textContent='Sized with you, block by block';}
+    else{capB.textContent=blocks+(blocks===1?' block':' blocks');var spare=blocks*10-v;capC.textContent=(blocks*10)+'-machine capacity'+(spare?', '+spare+' spare':'');}
+    pres.forEach(function(b){var p=+b.dataset.v;b.setAttribute('aria-pressed',String(p===100?v>=100:p===v));});
+    var sel=[].filter.call(tys,function(t){return t.checked;}).map(function(t){return t.value;});
+    src.innerHTML='';
+    if(!sel.length){var e=document.createElement('em');e.textContent='Choose what runs on your floor';src.appendChild(e);}
+    sel.forEach(function(s){var n=NAMES[s],sp=document.createElement('span');if(n[2])sp.className='g';sp.innerHTML='<i aria-hidden="true"></i>';sp.appendChild(document.createTextNode(n[0]+', '+n[1].toLowerCase()));src.appendChild(sp);});
+    hubT.textContent='On-premise, '+(v>100?'sized with you':blocks+(blocks===1?' block':' blocks'));
+    var types=sel.map(function(s){return s==='manual'?'manual,welding':s;}).join(',');
+    btn.setAttribute('href',base+'?machines='+v+(types?'&types='+types:''));
+  }
+  inp.addEventListener('input',function(){if(inp.value!=='')render();});
+  inp.addEventListener('blur',function(){inp.value=clamp(inp.value);render();});
+  document.getElementById('dec').addEventListener('click',function(){inp.value=clamp(inp.value)-1||1;render();});
+  document.getElementById('inc').addEventListener('click',function(){inp.value=clamp(+inp.value+1);render();});
+  pres.forEach(function(b){b.addEventListener('click',function(){inp.value=b.dataset.v;render();});});
+  tys.forEach(function(t){t.addEventListener('change',render);});
+  render();
+})();
 </script>
 </body>
 </html>

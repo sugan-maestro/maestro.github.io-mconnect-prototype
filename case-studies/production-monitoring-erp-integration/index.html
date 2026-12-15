@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1F4A99">
 <meta name="robots" content="noindex, nofollow">
 <title>Production Monitoring & SAP ERP Case Study | M-Connect</title>
 <meta name="description" content="How L.G. Balakrishnan & Bros replaced handwritten stamping logs at its Pongalur unit with live machine data, downtime reason codes and a link to SAP.">
@@ -12,31 +13,9 @@
 <link rel="preload" href="../../assets/fonts/OpenSans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/site.css">
 <style>
-/* ---- customer story additions ---- */
-.st-side{display:grid;gap:16px}
-.st-side .logos{margin-top:0}
-.st-side .slot{min-height:240px}
-.dtop{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
-.dtop .eb{margin:0}
-.flow{list-style:none;margin:0;padding:0;display:flex;align-items:stretch}
-.flow li{flex:1 1 0;position:relative;background:#fff;border:1px solid var(--bd);border-radius:12px;padding:18px;margin-right:36px;font-size:15px;line-height:23px}
-.flow li:last-child{margin-right:0}
-.flow li:not(:last-child)::after{content:"";position:absolute;right:-29px;top:50%;width:22px;border-top:2.5px solid var(--or)}
-.flow li:not(:last-child)::before{content:"";position:absolute;right:-30px;top:calc(50% - 5px);border-left:8px solid var(--or);border-top:6px solid transparent;border-bottom:6px solid transparent}
-.flow .k{display:block;font:700 12px/1 Montserrat,sans-serif;letter-spacing:.1em;color:var(--ort);margin-bottom:8px}
-.flow h3{font-size:17px;line-height:24px;margin-bottom:6px}
-.flow li.hub{background:var(--navy);border-color:var(--navy);color:#DCE3F2}
-.flow li.hub h3{color:#fff}.flow li.hub .k{color:#FFB083}
-.flow li.gw{border:1.5px dashed var(--navy)}
-.flow li .tbc{display:block;margin-top:6px}
-.flow li.hub .tbc{color:#FFB083}
-@media (max-width:900px){
-  .flow{flex-direction:column}
-  .flow li{margin:0 0 36px}
-  .flow li:last-child{margin-bottom:0}
-  .flow li:not(:last-child)::after{right:auto;left:50%;top:auto;bottom:-30px;width:0;height:22px;border-top:0;border-left:2.5px solid var(--or)}
-  .flow li:not(:last-child)::before{right:auto;left:calc(50% - 5px);top:auto;bottom:-33px;border-left:6px solid transparent;border-right:6px solid transparent;border-top:8px solid var(--or);border-bottom:0}
-}
+/* ---- customer story ---- */
+.aside .rel{font-size:15.5px;line-height:24px}
+.aside .rel a{font-weight:600;text-decoration:none}.aside .rel a:hover{text-decoration:underline}
 </style>
 </head>
 <body>
@@ -81,25 +60,16 @@
 </header>
 
 <main id="main">
-<!-- HERO: logo + photo -->
+<!-- HERO -->
 <section class="hero" aria-labelledby="h1">
 <div class="wrap">
   <nav class="crumb" aria-label="Breadcrumb"><a href="../../">Home</a> / <a href="../../case-studies/">Case studies</a> / L.G. Balakrishnan &amp; Bros</nav>
-  <div class="hero-g">
-    <div>
-      <p class="eb">Customer story · Automotive stamping</p>
-      <h1 id="h1">How LGB connected its stamping machines to SAP</h1>
-      <p class="lead">At LGB’s Pongalur unit, machine run time and downtime were written by hand, and none of it reached SAP. Production planning and the shop floor were two separate accounts of the same shift. M-Connect now captures machine state, output and downtime reasons at the machine, and that data synchronises with SAP.</p>
-      <div class="meta"><span><b>Client:</b> L.G. Balakrishnan &amp; Bros Ltd. (LGB)</span><span><b>Industry:</b> Automotive stamping</span><span><b>Location:</b> Pongalur unit, Coimbatore</span></div>
-      <div class="ctas">
-        <a class="btn btn-p" href="../../request-demo/">Request a demo <span aria-hidden="true">→</span></a>
-        <a class="btn btn-wa" href="https://wa.me/917448295779"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>WhatsApp us</a>
-      </div>
-    </div>
-    <div class="st-side">
-      <div class="logos"><div class="lg">L.G. Balakrishnan &amp; Bros Ltd.<small>Text tile until the logo file is approved</small></div></div>
-      <div class="slot"><div><b>Approved photo goes here</b>A stamping machine with its M-Connect gateway at the Pongalur unit, once LGB approves it.</div></div>
-    </div>
+  <h1 id="h1">How LGB connected its stamping machines to SAP</h1>
+  <p class="lead">At LGB’s Pongalur unit, machine run time and downtime were written by hand, and none of it reached SAP. Production planning and the shop floor kept two separate accounts of the same shift. M-Connect now captures machine state, output and downtime reasons at the machine, and that data synchronises with SAP.</p>
+  <div class="meta"><span><b>Client:</b> L.G. Balakrishnan &amp; Bros Ltd. (LGB)</span><span><b>Industry:</b> Automotive stamping</span><span><b>Location:</b> Pongalur unit, Coimbatore</span></div>
+  <div class="ctas">
+    <a class="btn btn-p" href="../../request-demo/">Request a demo</a>
+    <a class="btn btn-wa" href="https://wa.me/917448295779"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>WhatsApp us</a>
   </div>
   <div class="hero-pad"></div>
 </div>
@@ -108,59 +78,49 @@
 <!-- STORY -->
 <section class="sec" aria-labelledby="s1">
 <div class="wrap art-g">
-  <article class="prose fi">
+  <article class="prose">
     <h2 id="s1">The problem: run time and downtime on paper</h2>
     <p>L.G. Balakrishnan &amp; Bros Ltd. (LGB) is a Coimbatore manufacturer that grew from a transport operator into a manufacturing group with 19 plants in India and one in the United States, and an annual turnover above USD 200 million. It makes automotive timing and drive chains, sprockets, auto tensioners and guides, fine blanked components, precision machined parts, and belts and rubber products.</p>
-    <p>The Pongalur unit makes stamping and precision automotive components. As production grew more complex, the unit found it hard to manage stamping machine performance and see what was happening on the floor:</p>
+    <p>The Pongalur unit makes stamping and precision automotive components. As production grew more complex, it became hard to manage stamping machine performance and see what was happening on the floor:</p>
     <ul>
-      <li><b>Little production visibility.</b> There was no live view of the stamping machines. Teams had no accurate figures for running, idle or OFF time, so real machine use was hard to judge.</li>
+      <li><b>Little production visibility.</b> There was no live view of the stamping machines. Teams had no accurate figures for running, idle or OFF time, so machine utilisation was hard to judge.</li>
       <li><b>Gaps in downtime records.</b> Stoppages were logged by hand. Reports were inconsistent and causes were often missing, so downtime could not be analysed or fixed reliably.</li>
       <li><b>No operator or work order record.</b> Nothing showed which operator ran which work order on which machine in a given shift, which made traceability and accountability hard.</li>
     </ul>
-
-    <h3>What the Pongalur unit needed to see</h3>
-    <ul>
-      <li>Stamping machines connected through HMI-based industrial gateways</li>
-      <li>Live capture of each machine’s state</li>
-      <li>Operator login and work order tracking</li>
-      <li>A link to the company’s SAP ERP system</li>
-    </ul>
+    <p>The unit wanted the stamping machines connected through HMI-based industrial gateways, live capture of each machine’s state, operator login and work order tracking, and a link to the company’s SAP ERP system.</p>
 
     <h2>What was installed</h2>
-    <p>Maestro Technology Services deployed M-Connect across the stamping area. The platform side is M-Connect’s <a href="../../production-monitoring-software/">production monitoring software</a> and <a href="../../manufacturing-execution-system/">MES software</a>; the hardware is <a href="../../industrial-iot-gateways/">M-Connect gateways</a>.</p>
-    <table>
-      <caption class="sr">What was installed at the Pongalur unit</caption>
-      <thead><tr><th scope="col">Item</th><th scope="col">What the record shows</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">Machine connection</th><td>M-Connect HMI gateways on the stamping machines.</td></tr>
-        <tr><th scope="row">Plant Hub</th><td>Not stated in the published story. <span class="tbc">To confirm</span></td></tr>
-        <tr><th scope="row">Business system</th><td>Data synchronised with LGB’s SAP ERP, as part of this project.</td></tr>
-      </tbody>
-    </table>
+    <p>Maestro Technology Services deployed M-Connect across the stamping area. M-Connect HMI gateways sit on the stamping machines. The software is M-Connect’s <a href="../../production-monitoring-software/">production monitoring software</a> and <a href="../../manufacturing-execution-system/">MES software</a>, and the data synchronises with LGB’s SAP ERP as part of this project.</p>
 
     <h3>Machine and operator monitoring</h3>
-    <p>The M-Connect dashboard shows the machines and the people running them. It captures operator logins, assigned work orders, shift schedules and live machine states: Running, Idle and OFF. That answers the traceability question in full: who ran which machine, on which job, and for how long.</p>
+    <p>The M-Connect dashboard shows the machines and the people running them. It captures operator logins, assigned work orders, shift schedules and live machine states: Running, Idle and OFF. From that, the unit can see who ran which machine, on which job, and for how long.</p>
 
     <h3>Downtime with an interlock</h3>
-    <p>To make downtime records accurate, the team added an interlock. When a machine stops, the operator must pick a standard downtime reason code, such as Breakdown, Maintenance or Material shortage, before the machine can restart. Because the machine resumes only after a reason is entered, every stoppage has a structured, auditable record.</p>
-    <blockquote>The interlock is the part worth copying. If a machine can be restarted without a reason being selected, the downtime data will be 60% “other” within a month, and nobody will trust the report. Forcing the reason at the machine is what makes the rest of it work.</blockquote>
+    <p>To make downtime records accurate, the team added an interlock. When a machine stops, the operator must pick a standard downtime reason code, such as Breakdown, Maintenance or Material shortage, before the machine can restart. Because the machine resumes only after a reason is entered, every stoppage has a structured record that can be audited.</p>
+    <p>This is the part of the project most worth copying. If a machine can restart without a reason, the downtime report soon fills up with “other” and nobody trusts it. Asking for the reason at the machine is what makes the rest of the data usable.</p>
 
     <h3>Production and utilisation reports</h3>
     <p>M-Connect produces reports on running time, idle time and OFF time for each machine, shift-wise, daily and monthly, so the production team can follow utilisation trends and act on them.</p>
 
-    <h2>The result</h2>
-    <p>The unit now has a connected stamping floor. Machine states, operator activity and production information are captured and analysed live, in step with SAP. The outcomes in the published story are below, shown once LGB re-approves them. <span class="tbc">To confirm</span></p>
-    <ul>
-      <li><b>SAP linked.</b> Production planning in SAP and execution on the floor stay in sync.</li>
-      <li><b>Live production visibility.</b> Machine states are visible to everyone involved in stamping.</li>
-      <li><b>Audit-ready downtime.</b> Every stoppage carries a reason, enforced by the interlock.</li>
-    </ul>
+    <h3>One shift on a stamping machine</h3>
+    <ol>
+      <li>Production planning sits in SAP.</li>
+      <li>The operator logs in on the HMI gateway and runs the assigned work order.</li>
+      <li>The gateway reads the machine state: Running, Idle or OFF. If the machine stops, it needs a reason code before it restarts.</li>
+      <li>The M-Connect dashboard and reports show who ran which machine, on which job, for how long, and why it stopped.</li>
+      <li>The shop-floor data synchronises back to SAP, so the plan and the floor match.</li>
+    </ol>
 
-    <h2>In their words</h2>
-    <div class="slot"><div><b>Approved customer quote goes here</b>A named quote from LGB, with the person’s name and role, once approved. <span class="tbc">To confirm</span></div></div>
+    <h2>The result</h2>
+    <p>The Pongalur unit now has a connected stamping floor. Machine states, operator activity and production information are captured and analysed live, in step with SAP.</p>
+    <ul>
+      <li>Production planning in SAP and execution on the floor stay in sync.</li>
+      <li>Machine states are visible live to everyone involved in stamping.</li>
+      <li>Every stoppage carries a reason, enforced by the interlock, so downtime records are ready for audit.</li>
+    </ul>
   </article>
 
-  <aside class="aside" aria-label="Key facts and next steps">
+  <aside class="aside" aria-label="Key facts and related pages">
     <div class="kf">
       <dl>
         <div><dt>Client</dt><dd>L.G. Balakrishnan &amp; Bros Ltd., Pongalur unit, Coimbatore</dd></div>
@@ -168,70 +128,43 @@
         <div><dt>Problem</dt><dd>Run time and downtime logged by hand, no link to SAP</dd></div>
         <div><dt>Installed</dt><dd>M-Connect with HMI gateways, downtime interlock, SAP link</dd></div>
         <div><dt>Connection</dt><dd>Through HMI gateways</dd></div>
-        <div><dt>Plant Hub</dt><dd><span class="tbc">To confirm</span></dd></div>
-        <div><dt>Result</dt><dd>Live machine states and reasoned downtime, in sync with SAP <span class="tbc">To confirm</span></dd></div>
       </dl>
     </div>
-    <a class="lcard" href="../../manufacturing-execution-system/"><h3>MES software</h3><p>Work orders from plan to machine, with actuals coming back from the floor.</p><span class="more">See MES <span aria-hidden="true">→</span></span></a>
+    <p class="rel">Related: <a href="../../manufacturing-execution-system/">MES software</a>, for work orders from plan to machine with actuals coming back from the floor.</p>
     <a class="btn btn-s" href="../../request-demo/">Request a demo</a>
   </aside>
 </div>
 </section>
 
-<!-- ORDER, SIGNAL AND ACTUALS FLOW -->
+<!-- MORE STORIES -->
 <section class="sec cv" aria-labelledby="s2">
 <div class="wrap">
-  <div class="shead fi">
-    <p class="eb">Order, signal and actuals</p>
-    <h2 id="s2">How a work order’s actuals reach SAP.</h2>
-    <div class="rule" aria-hidden="true"></div>
-    <p class="lead measure">The operator logs in against a work order, the gateway reads the machine, and the actuals go back to SAP with a reason for every stop.</p>
-  </div>
-  <div class="dpanel fi">
-    <div class="dtop"><p class="eb">One shift on a stamping machine</p><span class="badge line">Illustrative</span></div>
-    <ol class="flow" aria-label="Order, signal and actuals flow">
-      <li><span class="k">ORDER</span><h3>Work order in SAP</h3>Production planning lives in SAP. How orders reach the machine: <span class="tbc">To confirm</span></li>
-      <li class="gw"><span class="k">AT THE MACHINE</span><h3>Operator login</h3>The operator logs in on the HMI gateway and runs the assigned work order.</li>
-      <li class="gw"><span class="k">SIGNAL</span><h3>Machine state</h3>The gateway reads Running, Idle and OFF. A stop needs a reason code before restart.</li>
-      <li class="hub"><span class="k">M-CONNECT</span><h3>Live dashboard and reports</h3>Who ran which machine, on which job, for how long, with downtime reasons.</li>
-      <li><span class="k">ACTUALS</span><h3>Back to SAP</h3>Shop-floor data synchronises with SAP, so plan and floor match.</li>
-    </ol>
-  </div>
-  <p class="note">Drawn from the published story, not a screen from LGB’s systems. The SAP link was part of the LGB project.</p>
-</div>
-</section>
-
-<!-- MORE STORIES -->
-<section class="sec" aria-labelledby="s3">
-<div class="wrap">
-  <div class="shead fi">
-    <p class="eb">More customer stories</p>
-    <h2 id="s3">Two more Coimbatore factories.</h2>
+  <div class="shead">
+    <h2 id="s2">Two more Coimbatore factories</h2>
     <div class="rule" aria-hidden="true"></div>
   </div>
-  <div class="grid2 fi">
-    <a class="lcard" href="../../case-studies/automotive-component-traceability/"><p class="eb" style="margin:0">Doiter Castings · Automotive</p><h3>How Doiter Castings told twelve identical components apart</h3><p>Automated inspection and a barcode-linked digital record for every die-cast part.</p><span class="more">Read the story <span aria-hidden="true">→</span></span></a>
-    <a class="lcard" href="../../case-studies/welding-machine-digital-monitoring/"><p class="eb" style="margin:0">Bull Machines · Welding</p><h3>How Bull Machines put a number on welding machine utilisation</h3><p>Arc-on time measured at every welding machine, instead of estimated from floor walks.</p><span class="more">Read the story <span aria-hidden="true">→</span></span></a>
+  <div class="grid2">
+    <a class="lcard" href="../../case-studies/automotive-component-traceability/"><h3>How Doiter Castings told twelve identical components apart</h3><p>Automated inspection and a barcode-linked digital record for every die-cast part.</p><span class="more">Read the story</span></a>
+    <a class="lcard" href="../../case-studies/welding-machine-digital-monitoring/"><h3>How Bull Machines put a number on welding machine utilisation</h3><p>Arc-on time measured at every welding machine, instead of estimated from floor walks.</p><span class="more">Read the story</span></a>
   </div>
 </div>
 </section>
 </main>
 
-<section class="band on-navy " aria-labelledby="sb">
+<section class="band on-navy after-cv" aria-labelledby="sb">
 <div class="wrap">
   <div>
-    <p class="eb">Request a demo</p>
     <h2 id="sb">Want plan and shop floor to tell the same story?</h2>
     <p>Tell us your machines and how work orders reach them today. We’ll show you how M-Connect would capture the actuals.</p>
     <div class="ctas">
-      <a class="btn btn-p" href="../../request-demo/">Request a demo <span aria-hidden="true">→</span></a>
+      <a class="btn btn-p" href="../../request-demo/">Request a demo</a>
       <a class="btn btn-wa" href="https://wa.me/917448295779"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>WhatsApp us</a>
     </div>
   </div>
   <div class="reach">
-    <span class="k">CALL</span><a href="tel:+919788817888">+91 97888 17888</a>
-    <span class="k">EMAIL</span><a href="mailto:sales@themaestro.in">sales@themaestro.in</a>
-    <span class="k">HOURS</span>Mon–Sat, 9 AM–6 PM IST
+    <span class="k">Call</span><a href="tel:+919788817888">+91 97888 17888</a>
+    <span class="k">Email</span><a href="mailto:sales@themaestro.in">sales@themaestro.in</a>
+    <span class="k">Hours</span>Mon–Sat, 9 AM–6 PM IST
   </div>
 </div>
 </section>
@@ -256,8 +189,8 @@
       <li><a href="../../faq/">FAQ</a></li><li><a href="#brochure-pdf-to-add">Brochure (PDF)</a></li></ul></div>
     <div><p class="fh">CONTACT</p>
       <p>Maestro Technology Services Pvt. Ltd.<br>Site No. 4, Maestro Building, SP Garden,<br>Sathy Road, Vilankurichi, Coimbatore 641035</p>
-      <p style="margin-top:10px"><a href="tel:+919788817888">+91 97888 17888</a> · <a href="https://wa.me/917448295779">WhatsApp</a><br><a href="mailto:sales@themaestro.in">sales@themaestro.in</a><br>Mon–Sat, 9 AM–6 PM IST</p>
-      <div class="qr"><div class="box" aria-hidden="true">QR to the demo page</div><span class="small">Scan to book a demo</span></div>
+      <p style="margin-top:10px"><a href="tel:+919788817888">+91 97888 17888</a>, <a href="https://wa.me/917448295779">WhatsApp</a><br><a href="mailto:sales@themaestro.in">sales@themaestro.in</a><br>Mon–Sat, 9 AM–6 PM IST</p>
+      <a class="qr" href="../../request-demo/?src=qr"><img loading="lazy" decoding="async" src="../../assets/img/qr-demo.svg" alt="QR code for the Request a demo page" width="84" height="84"><span class="small">Scan to book a demo</span></a>
     </div>
   </div>
   <div class="fbar">
@@ -270,7 +203,7 @@
       <a href="https://www.instagram.com/maestrotechnology/" aria-label="Maestro on Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
     </span>
   </div>
-  <span class="concept">Concept site for review · not the live site · phone and WhatsApp numbers pending the MD’s decision 1.</span>
+  <span class="concept">Concept site for review, not the live site. Phone and WhatsApp numbers follow the MD’s decision 1.</span>
 </div>
 </footer>
 
@@ -284,8 +217,6 @@ document.documentElement.classList.add('js');
 (function(){var b=document.getElementById('burger'),h=document.getElementById('hdr');
 b.addEventListener('click',function(){var o=h.classList.toggle('open');b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu');});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&h.classList.contains('open')){h.classList.remove('open');b.setAttribute('aria-expanded','false');b.focus();}});})();
-(function(){var els=document.querySelectorAll('.fi');if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){els.forEach(function(e){e.classList.add('in')});return;}
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px'});els.forEach(function(e){io.observe(e)});})();
 </script>
 
 </body>

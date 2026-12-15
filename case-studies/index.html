@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1F4A99">
 <meta name="robots" content="noindex, nofollow">
 <title>Machine Monitoring Case Studies, India | M-Connect</title>
 <meta name="description" content="Three Coimbatore factories, three problems: welding utilisation, stamping output linked to SAP, and automotive traceability. What M-Connect installed and what changed.">
@@ -13,10 +14,9 @@
 <link rel="stylesheet" href="../assets/site.css">
 <style>
 /* ---- case studies listing ---- */
-.lcard .lg-t{font:700 15px/1.3 Montserrat,sans-serif;color:var(--ink);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;background:var(--panel)}
-.lcard .lg-t small{display:block;font:400 12px/16px 'Open Sans',sans-serif;color:var(--mu);margin-top:2px}
-.lcard .tags{display:flex;flex-wrap:wrap;gap:6px}
-.lcard .eb{margin:0}
+.lcard .who{font-size:14px;line-height:22px;color:var(--mu)}
+.common{max-width:70ch}
+.common p+p{margin-top:16px}
 </style>
 </head>
 <body>
@@ -65,71 +65,52 @@
 <section class="hero plain" aria-labelledby="h1">
 <div class="wrap">
   <nav class="crumb" aria-label="Breadcrumb"><a href="../">Home</a> / Case studies</nav>
-  <p class="eb">Coimbatore manufacturers</p>
   <h1 id="h1">Machine monitoring case studies from Coimbatore factories</h1>
-  <p class="lead measure" style="margin-top:22px">Three Coimbatore manufacturers have published what happened when they put M-Connect on their machines. Bull Machines could not say how much of a shift its welding machines actually spent welding. L.G. Balakrishnan &amp; Bros was recording stamping run time and downtime by hand at its Pongalur unit, with no link to SAP. Doiter Castings could not reliably tell twelve visually identical aluminium die-castings apart, which put export traceability at risk.</p>
-  <p class="measure" style="margin-top:14px">Each story sets out the problem, what was installed and what the plant got back, using M-Connect’s <a href="../manufacturing-monitoring-software/">machine monitoring software</a>, <a href="../oee-monitoring-software/">OEE monitoring software</a> and <a href="../industrial-iot-gateways/">industrial IoT gateways</a>.</p>
+  <p class="lead measure">Three Coimbatore manufacturers have published what happened when they put M-Connect on their machines. Bull Machines could not say how much of a shift its welding machines spent welding. L.G. Balakrishnan &amp; Bros was recording stamping run time and downtime by hand at its Pongalur unit, with no link to SAP. Doiter Castings could not reliably tell twelve visually identical aluminium die-castings apart, which put export traceability at risk.</p>
+  <p class="measure" style="margin-top:14px">Each story sets out the problem, what was installed and what the plant can now see, using M-Connect’s <a href="../manufacturing-monitoring-software/">machine monitoring software</a>, <a href="../oee-monitoring-software/">OEE monitoring software</a> and <a href="../industrial-iot-gateways/">industrial IoT gateways</a>.</p>
 </div>
 </section>
 
 <!-- STORIES -->
 <section class="sec" aria-labelledby="s1">
 <div class="wrap">
-  <div class="shead fi">
-    <p class="eb">Customer stories</p>
-    <h2 id="s1">Three factories, three problems.</h2>
+  <div class="shead">
+    <h2 id="s1">Three factories, three different problems</h2>
     <div class="rule" aria-hidden="true"></div>
   </div>
-  <div class="grid3 fi">
+  <div class="grid3">
     <a class="lcard" href="../case-studies/automotive-component-traceability/">
-      <div class="lg-t">Doiter Castings Pvt. Ltd.<small>Logo to be approved</small></div>
-      <p class="eb">Automotive · Coimbatore</p>
       <h3>Doiter Castings: telling twelve identical castings apart</h3>
-      <p>Twelve aluminium die-cast components looked the same, so operators sorted them by eye and wrote the result by hand. Automated inspection and a barcode-linked digital identity now give every part a record.</p>
-      <div class="tags"><span class="tag">Traceability</span><span class="tag">Barcode identity</span><span class="tag">Inspection</span></div>
-      <span class="more">Read the story <span aria-hidden="true">→</span></span>
+      <p class="who">Automotive castings for export, Coimbatore</p>
+      <p>Twelve aluminium die-cast components looked the same, so operators sorted them by eye and wrote the result by hand. Automated inspection and a barcode-linked record now identify every part.</p>
+      <span class="more">Read the story</span>
     </a>
     <a class="lcard" href="../case-studies/production-monitoring-erp-integration/">
-      <div class="lg-t">L.G. Balakrishnan &amp; Bros Ltd.<small>Logo to be approved</small></div>
-      <p class="eb">Automotive stamping · Pongalur</p>
       <h3>L.G. Balakrishnan &amp; Bros: stamping output that SAP could see</h3>
-      <p>Stamping run time and downtime were logged by hand, with no operator or work order record. HMI gateways, a downtime interlock and a link to SAP now capture it at the machine.</p>
-      <div class="tags"><span class="tag">SAP link</span><span class="tag">Downtime reasons</span><span class="tag">Work orders</span></div>
-      <span class="more">Read the story <span aria-hidden="true">→</span></span>
+      <p class="who">Automotive stamping, Pongalur unit, Coimbatore</p>
+      <p>Stamping run time and downtime were logged by hand, with no record of operator or work order. HMI gateways, a downtime interlock and a link to SAP now capture it at the machine.</p>
+      <span class="more">Read the story</span>
     </a>
     <a class="lcard" href="../case-studies/welding-machine-digital-monitoring/">
-      <div class="lg-t">Bull Machines Pvt. Ltd.<small>Logo to be approved</small></div>
-      <p class="eb">Construction &amp; agri equipment · Trichy Road</p>
-      <h3>Bull Machines: how much are the welding machines actually welding?</h3>
+      <h3>Bull Machines: how much of each shift are the welding machines welding?</h3>
+      <p class="who">Construction and agricultural equipment, Trichy Road, Coimbatore</p>
       <p>Welding activity lived in manual logs, with no way to measure arc-on or idle time. Gateways at each welding machine now detect the arc state and produce shift-wise reports.</p>
-      <div class="tags"><span class="tag">Arc-on time</span><span class="tag">Welding</span><span class="tag">Shift reports</span></div>
-      <span class="more">Read the story <span aria-hidden="true">→</span></span>
+      <span class="more">Read the story</span>
     </a>
   </div>
 </div>
 </section>
 
-<!-- WHAT EVERY STORY SHOWS -->
+<!-- WHAT THEY HAD IN COMMON -->
 <section class="sec cv" aria-labelledby="s2">
 <div class="wrap">
-  <div class="grid2" style="margin-top:0;align-items:start">
-    <div class="fi">
-      <p class="eb">What they had in common</p>
-      <h2 id="s2">The machines worked. The data didn’t.</h2>
-      <div class="rule" aria-hidden="true"></div>
-      <p class="lead">All three are Coimbatore manufacturers. All three had machines that were working and data that was not: run time estimated from memory, downtime written on a sheet, traceability held in an operator’s judgment. None of them replaced a machine to fix it.</p>
-      <p style="margin-top:14px">That is the pattern worth noticing if your plant looks like this. The problem is almost never the machines. It is that nobody can prove what the machines did.</p>
-    </div>
-    <div class="fi">
-      <p class="mont" style="font-weight:600;font-size:18px;line-height:26px;margin-bottom:14px">What every story shows</p>
-      <ul class="incl">
-        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17v.5"/></svg><span><b>The problem.</b> What the plant could not see or prove before.</span></li>
-        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2v5M15 2v5M6 7h12v4a6 6 0 0 1-12 0zM12 17v5"/></svg><span><b>What was installed.</b> Gateways or direct connection, and whether Plant Hub was used.</span></li>
-        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V4M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-6"/></svg><span><b>The result.</b> What changed, with figures only once the customer approves them.</span></li>
-        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.2a6.5 6.5 0 0 1 3.5 5.8"/></svg><span><b>In their words.</b> A named quote from the plant, once approved.</span></li>
-      </ul>
-      <p class="note">Customer logos, photos, quotes and result figures are shown only after each customer signs them off. <span class="tbc">To confirm</span></p>
-    </div>
+  <div class="shead">
+    <h2 id="s2">What the three plants had in common</h2>
+    <div class="rule" aria-hidden="true"></div>
+  </div>
+  <div class="common">
+    <p class="lead">In all three plants the machines were working, but the records of what they did were not reliable. Run time was estimated from memory, downtime was written on a sheet, and traceability depended on an operator’s judgment. None of them replaced a machine to fix it.</p>
+    <p>If your plant looks like this, the machines are rarely the problem. What is missing is a record of what each machine did, shift by shift, that everyone trusts.</p>
   </div>
 </div>
 </section>
@@ -138,18 +119,17 @@
 <section class="band on-navy after-cv" aria-labelledby="sb">
 <div class="wrap">
   <div>
-    <p class="eb">Request a demo</p>
     <h2 id="sb">See M-Connect in a plant like yours.</h2>
     <p>Tell us what’s on your floor and we’ll show you M-Connect running on similar machines.</p>
     <div class="ctas">
-      <a class="btn btn-p" href="../request-demo/">Request a demo <span aria-hidden="true">→</span></a>
+      <a class="btn btn-p" href="../request-demo/">Request a demo</a>
       <a class="btn btn-wa" href="https://wa.me/917448295779"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>WhatsApp us</a>
     </div>
   </div>
   <div class="reach">
-    <span class="k">CALL</span><a href="tel:+919788817888">+91 97888 17888</a>
-    <span class="k">EMAIL</span><a href="mailto:sales@themaestro.in">sales@themaestro.in</a>
-    <span class="k">HOURS</span>Mon–Sat, 9 AM–6 PM IST
+    <span class="k">Call</span><a href="tel:+919788817888">+91 97888 17888</a>
+    <span class="k">Email</span><a href="mailto:sales@themaestro.in">sales@themaestro.in</a>
+    <span class="k">Hours</span>Mon–Sat, 9 AM–6 PM IST
   </div>
 </div>
 </section>
@@ -174,8 +154,8 @@
       <li><a href="../faq/">FAQ</a></li><li><a href="#brochure-pdf-to-add">Brochure (PDF)</a></li></ul></div>
     <div><p class="fh">CONTACT</p>
       <p>Maestro Technology Services Pvt. Ltd.<br>Site No. 4, Maestro Building, SP Garden,<br>Sathy Road, Vilankurichi, Coimbatore 641035</p>
-      <p style="margin-top:10px"><a href="tel:+919788817888">+91 97888 17888</a> · <a href="https://wa.me/917448295779">WhatsApp</a><br><a href="mailto:sales@themaestro.in">sales@themaestro.in</a><br>Mon–Sat, 9 AM–6 PM IST</p>
-      <div class="qr"><div class="box" aria-hidden="true">QR to the demo page</div><span class="small">Scan to book a demo</span></div>
+      <p style="margin-top:10px"><a href="tel:+919788817888">+91 97888 17888</a>, <a href="https://wa.me/917448295779">WhatsApp</a><br><a href="mailto:sales@themaestro.in">sales@themaestro.in</a><br>Mon–Sat, 9 AM–6 PM IST</p>
+      <a class="qr" href="../request-demo/?src=qr"><img loading="lazy" decoding="async" src="../assets/img/qr-demo.svg" alt="QR code for the Request a demo page" width="84" height="84"><span class="small">Scan to book a demo</span></a>
     </div>
   </div>
   <div class="fbar">
@@ -188,7 +168,7 @@
       <a href="https://www.instagram.com/maestrotechnology/" aria-label="Maestro on Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
     </span>
   </div>
-  <span class="concept">Concept site for review · not the live site · phone and WhatsApp numbers pending the MD’s decision 1.</span>
+  <span class="concept">Concept site for review, not the live site. Phone and WhatsApp numbers follow the MD’s decision 1.</span>
 </div>
 </footer>
 
@@ -202,8 +182,6 @@ document.documentElement.classList.add('js');
 (function(){var b=document.getElementById('burger'),h=document.getElementById('hdr');
 b.addEventListener('click',function(){var o=h.classList.toggle('open');b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu');});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&h.classList.contains('open')){h.classList.remove('open');b.setAttribute('aria-expanded','false');b.focus();}});})();
-(function(){var els=document.querySelectorAll('.fi');if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){els.forEach(function(e){e.classList.add('in')});return;}
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px'});els.forEach(function(e){io.observe(e)});})();
 </script>
 
 </body>

@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1F4A99">
 <meta name="robots" content="noindex, nofollow">
 <title>How M-Connect Connects Your Machines | M-Connect</title>
 <meta name="description" content="Will M-Connect work with your machines? Compatible machines connect directly to Plant Hub; others connect through an M-Connect gateway. Check your machine in four questions and book a free machine survey.">
@@ -12,7 +13,21 @@
 <link rel="preload" href="../assets/fonts/OpenSans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/site.css">
 <style>
-/* ---- How it works additions ---- */
+/* ---- How it works ---- */
+.hiw-hero{max-width:780px}
+.routes2{margin-top:40px}
+.after{margin-top:28px}
+.chk-t{font-weight:600;font-size:18px;line-height:26px;margin-bottom:18px}
+.q legend b{margin-right:4px}
+.plant .lbl{font-size:14px;line-height:22px;color:var(--mu);margin-top:2px}
+.plant h3{margin-top:0}
+ol.seq{margin:32px 0 0;padding:0 0 0 1.6em;max-width:76ch;border-top:1px solid var(--bd)}
+ol.seq li{padding:16px 0 16px 8px;border-bottom:1px solid var(--bd)}
+ol.seq li::marker{font:600 16px Montserrat,sans-serif;color:var(--ink)}
+ol.seq b{font-family:Montserrat,sans-serif;font-weight:600;color:var(--ink)}
+.survey-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:start}
+.survey-g h3{margin-bottom:12px}
+@media (max-width:900px){.survey-g{grid-template-columns:minmax(0,1fr);gap:32px}}
 </style>
 </head>
 <body>
@@ -61,20 +76,13 @@
 <section class="hero" aria-labelledby="h1">
 <div class="wrap">
   <nav class="crumb" aria-label="Breadcrumb"><a href="../">Home</a> / How it works</nav>
-  <div class="hero-g">
-    <div>
-      <p class="eb">How it works</p>
-      <h1 id="h1">How M-Connect Connects Your Machines</h1>
-      <p class="accent">Will this work with my machines?</p>
-      <p class="lead">Every machine reaches Plant Hub by one of two routes. Machines that already speak a supported machine language connect directly over your network. Others connect through an M-Connect gateway. A free machine survey tells you which route each of your machines takes.</p>
-      <div class="ctas">
-        <a class="btn btn-p" href="../request-demo/?survey=1">Book a free machine survey <span aria-hidden="true">→</span></a>
-        <a class="btn btn-wa" href="https://wa.me/917448295779"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>WhatsApp us</a>
-      </div>
-    </div>
-    <div class="routes">
-      <div class="route"><span class="ln" aria-hidden="true"></span><div><p class="eb" style="margin:0">Route 1</p><h3>Direct</h3><p>The machine’s controller talks to Plant Hub over your network. No extra hardware at the machine.</p></div></div>
-      <div class="route gw"><span class="ln" aria-hidden="true"></span><div><p class="eb" style="margin:0;color:var(--navy)">Route 2</p><h3>Through a gateway, if needed</h3><p>An M-Connect gateway reads the machine’s signals and passes them to Plant Hub. For older controls, manual machines and welding sets.</p></div></div>
+  <div class="hiw-hero">
+    <h1 id="h1">How M-Connect Connects Your Machines</h1>
+    <p class="accent">Will this work with my machines?</p>
+    <p class="lead">Machines whose controller speaks a supported machine language connect straight to Plant Hub over your network. Older controls, manual machines and welding sets connect through an M-Connect gateway. A free machine survey settles the route for each machine before anything is installed.</p>
+    <div class="ctas">
+      <a class="btn btn-p" href="../request-demo/?survey=1">Book a free machine survey</a>
+      <a class="btn btn-wa" href="https://wa.me/917448295779"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>WhatsApp us</a>
     </div>
   </div>
   <div class="hero-pad"></div>
@@ -84,13 +92,12 @@
 <!-- 1 CONNECTION DIAGRAM -->
 <section class="sec" aria-labelledby="s1">
 <div class="wrap">
-  <div class="shead fi">
-    <p class="eb">The connection</p>
-    <h2 id="s1">Two routes into Plant Hub.</h2>
+  <div class="shead">
+    <h2 id="s1">Every machine reaches Plant Hub by one of two routes</h2>
     <div class="rule" aria-hidden="true"></div>
-    <p class="lead measure">Plant Hub is the on-premise server that runs M-Connect in your factory. Each machine reaches it directly or through a gateway. Either way, you see the same dashboards.</p>
+    <p class="lead measure">Plant Hub is the on-premise server that runs M-Connect inside your factory. Whichever route a machine takes, its data lands in the same place and shows up on the same dashboards.</p>
   </div>
-  <div class="dpanel fi">
+  <div class="dpanel">
     <svg class="d-desk" viewBox="0 0 1100 400" role="img" aria-labelledby="dgT dgD">
       <title id="dgT">How M-Connect connects your machines</title>
       <desc id="dgD">Compatible machines connect directly to Plant Hub over your network. Other machines, such as older controls, manual machines and welding sets, connect through an M-Connect gateway. Plant Hub then serves live dashboards, the mobile app and alerts.</desc>
@@ -115,12 +122,12 @@
       <text x="318" y="68" font-family="Montserrat" font-weight="700" font-size="12" letter-spacing="1.2" fill="#C4480C">DIRECT</text>
       <text x="374" y="68" font-family="Open Sans" font-size="12.5" fill="#3F454B">over your network</text>
       <!-- gateway path -->
-      <path class="dash" d="M280 306 L 356 306" fill="none" stroke="#1F4A99" stroke-width="2" stroke-dasharray="6 4"/>
+      <path d="M280 306 L 356 306" fill="none" stroke="#1F4A99" stroke-width="2" stroke-dasharray="6 4"/>
       <polygon points="400,262 438,284 438,328 400,350 362,328 362,284" fill="#1F4A99"/>
       <text x="400" y="304" text-anchor="middle" font-family="Montserrat" font-weight="700" font-size="11" letter-spacing="1" fill="#fff">GATEWAY</text>
       <text x="400" y="320" text-anchor="middle" font-family="Open Sans" font-size="10.5" fill="#DCE3F2">if needed</text>
       <text x="400" y="376" text-anchor="middle" font-family="Open Sans" font-size="12.5" fill="#3F454B">reads the machine’s signals</text>
-      <path class="dash" d="M442 306 C 486 306, 514 292, 548 268" fill="none" stroke="#1F4A99" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#an)"/>
+      <path d="M442 306 C 486 306, 514 292, 548 268" fill="none" stroke="#1F4A99" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#an)"/>
       <!-- hub -->
       <circle cx="620" cy="215" r="104" fill="none" stroke="#1F4A99" stroke-opacity=".25" stroke-dasharray="3 5"/>
       <circle cx="620" cy="215" r="86" fill="#1F4A99"/>
@@ -153,11 +160,11 @@
       <text x="256" y="69" text-anchor="middle" font-family="Open Sans" font-size="11.5" fill="#6D6F73">welding sets</text>
       <path d="M84 88 C 84 140, 104 170, 124 196" fill="none" stroke="#F26B21" stroke-width="2.5" marker-end="url(#ao2)"/>
       <text x="20" y="150" font-family="Montserrat" font-weight="700" font-size="11" letter-spacing="1" fill="#C4480C">DIRECT</text>
-      <path class="dash" d="M256 88 V 108" fill="none" stroke="#1F4A99" stroke-width="2" stroke-dasharray="6 4"/>
+      <path d="M256 88 V 108" fill="none" stroke="#1F4A99" stroke-width="2" stroke-dasharray="6 4"/>
       <polygon points="256,110 284,126 284,158 256,174 228,158 228,126" fill="#1F4A99"/>
       <text x="256" y="141" text-anchor="middle" font-family="Montserrat" font-weight="700" font-size="9.5" fill="#fff">GATEWAY</text>
       <text x="256" y="154" text-anchor="middle" font-family="Open Sans" font-size="9" fill="#DCE3F2">if needed</text>
-      <path class="dash" d="M246 176 C 236 190, 226 198, 216 206" fill="none" stroke="#1F4A99" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#an2)"/>
+      <path d="M246 176 C 236 190, 226 198, 216 206" fill="none" stroke="#1F4A99" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#an2)"/>
       <circle cx="170" cy="262" r="62" fill="#1F4A99"/>
       <text x="170" y="267" text-anchor="middle" font-family="Montserrat" font-weight="700" font-size="15" letter-spacing="1.2" fill="#fff">PLANT HUB</text>
       <text x="170" y="286" text-anchor="middle" font-family="Open Sans" font-size="11.5" fill="#DCE3F2">on-premise</text>
@@ -178,20 +185,23 @@
       </ul>
     </details>
   </div>
-  <p style="margin-top:24px"><a class="tlink" href="../plant-hub/">More about Plant Hub <span aria-hidden="true">→</span></a></p>
+  <div class="cols2 routes2">
+    <div><h3>Direct</h3><p>The machine’s controller talks to Plant Hub over your factory network. Nothing extra is fitted at the machine.</p></div>
+    <div><h3>Through a gateway</h3><p>An M-Connect gateway is wired to the machine, reads its signals and passes them to Plant Hub. This is the route for older controls, manual machines and welding sets.</p></div>
+  </div>
+  <p class="after"><a class="tlink" href="../plant-hub/">Read more about Plant Hub</a></p>
 </div>
 </section>
 
 <!-- 2 MACHINE LANGUAGES -->
 <section class="sec cv" aria-labelledby="s2">
 <div class="wrap">
-  <div class="shead fi">
-    <p class="eb">Machine languages</p>
-    <h2 id="s2">The languages M-Connect speaks.</h2>
+  <div class="shead">
+    <h2 id="s2">Machine languages M-Connect reads directly</h2>
     <div class="rule" aria-hidden="true"></div>
-    <p class="lead measure">A machine connects directly when its controller speaks one of these languages and the language is switched on. If not, a gateway does the job.</p>
+    <p class="lead measure">A machine can connect directly when its controller speaks one of these languages and the language is switched on. If your machine’s language is not on the list, it can still connect through a gateway.</p>
   </div>
-  <div class="tblw fi">
+  <div class="tblw">
     <table class="lt">
       <caption class="sr">Machine languages M-Connect connects to directly, what each reads, and what to check</caption>
       <thead><tr><th scope="col">Language</th><th scope="col">Usually found on</th><th scope="col">What it reads</th><th scope="col">What to check</th></tr></thead>
@@ -199,11 +209,11 @@
         <tr><th scope="row">OPC UA<span>Open industrial standard</span></th>
           <td data-l="Usually found on">Many newer CNC controls, PLCs and machines.</td>
           <td data-l="What it reads">The values the machine maker publishes, such as machine status and part counts.</td>
-          <td data-l="What to check">The machine has an OPC UA server and it is switched on. On some machines it is a paid option. <span class="tbc">To confirm</span></td></tr>
+          <td data-l="What to check">The machine has an OPC UA server and it is switched on.</td></tr>
         <tr><th scope="row">FANUC FOCAS<span>FANUC CNC controls</span></th>
           <td data-l="Usually found on">CNC machines with a FANUC control.</td>
-          <td data-l="What it reads">Machine status, such as running, idle and alarms, plus part counts and the active program. <span class="tbc">To confirm</span></td>
-          <td data-l="What to check">The control’s Ethernet port is connected and FOCAS is enabled. Some older controls may need an option added. <span class="tbc">To confirm</span></td></tr>
+          <td data-l="What it reads">Status data from the FANUC control. The survey confirms which values your control model makes available.</td>
+          <td data-l="What to check">The control’s Ethernet port is connected and FOCAS is enabled.</td></tr>
         <tr><th scope="row">Mitsubishi MC Protocol<span>Mitsubishi PLCs</span></th>
           <td data-l="Usually found on">Machines run by a Mitsubishi PLC.</td>
           <td data-l="What it reads">The PLC values that hold the machine’s status and counts.</td>
@@ -211,53 +221,46 @@
         <tr><th scope="row">Siemens S7 OPC UA<span>Siemens S7 PLCs</span></th>
           <td data-l="Usually found on">Machines run by a Siemens S7 PLC.</td>
           <td data-l="What it reads">The PLC values made available through its OPC UA server.</td>
-          <td data-l="What to check">The PLC model supports OPC UA, the server is switched on in the PLC program, and any licence it needs is in place. <span class="tbc">To confirm</span></td></tr>
+          <td data-l="What to check">The PLC model supports OPC UA and the server is switched on in the PLC program.</td></tr>
         <tr><th scope="row">EUROMAP 77<span>Injection moulding standard</span></th>
           <td data-l="Usually found on">Injection moulding machines.</td>
           <td data-l="What it reads">Machine status and moulding cycle and job information, in a standard format.</td>
-          <td data-l="What to check">The machine supports EUROMAP 77. On many machines it is an option from the machine maker. <span class="tbc">To confirm</span></td></tr>
+          <td data-l="What to check">The machine supports EUROMAP 77 and it is switched on.</td></tr>
       </tbody>
     </table>
   </div>
-  <div class="tnote fi"><span class="badge line">Draft · rows marked “to confirm” need checking with the product team</span><span class="small">Not on the list? The machine can still connect, through a gateway.</span></div>
 </div>
 </section>
 
 <!-- 3 FOUR-QUESTION CHECK -->
 <section class="sec" aria-labelledby="s3">
 <div class="wrap size-g">
-  <div class="fi">
-    <p class="eb">The four-question check</p>
-    <h2 id="s3">Direct or gateway? Four questions decide.</h2>
+  <div>
+    <h2 id="s3">Four questions decide between direct and gateway</h2>
     <div class="rule" aria-hidden="true"></div>
-    <p class="lead">We ask the same four questions about every machine. Four yes answers: it connects directly. Any no: it connects through a gateway.</p>
-    <div class="facts">
-      <div class="fact"><span class="n">1</span><span><b>Network.</b> Can the machine be reached on your factory network?</span></div>
-      <div class="fact"><span class="n">2</span><span><b>Language.</b> Does its controller speak a supported machine language?</span></div>
-      <div class="fact"><span class="n">3</span><span><b>Enabled.</b> Is that language switched on for this machine?</span></div>
-      <div class="fact"><span class="n">4</span><span><b>Data.</b> Does the machine give out the data you want to see?</span></div>
-    </div>
+    <p class="lead">We ask the same four questions about every machine: is it on the network, does it speak a supported language, is that language switched on, and does it give out the data you want. If all four answers are yes, the machine connects directly. If any answer is no, it connects through a gateway.</p>
+    <p class="after">Try it for one of your machines. If you are not sure of an answer, leave it; the free machine survey checks all four for every machine on your floor.</p>
   </div>
-  <form class="chk fi" id="chk" aria-labelledby="chkT" onsubmit="return false">
-    <p class="mont" id="chkT" style="font-weight:600;font-size:18px;line-height:26px;margin-bottom:18px">Try it for one of your machines</p>
-    <fieldset class="q"><legend><b>1. Network.</b> Is the machine on your network, or can a network cable reach it?</legend>
+  <form class="chk" id="chk" aria-labelledby="chkT" onsubmit="return false">
+    <p class="mont chk-t" id="chkT">Check one machine</p>
+    <fieldset class="q"><legend><b>Network:</b> Is the machine on your network, or can a network cable reach it?</legend>
       <div class="yn"><input class="y" type="radio" name="net" id="q1y" value="y"><label for="q1y">Yes</label><input class="n" type="radio" name="net" id="q1n" value="n"><label for="q1n">No</label></div></fieldset>
-    <fieldset class="q"><legend><b>2. Language.</b> Does its controller speak OPC UA, FANUC FOCAS, Mitsubishi MC Protocol, Siemens S7 OPC UA or EUROMAP 77?</legend>
+    <fieldset class="q"><legend><b>Language:</b> Does its controller speak OPC UA, FANUC FOCAS, Mitsubishi MC Protocol, Siemens S7 OPC UA or EUROMAP 77?</legend>
       <div class="yn"><input class="y" type="radio" name="lang" id="q2y" value="y"><label for="q2y">Yes</label><input class="n" type="radio" name="lang" id="q2n" value="n"><label for="q2n">No</label></div></fieldset>
-    <fieldset class="q"><legend><b>3. Enabled.</b> Is that language switched on for this machine?</legend>
+    <fieldset class="q"><legend><b>Enabled:</b> Is that language switched on for this machine?</legend>
       <span class="hint">Some controls need an option or licence before they will share data.</span>
       <div class="yn"><input class="y" type="radio" name="en" id="q3y" value="y"><label for="q3y">Yes</label><input class="n" type="radio" name="en" id="q3n" value="n"><label for="q3n">No</label></div></fieldset>
-    <fieldset class="q"><legend><b>4. Data.</b> Does the machine give out the data you want to see, such as running status and part counts?</legend>
+    <fieldset class="q"><legend><b>Data:</b> Does the machine give out the data you want to see, such as running status and part counts?</legend>
       <div class="yn"><input class="y" type="radio" name="data" id="q4y" value="y"><label for="q4y">Yes</label><input class="n" type="radio" name="data" id="q4n" value="n"><label for="q4n">No</label></div></fieldset>
     <div class="cres" id="cOut" aria-live="polite" aria-atomic="true">
       <span class="ln" aria-hidden="true"></span>
       <div><div class="big" id="cBig">Answer the four questions</div><p id="cTxt">Your likely route shows here.</p></div>
     </div>
     <div class="cact">
-      <a class="btn btn-p" href="../request-demo/?survey=1">Book a free machine survey <span aria-hidden="true">→</span></a>
+      <a class="btn btn-p" href="../request-demo/?survey=1">Book a free machine survey</a>
       <button class="btn btn-s" type="reset" id="cReset">Start again</button>
     </div>
-    <p class="note">A guide only. Not sure of an answer? That’s fine: the free machine survey checks all four for every machine.</p>
+    <p class="note">This is a guide for one machine. The survey gives the final answer.</p>
   </form>
 </div>
 </section>
@@ -265,111 +268,93 @@
 <!-- 4 TWO ILLUSTRATIVE PLANTS -->
 <section class="sec cv" aria-labelledby="s4">
 <div class="wrap">
-  <div class="shead fi">
-    <p class="eb">Two example plants</p>
-    <h2 id="s4">Every plant is a different mix.</h2>
+  <div class="shead">
+    <h2 id="s4">The mix of machines decides how many gateways you need</h2>
     <div class="rule" aria-hidden="true"></div>
-    <p class="lead measure">Two made-up plants of ten machines each, to show how the mix changes the route.</p>
+    <p class="lead measure">Here are two illustrative plants of ten machines each. They are made-up examples, not customer sites.</p>
   </div>
-  <div class="grid2 fi">
+  <div class="grid2">
     <div class="plant">
-      <div class="top"><p class="eb">Example A</p><span class="badge line">Illustrative</span></div>
       <h3>Modern plant</h3>
+      <p class="lbl">Illustrative example</p>
       <ul class="mgrid" aria-label="Modern plant: 10 machines">
         <li class="d">CNC<small>direct</small></li><li class="d">CNC<small>direct</small></li><li class="d">CNC<small>direct</small></li><li class="d">CNC<small>direct</small></li><li class="d">CNC<small>direct</small></li>
         <li class="d">CNC<small>direct</small></li><li class="d">CNC<small>direct</small></li><li class="d">CNC<small>direct</small></li><li class="d">CNC<small>direct</small></li><li class="g">Old lathe<small>gateway</small></li>
       </ul>
-      <p class="sum"><b>9 of 10 connect directly.</b> Their controls speak a supported language and it is switched on. One old lathe has no such control, so it connects through a gateway.</p>
+      <p class="sum">Nine of the ten machines connect directly, because their controls speak a supported language and it is switched on. The old lathe has no such control, so it connects through a gateway.</p>
     </div>
     <div class="plant">
-      <div class="top"><p class="eb">Example B</p><span class="badge line">Illustrative</span></div>
       <h3>Typical job shop</h3>
+      <p class="lbl">Illustrative example</p>
       <ul class="mgrid" aria-label="Typical job shop: 10 machines">
         <li class="d">CNC<small>direct</small></li><li class="d">CNC<small>direct</small></li><li class="g">CNC<small>gateway</small><span class="sr">, FOCAS not enabled</span></li><li class="g">CNC<small>gateway</small><span class="sr">, FOCAS not enabled</span></li><li class="g">CNC<small>gateway</small><span class="sr">, FOCAS not enabled</span></li>
         <li class="g">Manual<small>gateway</small></li><li class="g">Manual<small>gateway</small></li><li class="g">Manual<small>gateway</small></li><li class="g">Welder<small>gateway</small></li><li class="g">Welder<small>gateway</small></li>
       </ul>
-      <p class="sum"><b>Most connect through gateways.</b> Some CNCs don’t have FOCAS enabled, and the manual machines and welding sets have no machine language at all. Gateways bring them all onto the same dashboard.</p>
+      <p class="sum">Most machines here connect through gateways. Three CNCs do not have FOCAS enabled, and the manual machines and welding sets have no machine language at all. All ten still report to the same dashboard.</p>
     </div>
   </div>
   <div class="legend sw" aria-hidden="true"><span><i></i>Direct</span><span><i class="gw"></i>Through a gateway</span></div>
-  <p class="point fi"><b class="mont">The point:</b> you don’t need to know the route for each machine before you start. The free machine survey decides the simplest reliable route for each one.</p>
+  <p class="after measure">You do not need to know the route for each machine before you start. The free machine survey works out the simplest reliable route for every one of them.</p>
 </div>
 </section>
 
 <!-- 5 SURVEY TO LIVE -->
 <section class="sec" aria-labelledby="s5">
 <div class="wrap">
-  <div class="shead fi">
-    <p class="eb">From survey to live dashboard</p>
-    <h2 id="s5">Five steps to your first live dashboard.</h2>
+  <div class="shead">
+    <h2 id="s5">From the survey to your first live dashboard</h2>
     <div class="rule" aria-hidden="true"></div>
+    <p class="lead measure">Every installation follows the same five steps.</p>
   </div>
-  <ol class="steps fi">
-    <li><h3>Survey</h3><p>We look at each machine: its control, its machine language and how it can reach your network.</p></li>
-    <li><h3>Network plan</h3><p>We plan where Plant Hub sits, the cable runs, and which machines need a gateway.</p></li>
-    <li><h3>Configure</h3><p>We install Plant Hub and any gateways, and set up the connection for each machine.</p></li>
-    <li><h3>Validate</h3><p>We check the data from each machine against what is really happening on the floor.</p></li>
-    <li><h3>Go live</h3><p>Your team starts using the dashboards, the mobile app and alerts.</p></li>
+  <ol class="seq">
+    <li><b>Survey.</b> We look at each machine: its control, its machine language and how it can reach your network.</li>
+    <li><b>Network plan.</b> We plan where Plant Hub sits, where the cables run and which machines need a gateway.</li>
+    <li><b>Configure.</b> We install Plant Hub and any gateways, and set up the connection for each machine.</li>
+    <li><b>Validate.</b> We check the data from each machine against what is happening at the machine on the floor.</li>
+    <li><b>Go live.</b> Your team starts using the dashboards, the mobile app and alerts.</li>
   </ol>
 </div>
 </section>
 
-<!-- 6 KEEP READY -->
+<!-- 6 SURVEY OFFER AND WHAT TO KEEP READY -->
 <section class="sec cv" aria-labelledby="s6">
-<div class="wrap">
-  <div class="shead fi">
-    <p class="eb">Before the survey</p>
-    <h2 id="s6">What to keep ready for the survey.</h2>
+<div class="wrap survey-g">
+  <div>
+    <h2 id="s6">Book a free machine survey</h2>
     <div class="rule" aria-hidden="true"></div>
-    <p class="lead measure">Nothing to prepare that you don’t already know. Rough is fine; we fill the gaps on the day.</p>
-  </div>
-  <div class="grid3 fi">
-    <div class="fcard"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3.5 6 1.2 1.2L7 5M3.5 12l1.2 1.2L7 11M3.5 18l1.2 1.2L7 17"/></svg><h3>Machine list</h3></div><p>Every machine you want on the screen, with its name or number on your floor.</p></div>
-    <div class="fcard"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg><h3>Machine types and controls</h3></div><p>The make and model of each machine and its control, if it has one. A photo of the control’s nameplate helps.</p></div>
-    <div class="fcard"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="6" rx="1"/><rect x="14" y="3" width="7" height="6" rx="1"/><rect x="8.5" y="15" width="7" height="6" rx="1"/><path d="M6.5 9v3h11V9M12 12v3"/></svg><h3>Network layout</h3></div><p>A rough floor plan showing where the machines are and where your network points are, and who looks after IT.</p></div>
-  </div>
-</div>
-</section>
-
-<!-- 7 OFFER -->
-<section class="sec" aria-labelledby="s7">
-<div class="wrap">
-  <div class="offer fi">
-    <div>
-      <p class="eb">Free machine survey</p>
-      <h2 id="s7">Book a free machine survey.</h2>
-      <div class="rule" aria-hidden="true"></div>
-      <p class="lead">We check your machines and tell you the simplest reliable route for each one: direct or through a gateway.</p>
-      <div class="ctas">
-        <a class="btn btn-p" href="../request-demo/?survey=1">Book a free machine survey <span aria-hidden="true">→</span></a>
-      </div>
-      <p class="note">The survey box is already ticked on the form.</p>
+    <p class="lead">Our engineers visit your floor, check every machine and tell you which ones connect directly and which need a gateway. You also get a Plant Hub size for your machine count.</p>
+    <div class="ctas">
+      <a class="btn btn-p" href="../request-demo/?survey=1">Book a free machine survey</a>
     </div>
-    <ul class="incl" aria-label="What you get from the survey">
-      <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span><b>A route for every machine.</b> Direct or through a gateway.</span></li>
-      <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span><b>Plant Hub sizing.</b> Confirmed for your machine count.</span></li>
-      <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span><b>Little to prepare.</b> Just the three things above.</span></li>
+    <p class="note">The survey box is already ticked on the form.</p>
+  </div>
+  <div>
+    <h3>What to keep ready for the survey</h3>
+    <ul class="plist">
+      <li><b>A machine list.</b> Every machine you want on the screen, with the name or number it goes by on your floor.</li>
+      <li><b>Machine types and controls.</b> The make and model of each machine and its control, if it has one. A photo of the control’s nameplate helps.</li>
+      <li><b>A rough network layout.</b> A floor plan showing where the machines and network points are, and the name of the person who looks after IT.</li>
     </ul>
+    <p class="note">Rough answers are fine. We fill the gaps on the day.</p>
   </div>
 </div>
 </section>
 </main>
 
-<section class="band on-navy " aria-labelledby="sb">
+<section class="band on-navy after-cv" aria-labelledby="sb">
 <div class="wrap">
   <div>
-    <p class="eb">Request a demo</p>
     <h2 id="sb">See M-Connect on machines like yours.</h2>
     <p>Tell us what’s on your floor and we’ll show you M-Connect running on similar machines.</p>
     <div class="ctas">
-      <a class="btn btn-p" href="../request-demo/">Request a demo <span aria-hidden="true">→</span></a>
+      <a class="btn btn-p" href="../request-demo/">Request a demo</a>
       <a class="btn btn-wa" href="https://wa.me/917448295779"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>WhatsApp us</a>
     </div>
   </div>
   <div class="reach">
-    <span class="k">CALL</span><a href="tel:+919788817888">+91 97888 17888</a>
-    <span class="k">EMAIL</span><a href="mailto:sales@themaestro.in">sales@themaestro.in</a>
-    <span class="k">HOURS</span>Mon–Sat, 9 AM–6 PM IST
+    <span class="k">Call</span><a href="tel:+919788817888">+91 97888 17888</a>
+    <span class="k">Email</span><a href="mailto:sales@themaestro.in">sales@themaestro.in</a>
+    <span class="k">Hours</span>Mon–Sat, 9 AM–6 PM IST
   </div>
 </div>
 </section>
@@ -394,8 +379,8 @@
       <li><a href="../faq/">FAQ</a></li><li><a href="#brochure-pdf-to-add">Brochure (PDF)</a></li></ul></div>
     <div><p class="fh">CONTACT</p>
       <p>Maestro Technology Services Pvt. Ltd.<br>Site No. 4, Maestro Building, SP Garden,<br>Sathy Road, Vilankurichi, Coimbatore 641035</p>
-      <p style="margin-top:10px"><a href="tel:+919788817888">+91 97888 17888</a> · <a href="https://wa.me/917448295779">WhatsApp</a><br><a href="mailto:sales@themaestro.in">sales@themaestro.in</a><br>Mon–Sat, 9 AM–6 PM IST</p>
-      <div class="qr"><div class="box" aria-hidden="true">QR to the demo page</div><span class="small">Scan to book a demo</span></div>
+      <p style="margin-top:10px"><a href="tel:+919788817888">+91 97888 17888</a>, <a href="https://wa.me/917448295779">WhatsApp</a><br><a href="mailto:sales@themaestro.in">sales@themaestro.in</a><br>Mon–Sat, 9 AM–6 PM IST</p>
+      <a class="qr" href="../request-demo/?src=qr"><img loading="lazy" decoding="async" src="../assets/img/qr-demo.svg" alt="QR code for the Request a demo page" width="84" height="84"><span class="small">Scan to book a demo</span></a>
     </div>
   </div>
   <div class="fbar">
@@ -408,7 +393,7 @@
       <a href="https://www.instagram.com/maestrotechnology/" aria-label="Maestro on Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
     </span>
   </div>
-  <span class="concept">Concept site for review · not the live site · phone and WhatsApp numbers pending the MD’s decision 1.</span>
+  <span class="concept">Concept site for review, not the live site. Phone and WhatsApp numbers follow the MD’s decision 1.</span>
 </div>
 </footer>
 
@@ -422,8 +407,6 @@ document.documentElement.classList.add('js');
 (function(){var b=document.getElementById('burger'),h=document.getElementById('hdr');
 b.addEventListener('click',function(){var o=h.classList.toggle('open');b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu');});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&h.classList.contains('open')){h.classList.remove('open');b.setAttribute('aria-expanded','false');b.focus();}});})();
-(function(){var els=document.querySelectorAll('.fi');if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){els.forEach(function(e){e.classList.add('in')});return;}
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px'});els.forEach(function(e){io.observe(e)});})();
 </script>
 <script>
 // four-question checker

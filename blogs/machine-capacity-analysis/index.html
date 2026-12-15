@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1F4A99">
 <meta name="robots" content="noindex, nofollow">
 <title>How to Increase Machine Capacity Without Buying Machines</title>
 <meta name="description" content="Before you sanction a new machine, find out how much capacity the existing ones are losing. How to measure hidden capacity from machine data, with a sample week.">
@@ -12,18 +13,17 @@
 <link rel="preload" href="../../assets/fonts/OpenSans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/site.css">
 <style>
-/* ---- blog post additions ---- */
-.prose .dpanel{margin:28px 0 24px;padding:24px}
-.dtop{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
-.dtop .eb{margin:0}
-.formula{font:600 16px/24px Montserrat,sans-serif;color:var(--ink);background:var(--panel);border:1px solid var(--bd);border-radius:12px;padding:14px 18px}
+/* ---- blog post ---- */
+.formula{font:600 16px/24px Montserrat,sans-serif;color:var(--ink);background:var(--panel);border-radius:8px;padding:12px 16px}
 .ovx{overflow-x:auto}
-.prose table.ex{background:#fff;margin:0;min-width:560px}
+.prose figure.ex{margin:28px 0}
+.prose table.ex{margin:0;min-width:560px}
+.prose figure.ex p.ft{font:600 16px/24px Montserrat,sans-serif;color:var(--ink);margin:0 0 10px}
 .prose table.ex td,.prose table.ex th{white-space:nowrap}
 .prose table.ex tr.tot th,.prose table.ex tr.tot td{background:var(--panel);font-weight:600;color:var(--ink)}
 .prose table.ex td.hl{background:#FDEBDF;color:var(--ink);font-weight:600}
-.prose .dpanel p.small{margin:12px 0 0}
-.aside .cblock p{margin:8px 0 16px;font-size:15.5px;line-height:24px}
+.aside{gap:0;border-top:1px solid var(--bd);padding-top:20px}
+.aside p{margin:0 0 16px;font-size:15.5px;line-height:24px}
 </style>
 </head>
 <body>
@@ -72,22 +72,19 @@
 <section class="hero plain" aria-labelledby="h1">
 <div class="wrap">
   <nav class="crumb" aria-label="Breadcrumb"><a href="../../">Home</a> / <a href="../../blogs/">Blog</a> / Machine capacity</nav>
-  <p class="eb">Smart manufacturing</p>
   <h1 id="h1">Before Buying New Machines, Understand the Capacity of Your Existing Machines</h1>
-  <p class="lead measure" style="margin-top:22px">Before you sanction a new machine, find out how many hours the machines you already own are actually cutting.</p>
-  <div class="byline"><span><b>Author:</b> <span class="tbc">To confirm</span></span><span><b>Date:</b> <span class="tbc">To confirm</span></span><span>6 min read</span></div>
+  <p class="lead measure" style="margin-top:22px">Before you sanction a new machine, find out how many hours the machines you already own spend cutting.</p>
 </div>
 </section>
 
 <!-- ARTICLE -->
 <section class="sec" aria-labelledby="s1">
 <div class="wrap art-g">
-  <article class="prose fi">
+  <article class="prose">
     <h2 id="s1">The expansion mindset</h2>
-    <p>In most plants nobody knows how many hours the machines really cut, because nothing measures it. Run time is estimated from the production register, and the register records only what came out, not how long the machine stood still to produce it.</p>
-    <p>The gap is usually larger than the shortfall the new machine is meant to close. A plant running its existing machines 55% of available time does not have a capacity problem; it has a visibility problem, and a new machine on the floor is a far more expensive answer than finding out which one. Machine utilisation is measured by connecting each machine, directly or through a gateway, and the loss breakdown is what <a href="../../oee-monitoring-software/">OEE monitoring software</a> shows. The next step after that is to <a href="../../blogs/cnc-bottleneck-machine-analysis/">find the bottleneck machine</a>.</p>
     <p>In many factories, rising order volumes lead straight to talk of buying more machines. New equipment can add capacity, but the decision is often made without a full picture of how well the existing machines are used.</p>
-    <p>Plants often have a lot of untapped capacity inside the machines they already own. Without live data from those machines, that spare capacity stays invisible to production managers and owners.</p>
+    <p>In most plants nobody knows how many hours the machines cut, because nothing measures it. Run time is estimated from the production register, and the register records only what came out, not how long the machine stood still to produce it.</p>
+    <p>The gap is usually larger than the shortfall the new machine is meant to close. A plant running its existing machines 55% of available time does not have a capacity problem; it has a visibility problem, and a new machine on the floor is a far more expensive answer than finding out which one. Machine utilisation is measured by connecting each machine, directly or through a gateway, and the loss breakdown is what <a href="../../oee-monitoring-software/">OEE monitoring software</a> shows. The next step after that is to <a href="../../blogs/cnc-bottleneck-machine-analysis/">find the bottleneck machine</a>.</p>
 
     <h2>The hidden capacity problem</h2>
     <p>On the shop floor, machines look busy all the time. Operators load parts, cycles run automatically, and finished parts come off now and then. Look closely, though, and you see losses:</p>
@@ -98,22 +95,21 @@
       <li>Waiting for the operator to respond</li>
       <li>Short stops between operations</li>
     </ul>
-    <p>These add up over a shift and cut real output a lot. In a typical 8-hour CNC shift, more than half the available time can go to non-productive work. <span class="tbc">To confirm</span></p>
+    <p>These add up over a shift and take a large share of the output the machines could deliver.</p>
 
-    <h2>The metrics that define real capacity</h2>
+    <h2>The metrics that define usable capacity</h2>
     <h3>Machine utilisation</h3>
     <p class="formula">Utilisation = actual machining time ÷ available production time</p>
     <h3>Availability</h3>
     <p class="formula">Availability = machine operating time ÷ scheduled production time</p>
     <h3>Overall equipment effectiveness (OEE)</h3>
     <p class="formula">OEE = availability × performance × quality</p>
-    <p>Well-run plants often have OEE above 80%, while many traditional workshops run far below that. <span class="tbc">To confirm</span></p>
 
     <h2>A sample week</h2>
-    <figure class="dpanel">
-      <div class="dtop"><p class="eb">Five machines, one week, 96 available hours each</p><span class="badge line">Illustrative</span></div>
+    <figure class="ex">
+      <p class="ft">Five machines, one week, 96 available hours each (illustrative figures)</p>
       <div class="ovx"><table class="ex">
-        <caption class="sr">Sample week: cutting, setup, idle and stopped hours for five machines</caption>
+        <caption class="sr">Five machines, one week, 96 available hours each (illustrative figures)</caption>
         <thead><tr><th scope="col">Machine</th><th scope="col">Cutting (h)</th><th scope="col">Setup (h)</th><th scope="col">Idle (h)</th><th scope="col">Stopped (h)</th><th scope="col">Utilisation</th></tr></thead>
         <tbody>
           <tr><th scope="row">CNC-01</th><td>62</td><td>14</td><td>12</td><td>8</td><td>64.6%</td></tr>
@@ -124,7 +120,7 @@
           <tr class="tot"><th scope="row">All five</th><td>275</td><td>74</td><td>90</td><td>41</td><td>57.3%</td></tr>
         </tbody>
       </table></div>
-      <p class="small">Made-up figures to show how to read a week. 96 hours = 6 days × 2 shifts × 8 hours. Idle means switched on but not cutting; stopped means alarms and breakdowns.</p>
+      <figcaption>The figures are made up to show how to read a week. 96 hours = 6 days × 2 shifts × 8 hours. Idle means switched on but not cutting; stopped means alarms and breakdowns.</figcaption>
     </figure>
     <p>Read it the way a production head would. Of 480 available machine-hours, only 275 were spent cutting. The other 205 hours went to setup (74), idle time (90) and stops (41). Idle time is the biggest loss, and often the cheapest to recover: the machine was ready, but the material, the program or the operator was not.</p>
     <p>Now suppose the plan was to buy another VMC. VMC-02 cut for 39 hours out of 96. Its 26 idle hours and 21 setup hours add up to 47, about half a machine’s week. Before signing for a new machine, find out why that one waits.</p>
@@ -160,20 +156,7 @@
       <li>Equipment availability analysis</li>
       <li>OEE figures</li>
     </ul>
-    <p>These show the hidden losses and where output can rise.</p>
-
-    <h2>What it means for factory owners</h2>
-    <p>Live information about operations helps leadership make better decisions about buying equipment. It helps you:</p>
-    <ul>
-      <li>Find machines with unused capacity</li>
-      <li>Schedule production better</li>
-      <li>Cut delays</li>
-      <li>Use equipment more</li>
-    </ul>
-    <p>Many factories find they can add real capacity without buying a single machine.</p>
-
-    <h2>Conclusion</h2>
-    <p>Before investing in new equipment, look first at how the existing machines perform. Industrial IoT platforms such as M-Connect give the visibility you need to unlock hidden capacity, use equipment better and base decisions on data.</p>
+    <p>With these, owners and production heads can find machines with unused capacity, schedule production better and cut delays. Many factories find they can add capacity without buying a single machine, so look at how the existing machines perform before investing in new ones.</p>
 
     <h2>Questions about measuring machine capacity</h2>
     <h3>Why should factories monitor machines before buying new equipment?</h3>
@@ -182,16 +165,10 @@
     <p>Many factories have machines that are not fully used because of idle time, delays between cycles or unplanned stops. M-Connect helps find these losses so you can unlock the unused capacity.</p>
   </article>
 
-  <aside class="aside" aria-label="Related pages and next steps">
-    <div class="kf">
-      <dl>
-        <div><dt>Topic</dt><dd>Machine utilisation, OEE, CNC monitoring</dd></div>
-        <div><dt>You’ll learn</dt><dd>The capacity metrics, how to read a sample week, and the signals to capture</dd></div>
-      </dl>
-    </div>
-    <a class="lcard" href="../../oee-monitoring-software/"><p class="eb" style="margin:0">Related solution</p><h3>OEE monitoring software</h3><p>Availability, performance and quality loss for every machine.</p><span class="more">See OEE monitoring <span aria-hidden="true">→</span></span></a>
-    <div class="cblock"><span class="k">See it on your machines</span><p>We’ll show you a real week of run, setup and idle time on machines like yours.</p><a class="btn btn-p" href="../../request-demo/">Request a demo <span aria-hidden="true">→</span></a></div>
-    <a class="tlink" href="../../blogs/cnc-bottleneck-machine-analysis/">Next: find the bottleneck machine <span aria-hidden="true">→</span></a>
+  <aside class="aside" aria-label="Related pages">
+    <p>To see availability, performance and quality loss for every machine, read about <a href="../../oee-monitoring-software/">OEE monitoring software</a>.</p>
+    <p>Next article: <a href="../../blogs/cnc-bottleneck-machine-analysis/">find the bottleneck machine</a>.</p>
+    <p><a class="btn btn-p" href="../../request-demo/">Request a demo</a></p>
   </aside>
 </div>
 </section>
@@ -200,18 +177,17 @@
 <section class="band on-navy " aria-labelledby="sb">
 <div class="wrap">
   <div>
-    <p class="eb">Request a demo</p>
     <h2 id="sb">Measure your hidden capacity first.</h2>
     <p>Tell us your machine count. We’ll show you how M-Connect measures run time, setup and idle on machines like yours.</p>
     <div class="ctas">
-      <a class="btn btn-p" href="../../request-demo/">Request a demo <span aria-hidden="true">→</span></a>
+      <a class="btn btn-p" href="../../request-demo/">Request a demo</a>
       <a class="btn btn-wa" href="https://wa.me/917448295779"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>WhatsApp us</a>
     </div>
   </div>
   <div class="reach">
-    <span class="k">CALL</span><a href="tel:+919788817888">+91 97888 17888</a>
-    <span class="k">EMAIL</span><a href="mailto:sales@themaestro.in">sales@themaestro.in</a>
-    <span class="k">HOURS</span>Mon–Sat, 9 AM–6 PM IST
+    <span class="k">Call</span><a href="tel:+919788817888">+91 97888 17888</a>
+    <span class="k">Email</span><a href="mailto:sales@themaestro.in">sales@themaestro.in</a>
+    <span class="k">Hours</span>Mon–Sat, 9 AM–6 PM IST
   </div>
 </div>
 </section>
@@ -236,8 +212,8 @@
       <li><a href="../../faq/">FAQ</a></li><li><a href="#brochure-pdf-to-add">Brochure (PDF)</a></li></ul></div>
     <div><p class="fh">CONTACT</p>
       <p>Maestro Technology Services Pvt. Ltd.<br>Site No. 4, Maestro Building, SP Garden,<br>Sathy Road, Vilankurichi, Coimbatore 641035</p>
-      <p style="margin-top:10px"><a href="tel:+919788817888">+91 97888 17888</a> · <a href="https://wa.me/917448295779">WhatsApp</a><br><a href="mailto:sales@themaestro.in">sales@themaestro.in</a><br>Mon–Sat, 9 AM–6 PM IST</p>
-      <div class="qr"><div class="box" aria-hidden="true">QR to the demo page</div><span class="small">Scan to book a demo</span></div>
+      <p style="margin-top:10px"><a href="tel:+919788817888">+91 97888 17888</a>, <a href="https://wa.me/917448295779">WhatsApp</a><br><a href="mailto:sales@themaestro.in">sales@themaestro.in</a><br>Mon–Sat, 9 AM–6 PM IST</p>
+      <a class="qr" href="../../request-demo/?src=qr"><img loading="lazy" decoding="async" src="../../assets/img/qr-demo.svg" alt="QR code for the Request a demo page" width="84" height="84"><span class="small">Scan to book a demo</span></a>
     </div>
   </div>
   <div class="fbar">
@@ -250,7 +226,7 @@
       <a href="https://www.instagram.com/maestrotechnology/" aria-label="Maestro on Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
     </span>
   </div>
-  <span class="concept">Concept site for review · not the live site · phone and WhatsApp numbers pending the MD’s decision 1.</span>
+  <span class="concept">Concept site for review, not the live site. Phone and WhatsApp numbers follow the MD’s decision 1.</span>
 </div>
 </footer>
 
@@ -264,8 +240,6 @@ document.documentElement.classList.add('js');
 (function(){var b=document.getElementById('burger'),h=document.getElementById('hdr');
 b.addEventListener('click',function(){var o=h.classList.toggle('open');b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu');});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&h.classList.contains('open')){h.classList.remove('open');b.setAttribute('aria-expanded','false');b.focus();}});})();
-(function(){var els=document.querySelectorAll('.fi');if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){els.forEach(function(e){e.classList.add('in')});return;}
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px'});els.forEach(function(e){io.observe(e)});})();
 </script>
 
 </body>
