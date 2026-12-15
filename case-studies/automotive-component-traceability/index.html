@@ -13,9 +13,28 @@
 <link rel="preload" href="../../assets/fonts/OpenSans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/site.css">
 <style>
-/* ---- customer story ---- */
-.aside .rel{font-size:15.5px;line-height:24px}
-.aside .rel a{font-weight:600;text-decoration:none}.aside .rel a:hover{text-decoration:underline}
+/* ---- customer story additions ---- */
+.st-side{display:grid;gap:16px}
+.st-side .logos{margin-top:0}
+.st-side .slot{min-height:240px}
+.dtop{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
+.dtop .eb{margin:0}
+.flow{list-style:none;margin:0;padding:0;display:flex;align-items:stretch}
+.flow li{flex:1 1 0;position:relative;background:#fff;border:1px solid var(--bd);border-radius:12px;padding:18px;margin-right:36px;font-size:15px;line-height:23px}
+.flow li:last-child{margin-right:0}
+.flow li:not(:last-child)::after{content:"";position:absolute;right:-29px;top:50%;width:22px;border-top:2.5px solid var(--or)}
+.flow li:not(:last-child)::before{content:"";position:absolute;right:-30px;top:calc(50% - 5px);border-left:8px solid var(--or);border-top:6px solid transparent;border-bottom:6px solid transparent}
+.flow .k{display:block;font:700 12px/1 Montserrat,sans-serif;letter-spacing:.1em;color:var(--ort);margin-bottom:8px}
+.flow h3{font-size:17px;line-height:24px;margin-bottom:6px}
+.flow li.hub{background:var(--navy);border-color:var(--navy);color:#DCE3F2}
+.flow li.hub h3{color:#fff}.flow li.hub .k{color:#FFB083}
+@media (max-width:900px){
+  .flow{flex-direction:column}
+  .flow li{margin:0 0 36px}
+  .flow li:last-child{margin-bottom:0}
+  .flow li:not(:last-child)::after{right:auto;left:50%;top:auto;bottom:-30px;width:0;height:22px;border-top:0;border-left:2.5px solid var(--or)}
+  .flow li:not(:last-child)::before{right:auto;left:calc(50% - 5px);top:auto;bottom:-33px;border-left:6px solid transparent;border-right:6px solid transparent;border-top:8px solid var(--or);border-bottom:0}
+}
 </style>
 </head>
 <body>
@@ -60,16 +79,24 @@
 </header>
 
 <main id="main">
-<!-- HERO -->
+<!-- HERO: logo + photo -->
 <section class="hero" aria-labelledby="h1">
 <div class="wrap">
   <nav class="crumb" aria-label="Breadcrumb"><a href="../../">Home</a> / <a href="../../case-studies/">Case studies</a> / Doiter Castings</nav>
-  <h1 id="h1">How Doiter Castings told twelve identical components apart</h1>
-  <p class="lead">Twelve aluminium die-cast components looked almost the same. Operators sorted them by eye and wrote the result by hand, while export customers asked for traceability on every part. An automated inspection step and a barcode-linked digital record for each part replaced the visual check.</p>
-  <div class="meta"><span><b>Client:</b> Doiter Castings Pvt. Ltd.</span><span><b>Industry:</b> Automotive</span><span><b>Location:</b> Coimbatore</span></div>
-  <div class="ctas">
-    <a class="btn btn-p" href="../../request-demo/">Request a demo</a>
-    <a class="btn btn-wa" href="https://wa.me/917448295779"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>WhatsApp us</a>
+  <div class="hero-g">
+    <div>
+      <p class="eb">Customer story · Automotive</p>
+      <h1 id="h1">How Doiter Castings told twelve identical components apart</h1>
+      <p class="lead">Twelve aluminium die-cast components looked almost the same. Operators sorted them by eye and wrote the result by hand, while export customers asked for traceability on every part. An automated inspection step and a barcode-linked digital record for each part took the guesswork out.</p>
+      <div class="meta"><span><b>Client:</b> Doiter Castings Pvt. Ltd.</span><span><b>Industry:</b> Automotive</span><span><b>Location:</b> Coimbatore</span></div>
+      <div class="ctas">
+        <a class="btn btn-p" href="../../request-demo/">Request a demo <span aria-hidden="true">→</span></a>
+        <a class="btn btn-wa" href="https://wa.me/917448295779"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>WhatsApp us</a>
+      </div>
+    </div>
+    <div class="st-side">
+      <div class="logos"><div class="lg">Doiter Castings Pvt. Ltd.</div></div>
+    </div>
   </div>
   <div class="hero-pad"></div>
 </div>
@@ -78,89 +105,137 @@
 <!-- STORY -->
 <section class="sec" aria-labelledby="s1">
 <div class="wrap art-g">
-  <article class="prose">
+  <article class="prose fi">
     <h2 id="s1">The problem: twelve castings that looked the same</h2>
-    <p>Doiter Castings is a manufacturing and export company in Coimbatore. It makes aluminium, cast iron and nodular iron components for automotive OEMs and Tier-1 suppliers in Europe and the United States.</p>
-    <p>Twelve aluminium die-cast components from its casting facility were visually almost identical. Operators had to tell them apart by eye during inspection and handling, and record the result by hand. Component-level traceability, a hard requirement from those customers, depended on a judgment call on a busy shift. One wrong part could cause production disruption, rework or a quality escalation further down the line.</p>
-    <p>The manual process had four limits:</p>
+    <p>Doiter Castings is a professionally managed manufacturing and export company in Coimbatore. It makes aluminium, cast iron and nodular iron components for automotive OEMs and Tier-1 suppliers in Europe and the United States.</p>
+    <p>Twelve aluminium die-cast components from its casting facility were visually almost identical. Operators had to tell them apart by eye during inspection and handling, and record the result by hand. That put component-level traceability, a hard requirement from those customers, at the mercy of a judgment call on a busy shift. Even one wrong part could cause production disruption, rework or a quality escalation further down the line.</p>
+    <p>The manual process had four clear limits:</p>
     <ul>
       <li><b>Telling the parts apart was unreliable.</b> Identical-looking components were easy to mix up during inspection and handling.</li>
       <li><b>Inspection took longer.</b> Visual judgment and handwritten records slowed classification down.</li>
       <li><b>Accuracy depended on the operator.</b> Getting it right rested on one person’s experience.</li>
       <li><b>Wrong parts could travel downstream.</b> A single misidentified component could cause disruption, rework or a quality escalation.</li>
     </ul>
-    <p>The automotive customers needed component-level traceability for production audits, warranty validation and assembly checks. The plant set out to get reliable identification of all twelve components, inspection that picks up the small differences between variants, a barcode-linked identity and digital record for every inspected part, and a live dashboard for the production and quality teams.</p>
+    <p>At the same time, the global automotive customers needed component-level traceability for production audits, warranty validation and assembly checks.</p>
+
+    <h3>What needed to be traceable</h3>
+    <ul>
+      <li>Reliable identification of all twelve components</li>
+      <li>Automated inspection that picks up micro-level differences between the variants</li>
+      <li>A barcode-linked digital identity for every inspected part</li>
+      <li>Digital records of inspection and production events</li>
+      <li>A live dashboard for the production and quality teams</li>
+    </ul>
 
     <h2>What was installed</h2>
-    <p>Maestro Technology Services built an automated inspection and digital-identity framework for the casting line. M-Connect’s <a href="../../manufacturing-execution-system/">MES software</a> carries the part-level traceability, the <a href="../../manufacturing-monitoring-software/">machine monitoring software</a> carries the line data, and M-Connect gateways read the machines.</p>
-    <p>Every component now goes through the same four steps at the inspection station:</p>
-    <ol>
-      <li><b>Detection.</b> The cast part arrives at the inspection point.</li>
-      <li><b>Inspection.</b> A dedicated inspection system, set up to detect small differences between the twelve similar components, identifies which variant it is. Classification no longer relies on comparing parts by eye.</li>
-      <li><b>Barcode.</b> The verified part gets a unique barcode that links it to its traceability record.</li>
-      <li><b>Record.</b> Each scan writes a timestamped record, used for component tracking, production stage checks and batch-level traceability.</li>
-    </ol>
-    <p>Inspection events and barcode scans feed a dashboard for the quality, production and logistics teams. It shows inspection status across lines, component movement and throughput, and the traceability records needed for checks and audits.</p>
+    <p>Maestro Technology Services built an automated inspection and digital-identity framework for the casting line. Each component gets a barcode-linked record at inspection, and live dashboards sit over the line. M-Connect’s <a href="../../manufacturing-execution-system/">MES software</a> carries the part-level traceability, the <a href="../../manufacturing-monitoring-software/">machine monitoring software</a> carries the line data, and M-Connect gateways read the machines.</p>
+    <ul>
+      <li><b>Automated inspection.</b> A dedicated inspection system was set up to detect micro-level differences between the twelve similar components, so classification no longer relies on comparing parts by eye.</li>
+      <li><b>Barcode-linked digital identity.</b> After verification, each component gets a unique barcode that links the physical part to its traceability record. Scanning it supports component tracking, production stage checks and batch-level traceability records. Each scan creates a timestamped record.</li>
+      <li><b>Shop-floor monitoring dashboard.</b> Inspection events and barcode scans feed a dashboard for the quality, production and logistics teams, showing inspection status across lines, component movement and throughput, and the traceability records for checks and audits.</li>
+    </ul>
+    <table>
+      <caption class="sr">How the machines were connected</caption>
+      <thead><tr><th scope="col">Item</th><th scope="col">What the record shows</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Machine connection</th><td>M-Connect gateways read the machines. Whether any machine connects directly: <span class="tbc">To confirm</span></td></tr>
+        <tr><th scope="row">Plant Hub</th><td>Not stated in the published story. <span class="tbc">To confirm</span></td></tr>
+        <tr><th scope="row">Software</th><td>MES software for part-level traceability, machine monitoring software for line data.</td></tr>
+      </tbody>
+    </table>
 
     <h3>How it was rolled out</h3>
-    <p>The rollout started with an analysis of the production line and the choice of inspection points. A reference dataset covering all twelve variants was set up so that inspection would be reliable. The system was proved on a pilot line first, then extended across the relevant casting bays.</p>
+    <p>The rollout started with an analysis of the production line and the choice of inspection points. A reference dataset covering all twelve variants was set up so inspection would be reliable. The system was first proved on a pilot line, then extended across the relevant casting bays, with operators trained along the way.</p>
 
     <h2>The result</h2>
-    <p>Identification on the line no longer depends on an operator’s eye. All twelve component variants are identified at inspection and tracked through barcode-linked records. The published story lists these outcomes:</p>
+    <p>The line moved from inspection that depended on people’s eyes to a traceability workflow that is digitally controlled. The published figures are below; each is shown here only once the customer re-approves it.</p>
+    <div class="statrow" style="margin:8px 0 22px">
+      <div><b>100%</b><span>component traceability <span class="tbc">To confirm</span></span></div>
+      <div><b>~30%</b><span>less inspection and classification time <span class="tbc">To confirm</span></span></div>
+      <div><b>Zero</b><span>mix-up incidents recorded since go-live <span class="tbc">To confirm</span></span></div>
+      <div><b>12</b><span>component variants identified and tracked</span></div>
+    </div>
     <ul>
       <li>Reliable identification of visually identical components</li>
-      <li>Less inspection overhead for operators</li>
-      <li>Traceability across batches</li>
-      <li>Records that meet its automotive customers’ traceability requirements</li>
-      <li>Simpler audits, warranty validation and customer documentation, because each part has a barcode-linked record</li>
+      <li>Less inspection overhead and better operator efficiency</li>
+      <li>Better production traceability across batches</li>
+      <li>Stronger compliance with automotive customer requirements</li>
+      <li>Barcode-linked records that make audits, warranty validation and customer documentation simpler</li>
     </ul>
+
   </article>
 
-  <aside class="aside" aria-label="Key facts and related pages">
+  <aside class="aside" aria-label="Key facts and next steps">
     <div class="kf">
       <dl>
         <div><dt>Client</dt><dd>Doiter Castings Pvt. Ltd., Coimbatore</dd></div>
         <div><dt>Industry</dt><dd>Automotive castings for export</dd></div>
         <div><dt>Problem</dt><dd>Twelve visually identical die-castings sorted by eye</dd></div>
         <div><dt>Installed</dt><dd>Automated inspection, barcode identity, monitoring dashboard</dd></div>
-        <div><dt>Connection</dt><dd>M-Connect gateways</dd></div>
+        <div><dt>Connection</dt><dd>M-Connect gateways; direct connections <span class="tbc">To confirm</span></dd></div>
+        <div><dt>Plant Hub</dt><dd><span class="tbc">To confirm</span></dd></div>
+        <div><dt>Result</dt><dd>Every part traceable by barcode <span class="tbc">To confirm</span></dd></div>
       </dl>
     </div>
-    <p class="rel">Related: <a href="../../manufacturing-execution-system/">MES software</a>, for work orders and part-level traceability from order to machine.</p>
+    <a class="lcard" href="../../manufacturing-execution-system/"><h3>MES software</h3><p>Work orders and part-level traceability from order to machine.</p><span class="more">See MES <span aria-hidden="true">→</span></span></a>
     <a class="btn btn-s" href="../../request-demo/">Request a demo</a>
   </aside>
 </div>
 </section>
 
-<!-- MORE STORIES -->
+<!-- PROCESS VISUAL -->
 <section class="sec cv" aria-labelledby="s2">
 <div class="wrap">
-  <div class="shead">
-    <h2 id="s2">Two more Coimbatore factories</h2>
+  <div class="shead fi">
+    <p class="eb">The process</p>
+    <h2 id="s2">From casting to digital record, in four steps.</h2>
+    <div class="rule" aria-hidden="true"></div>
+    <p class="lead measure">Every component passes the same four steps before it moves on. The dashboard shows each step as it happens.</p>
+  </div>
+  <div class="dpanel fi">
+    <div class="dtop"><p class="eb">Traceability at the inspection station</p><span class="badge line">Illustrative</span></div>
+    <ol class="flow" aria-label="Four-step automated traceability">
+      <li><span class="k">STEP 1</span><h3>Component detection</h3>The cast part arrives at the inspection point.</li>
+      <li><span class="k">STEP 2</span><h3>Inspection</h3>The inspection system tells which of the twelve variants it is.</li>
+      <li><span class="k">STEP 3</span><h3>Barcode assignment</h3>The verified part gets its own barcode.</li>
+      <li class="hub"><span class="k">STEP 4</span><h3>Digital record</h3>Each scan writes a timestamped record, visible on the dashboard.</li>
+    </ol>
+  </div>
+  <p class="note">Drawn from the steps in the published story, not a screen from the customer’s system.</p>
+</div>
+</section>
+
+<!-- MORE STORIES -->
+<section class="sec" aria-labelledby="s3">
+<div class="wrap">
+  <div class="shead fi">
+    <p class="eb">More customer stories</p>
+    <h2 id="s3">Two more Coimbatore factories.</h2>
     <div class="rule" aria-hidden="true"></div>
   </div>
-  <div class="grid2">
-    <a class="lcard" href="../../case-studies/production-monitoring-erp-integration/"><h3>How LGB connected its stamping machines to SAP</h3><p>Handwritten run time and downtime replaced by live machine data, with a reason required before a stopped machine restarts.</p><span class="more">Read the story</span></a>
-    <a class="lcard" href="../../case-studies/welding-machine-digital-monitoring/"><h3>How Bull Machines put a number on welding machine utilisation</h3><p>Arc-on time measured at every welding machine, instead of estimated from floor walks.</p><span class="more">Read the story</span></a>
+  <div class="grid2 fi">
+    <a class="lcard" href="../../case-studies/production-monitoring-erp-integration/"><p class="eb" style="margin:0">L.G. Balakrishnan &amp; Bros · Stamping</p><h3>How LGB connected its stamping machines to SAP</h3><p>Handwritten run time and downtime replaced by live machine data, with a reason required before a stopped machine restarts.</p><span class="more">Read the story <span aria-hidden="true">→</span></span></a>
+    <a class="lcard" href="../../case-studies/welding-machine-digital-monitoring/"><p class="eb" style="margin:0">Bull Machines · Welding</p><h3>How Bull Machines put a number on welding machine utilisation</h3><p>Arc-on time measured at every welding machine, instead of estimated from floor walks.</p><span class="more">Read the story <span aria-hidden="true">→</span></span></a>
   </div>
 </div>
 </section>
 </main>
 
-<section class="band on-navy after-cv" aria-labelledby="sb">
+<section class="band on-navy " aria-labelledby="sb">
 <div class="wrap">
   <div>
+    <p class="eb">Request a demo</p>
     <h2 id="sb">Need part-level traceability on your line?</h2>
     <p>Tell us what you make and how parts move through inspection. We’ll show you how M-Connect would record it.</p>
     <div class="ctas">
-      <a class="btn btn-p" href="../../request-demo/">Request a demo</a>
+      <a class="btn btn-p" href="../../request-demo/">Request a demo <span aria-hidden="true">→</span></a>
       <a class="btn btn-wa" href="https://wa.me/917448295779"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>WhatsApp us</a>
     </div>
   </div>
   <div class="reach">
-    <span class="k">Call</span><a href="tel:+919788817888">+91 97888 17888</a>
-    <span class="k">Email</span><a href="mailto:sales@themaestro.in">sales@themaestro.in</a>
-    <span class="k">Hours</span>Mon–Sat, 9 AM–6 PM IST
+    <span class="k">CALL</span><a href="tel:+919788817888">+91 97888 17888</a>
+    <span class="k">EMAIL</span><a href="mailto:sales@themaestro.in">sales@themaestro.in</a>
+    <span class="k">HOURS</span>Mon–Sat, 9 AM–6 PM IST
   </div>
 </div>
 </section>
@@ -213,6 +288,8 @@ document.documentElement.classList.add('js');
 (function(){var b=document.getElementById('burger'),h=document.getElementById('hdr');
 b.addEventListener('click',function(){var o=h.classList.toggle('open');b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu');});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&h.classList.contains('open')){h.classList.remove('open');b.setAttribute('aria-expanded','false');b.focus();}});})();
+(function(){var els=document.querySelectorAll('.fi');if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){els.forEach(function(e){e.classList.add('in')});return;}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px'});els.forEach(function(e){io.observe(e)});})();
 </script>
 
 </body>

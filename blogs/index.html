@@ -14,21 +14,16 @@
 <link rel="stylesheet" href="../assets/site.css">
 <style>
 /* ---- blog listing ---- */
-.posts{margin-top:32px}
-.posts li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 32px;padding:24px 0}
-.posts h4{font:600 20px/28px Montserrat,sans-serif;margin:0}
-.posts h4 a{color:var(--ink);text-decoration:none}
-.posts h4 a:hover{color:var(--navy);text-decoration:underline}
-.posts p{margin:0;grid-column:1;max-width:68ch}
-.posts .rt{grid-column:2;grid-row:1;font-size:14px;line-height:28px;color:var(--mu);white-space:nowrap}
-.grp{margin-top:40px}
-.shead+.grp{margin-top:24px}
-.grp h3.gh{font-size:16px;line-height:24px;color:var(--mu)}
-.upd{margin-top:32px}
-.upd h3{margin:0 0 6px}
-.next{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 56px;margin-top:40px;padding-top:28px;border-top:1px solid var(--bd)}
-.next p{margin:0 0 16px}
-@media (max-width:760px){.posts li{grid-template-columns:minmax(0,1fr)}.posts .rt{grid-column:1;grid-row:auto;line-height:22px}.next{grid-template-columns:minmax(0,1fr)}}
+.lcard .eb{margin:0}
+.lcard .rt{font-size:14px;line-height:22px;color:var(--mu)}
+.feat{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px;align-items:center;margin-top:40px}
+.feat .lcard{padding:32px}
+.feat .lcard h3{font-size:24px;line-height:32px}
+.ugrp{margin-top:56px}
+.ugrp h3.gh{font-size:20px;line-height:28px;margin-bottom:0}
+.upd-cta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:32px}
+.upd-cta .cblock p{margin:8px 0 16px}
+@media (max-width:900px){.feat,.upd-cta{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -77,75 +72,100 @@
 <section class="hero plain" aria-labelledby="h1">
 <div class="wrap">
   <nav class="crumb" aria-label="Breadcrumb"><a href="../">Home</a> / Blog</nav>
+  <p class="eb">For plant heads and production managers</p>
   <h1 id="h1">Articles on machine monitoring, downtime and factory productivity</h1>
-  <p class="lead measure" style="margin-top:22px">These articles deal with problems on a shop floor and are written for the person who has to fix them: whether your machines have spare capacity before you sanction a new one, which machine holds back a multi-machine CNC shop, how much of a welding shift is arc-on time, where your electricity goes, and why a fabrication shop loses output between the machines rather than on them.</p>
-  <p class="measure" style="margin-top:14px">They are written by the team that builds M-Connect in Coimbatore. For background, see our <a href="../manufacturing-monitoring-software/">machine monitoring software</a> and <a href="../oee-monitoring-software/">OEE monitoring software</a>. Release notes are further down this page under <a href="#m-connect-4-1">product updates</a>.</p>
+  <p class="lead measure" style="margin-top:22px">Articles about problems on a shop floor, written for the person who has to fix them. How to find out whether your machines have spare capacity before you sanction a new one. How to find the real bottleneck in a multi-machine CNC shop. How much of a welding shift is really arc-on time. Where your electricity goes, machine by machine. Why a fabrication shop loses output between the machines rather than on them.</p>
+  <p class="measure" style="margin-top:14px">No definitions of Industry 4.0. Written by the team that builds M-Connect in Coimbatore. Background reading: our <a href="../manufacturing-monitoring-software/">machine monitoring software</a> and <a href="../oee-monitoring-software/">OEE monitoring software</a>. Looking for release notes? Jump to <a href="#m-connect-4-1">Product updates</a>.</p>
 </div>
 </section>
 
 <!-- POSTS -->
 <section class="sec" aria-labelledby="s1">
 <div class="wrap">
-  <div class="shead">
-    <h2 id="s1">Articles</h2>
+  <div class="shead fi">
+    <p class="eb">Articles</p>
+    <h2 id="s1">Five problems worth measuring.</h2>
+    <div class="rule" aria-hidden="true"></div>
   </div>
 
-  <div class="grp">
+  <div class="feat fi">
+    <a class="lcard" href="../blogs/machine-capacity-analysis/">
+      <p class="eb">Smart manufacturing · Featured</p>
+      <h3>Before Buying New Machines, Understand the Capacity of Your Existing Machines</h3>
+      <p>Rising orders often start talk of buying machines, usually without knowing how well the existing ones are used. How to measure the capacity your machines are already losing.</p>
+      <span class="rt">6 min read</span>
+      <span class="more">Read the article <span aria-hidden="true">→</span></span>
+    </a>
+    <div class="kf">
+      <dl>
+        <div><dt>Inside</dt><dd>Utilisation, availability and OEE formulas, the machine signals that matter, and a sample week to read.</dd></div>
+        <div><dt>Related</dt><dd><a href="../oee-monitoring-software/">OEE monitoring software</a></dd></div>
+      </dl>
+    </div>
+  </div>
+
+  <div class="ugrp fi">
     <h3 class="gh">Downtime, capacity and utilisation</h3>
-    <ul class="plist posts">
-      <li>
-        <h4><a href="../blogs/machine-capacity-analysis/">Before Buying New Machines, Understand the Capacity of Your Existing Machines</a></h4>
-        <span class="rt">6 min read</span>
-        <p>Rising orders often start talk of buying machines, usually without knowing how well the existing ones are used. The article covers utilisation, availability and OEE formulas, the machine signals that matter, and a sample week to read.</p>
-      </li>
-      <li>
-        <h4><a href="../blogs/cnc-bottleneck-machine-analysis/">Why Many CNC Factories Cannot Identify Their Bottleneck Machine</a></h4>
+    <div class="grid3" style="margin-top:20px">
+      <a class="lcard" href="../blogs/cnc-bottleneck-machine-analysis/">
+        <p class="eb">CNC optimisation</p>
+        <h3>Why Many CNC Factories Cannot Identify Their Bottleneck Machine</h3>
+        <p>Why can a multi-machine CNC shop rarely name its real bottleneck, and what four numbers settle it?</p>
         <span class="rt">5 min read</span>
-        <p>A multi-machine CNC shop can rarely name the machine that caps its output. Cycle time, throughput and availability settle it, as a worked example with three operations shows.</p>
-      </li>
-      <li>
-        <h4><a href="../blogs/fabrication-shop-productivity-monitoring/">Why Fabrication Shops Lose Productivity Without Real-Time Monitoring</a></h4>
+        <span class="more">Read <span aria-hidden="true">→</span></span>
+      </a>
+      <a class="lcard" href="../blogs/fabrication-shop-productivity-monitoring/">
+        <p class="eb">Fabrication &amp; sheet metal</p>
+        <h3>Why Fabrication Shops Lose Productivity Without Real-Time Monitoring</h3>
+        <p>Why does a fabrication shop lose output between the machines rather than on them?</p>
         <span class="rt">6 min read</span>
-        <p>The laser and the press brake are fast, but jobs wait between them. A handoff example shows where the time goes and how monitoring makes it visible.</p>
-      </li>
-    </ul>
+        <span class="more">Read <span aria-hidden="true">→</span></span>
+      </a>
+    </div>
   </div>
 
-  <div class="grp">
+  <div class="ugrp fi">
     <h3 class="gh">Connecting and monitoring specific machines</h3>
-    <ul class="plist posts">
-      <li>
-        <h4><a href="../blogs/welding-machine-utilization-iot/">Tracking Welding Machine Utilization Using Industrial IoT</a></h4>
+    <div class="grid3" style="margin-top:20px">
+      <a class="lcard" href="../blogs/welding-machine-utilization-iot/">
+        <p class="eb">Industrial IoT</p>
+        <h3>Tracking Welding Machine Utilization Using Industrial IoT</h3>
+        <p>How much of a welding shift is actually arc-on time, and how do you measure it without a stopwatch?</p>
         <span class="rt">7 min read</span>
-        <p>How much of a welding shift is arc-on time, and how do you measure it without a stopwatch? The signals to capture, and what the numbers tell a supervisor.</p>
-      </li>
-      <li>
-        <h4><a href="../blogs/machine-energy-consumption-monitoring/">Using IoT to Monitor Machine-Level Energy Consumption</a></h4>
+        <span class="more">Read <span aria-hidden="true">→</span></span>
+      </a>
+      <a class="lcard" href="../blogs/machine-energy-consumption-monitoring/">
+        <p class="eb">Energy management</p>
+        <h3>Using IoT to Monitor Machine-Level Energy Consumption</h3>
+        <p>Where is your electricity going, machine by machine, and which machines are expensive when idle? What it takes to measure it.</p>
         <span class="rt">5 min read</span>
-        <p>Which machines use the most power, and which are expensive when idle? What it takes to measure energy machine by machine.</p>
-      </li>
-    </ul>
+        <span class="more">Read <span aria-hidden="true">→</span></span>
+      </a>
+    </div>
   </div>
+  <p class="note">Post dates and author names are being confirmed and will be added to each article. <span class="tbc">To confirm</span></p>
 </div>
 </section>
 
 <!-- PRODUCT UPDATES -->
 <section class="sec cv" id="m-connect-4-1" aria-labelledby="s2">
 <div class="wrap">
-  <div class="shead">
-    <h2 id="s2">What’s new in M-Connect 4.1</h2>
-    <p class="lead measure">M-Connect 4.1 is the current software release. It runs on Plant Hub, the on-premises server in your factory, and adds three things.</p>
+  <div class="shead fi">
+    <p class="eb">Product updates</p>
+    <h2 id="s2">What’s new in M-Connect 4.1.</h2>
+    <div class="rule" aria-hidden="true"></div>
+    <p class="lead measure">M-Connect 4.1 is the current software release. It runs on Plant Hub, the on-premises server in your factory.</p>
   </div>
-  <div class="cols2 upd">
-    <div><h3>Tool-life tracking</h3><p>Track the life of each tool from the shop floor.</p></div>
-    <div><h3>Per-part and batch quality checks</h3><p>Record quality checks for each part or for a whole batch.</p></div>
-    <div><h3>Built-in AI, plus MCP</h3><p>M-Connect 4.1 includes built-in AI. Plant Hub is also built on MCP (Model Context Protocol), the open standard for connecting AI tools, so your production data is ready for external AI tools when you need them.</p></div>
+  <div class="grid3 fi">
+    <div class="ccard"><div class="top"><span class="badge">New</span><p class="eb">Maintain</p></div><h3>Tool-life tracking</h3><p>Track the life of each tool from the shop floor.</p></div>
+    <div class="ccard"><div class="top"><span class="badge">New</span><p class="eb">Quality</p></div><h3>Per-part and batch quality checks</h3><p>Record quality checks for each part or for a whole batch.</p></div>
+    <div class="ccard"><div class="top"><span class="badge">New</span><p class="eb">AI connectivity</p></div><h3>Built-in AI, plus MCP</h3><p>M-Connect 4.1 includes built-in AI. Plant Hub is also built on MCP (Model Context Protocol), the open standard for connecting AI tools, so your production data is ready for external AI tools when you need them.</p></div>
   </div>
-  <div class="next">
-    <div><p><b>Already use M-Connect?</b> Ask us about upgrading your Plant Hub to M-Connect 4.1.</p><a class="btn btn-s" href="../contact/">Contact us about upgrades</a></div>
-    <div><p><b>New to M-Connect?</b> See 4.1 running on machines like yours, sized to your machine count.</p><a class="btn btn-p" href="../request-demo/">Request a demo</a></div>
+  <div class="upd-cta fi">
+    <div class="cblock"><span class="k">Already use M-Connect?</span><p>Ask us about upgrading your Plant Hub to M-Connect 4.1.</p><a class="btn btn-s" href="../contact/">Contact us for upgrades</a></div>
+    <div class="cblock"><span class="k">New to M-Connect?</span><p>See 4.1 running on machines like yours, sized to your machine count.</p><a class="btn btn-p" href="../request-demo/">Request a demo <span aria-hidden="true">→</span></a></div>
   </div>
-  <p style="margin-top:24px"><a class="tlink" href="../plant-hub/">More about Plant Hub</a></p>
+  <p style="margin-top:24px"><a class="tlink" href="../plant-hub/">More about Plant Hub <span aria-hidden="true">→</span></a></p>
 </div>
 </section>
 </main>
@@ -153,17 +173,18 @@
 <section class="band on-navy after-cv" aria-labelledby="sb">
 <div class="wrap">
   <div>
+    <p class="eb">Request a demo</p>
     <h2 id="sb">Talk to the M-Connect team in Coimbatore.</h2>
     <p>Tell us about your shop-floor problem and we’ll show you what M-Connect would measure on your machines.</p>
     <div class="ctas">
-      <a class="btn btn-p" href="../request-demo/">Request a demo</a>
+      <a class="btn btn-p" href="../request-demo/">Request a demo <span aria-hidden="true">→</span></a>
       <a class="btn btn-wa" href="https://wa.me/917448295779"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>WhatsApp us</a>
     </div>
   </div>
   <div class="reach">
-    <span class="k">Call</span><a href="tel:+919788817888">+91 97888 17888</a>
-    <span class="k">Email</span><a href="mailto:sales@themaestro.in">sales@themaestro.in</a>
-    <span class="k">Hours</span>Mon–Sat, 9 AM–6 PM IST
+    <span class="k">CALL</span><a href="tel:+919788817888">+91 97888 17888</a>
+    <span class="k">EMAIL</span><a href="mailto:sales@themaestro.in">sales@themaestro.in</a>
+    <span class="k">HOURS</span>Mon–Sat, 9 AM–6 PM IST
   </div>
 </div>
 </section>
@@ -216,6 +237,8 @@ document.documentElement.classList.add('js');
 (function(){var b=document.getElementById('burger'),h=document.getElementById('hdr');
 b.addEventListener('click',function(){var o=h.classList.toggle('open');b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu');});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&h.classList.contains('open')){h.classList.remove('open');b.setAttribute('aria-expanded','false');b.focus();}});})();
+(function(){var els=document.querySelectorAll('.fi');if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){els.forEach(function(e){e.classList.add('in')});return;}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px'});els.forEach(function(e){io.observe(e)});})();
 </script>
 
 </body>

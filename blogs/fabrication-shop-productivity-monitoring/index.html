@@ -13,25 +13,25 @@
 <link rel="preload" href="../../assets/fonts/OpenSans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/site.css">
 <style>
-/* ---- blog post ---- */
-.formula{font:600 16px/24px Montserrat,sans-serif;color:var(--ink);background:var(--panel);border-radius:8px;padding:12px 16px}
+/* ---- blog post additions ---- */
+.prose .dpanel{margin:28px 0 24px;padding:24px}
+.dtop{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.dtop .eb{margin:0}
+.formula{font:600 16px/24px Montserrat,sans-serif;color:var(--ink);background:var(--panel);border:1px solid var(--bd);border-radius:12px;padding:14px 18px}
 .ovx{overflow-x:auto}
-.prose figure.ex{margin:28px 0}
-.prose figure.ex figcaption.t{font:600 16px/24px Montserrat,sans-serif;color:var(--ink);margin:0 0 12px}
-.prose table.ex{margin:0;min-width:460px}
-.prose figure.ex p.small{font-size:14px;line-height:22px;color:var(--mu);margin:10px 0 0}
-.hbar{display:flex;height:40px;border-radius:6px;overflow:hidden;border:1px solid var(--bd);background:#fff;margin:0 0 10px}
+.prose table.ex{background:#fff;margin:0;min-width:460px}
+.prose .dpanel p.small{margin:12px 0 0}
+.hbar{display:flex;height:44px;border-radius:8px;overflow:hidden;border:1px solid var(--bd);background:#fff;margin:4px 0 12px}
 .hbar span{display:block;height:100%;border-right:2px solid #fff}
 .hbar span:last-child{border-right:0}
 .hbar .w{background:var(--or)}
 .hbar .h{background:var(--navy)}
 .hbar .q{background:#D5D7DA}
-.hkey{display:flex;flex-wrap:wrap;gap:8px 24px;font-size:14px;line-height:22px;color:var(--ink);margin-bottom:16px}
+.hkey{display:flex;flex-wrap:wrap;gap:8px 24px;font-size:14px;line-height:22px;color:var(--ink);margin-bottom:18px}
 .hkey span{display:inline-flex;align-items:center;gap:8px}
-.hkey i{display:inline-block;width:14px;height:14px;border-radius:3px}
+.hkey i{display:inline-block;width:16px;height:16px;border-radius:4px}
 .hkey i.w{background:var(--or)}.hkey i.h{background:var(--navy)}.hkey i.q{background:#D5D7DA}
-.aside{gap:0;border-top:1px solid var(--bd);padding-top:20px}
-.aside p{margin:0 0 16px;font-size:15.5px;line-height:24px}
+.aside .cblock p{margin:8px 0 16px;font-size:15.5px;line-height:24px}
 </style>
 </head>
 <body>
@@ -80,23 +80,33 @@
 <section class="hero plain" aria-labelledby="h1">
 <div class="wrap">
   <nav class="crumb" aria-label="Breadcrumb"><a href="../../">Home</a> / <a href="../../blogs/">Blog</a> / Fabrication monitoring</nav>
+  <p class="eb">Fabrication &amp; sheet metal</p>
   <h1 id="h1">Where a fabrication shop actually loses its output</h1>
   <p class="lead measure" style="margin-top:22px">A fabrication shop loses most of its output between the machines, not on them.</p>
+  <div class="byline"><span><b>Author:</b> <span class="tbc">To confirm</span></span><span><b>Date:</b> <span class="tbc">To confirm</span></span><span>6 min read</span></div>
 </div>
 </section>
 
 <!-- ARTICLE -->
 <section class="sec" aria-labelledby="s1">
 <div class="wrap art-g">
-  <article class="prose">
+  <article class="prose fi">
     <h2 id="s1">Why fabrication is harder to measure</h2>
-    <p>The laser and the press brake are both fast. What takes the time is the sheet waiting to be loaded, the nest waiting to be programmed, the cut parts waiting to be sorted before bending, and the job waiting for a welder who is on another fixture.</p>
+    <p>The laser cuts fast. The press brake bends fast. What takes the time is the sheet waiting to be loaded, the nest waiting to be programmed, the cut parts waiting to be sorted before bending, and the job waiting for a welder who is on another fixture.</p>
     <p>That is why measuring a fabrication shop is harder than measuring a machine shop. In machining, the part sits on one machine and you can watch that machine. In fabrication the part moves through four or five processes, and the loss is in the handovers. That is what <a href="../../manufacturing-monitoring-software/">machine monitoring software</a> makes visible, with each machine connected directly or through a gateway, and what <a href="../../production-monitoring-software/">production monitoring software</a> tracks against the plan. On welding specifically, <a href="../../blogs/welding-machine-utilization-iot/">measure arc-on time, not station occupancy</a>.</p>
-    <p>A fabrication plant usually runs several processes: laser cutting, sheet shearing, CNC bending, welding and assembly. Each one adds to, or holds back, the plant’s total output.</p>
+    <p>A fabrication plant usually runs several processes:</p>
+    <ul>
+      <li>Laser cutting</li>
+      <li>Sheet shearing</li>
+      <li>CNC bending</li>
+      <li>Welding</li>
+      <li>Assembly</li>
+    </ul>
+    <p>Each one adds to, or holds back, the plant’s total output.</p>
 
     <h2>A handoff example</h2>
-    <figure class="ex">
-      <figcaption class="t">One job, from sheet to welded assembly (illustrative figures)</figcaption>
+    <figure class="dpanel">
+      <div class="dtop"><p class="eb">One job, from sheet to welded assembly</p><span class="badge line">Illustrative</span></div>
       <div class="hbar" aria-hidden="true">
         <span class="w" style="flex:0 0 7.14%"></span><span class="q" style="flex:0 0 16.07%"></span><span class="h" style="flex:0 0 5.36%"></span><span class="q" style="flex:0 0 21.43%"></span><span class="w" style="flex:0 0 8.93%"></span><span class="q" style="flex:0 0 26.79%"></span><span class="w" style="flex:0 0 14.29%"></span>
       </div>
@@ -115,9 +125,9 @@
           <tr><th scope="row">Total</th><td>560</td><td>170 on machines, 30 sorting, 360 waiting</td></tr>
         </tbody>
       </table></div>
-      <p class="small">The figures are made up to show the pattern. In this job the machines work for about 30% of the elapsed time, and the rest is handovers.</p>
+      <p class="small">Made-up figures to show the pattern. In this job the machines work for about 30% of the elapsed time; the rest is handovers.</p>
     </figure>
-    <p>Look at any one machine in this example and it seems fine: the laser, the press brake and the welder all finish their part of the job quickly. The job still takes over nine hours, because it spends six of them waiting between stations. A faster laser would save minutes, while shortening the waits saves hours.</p>
+    <p>Look at any one machine in this example and it seems fine: the laser, the press brake and the welder all finish their part of the job quickly. The job still takes over nine hours, because it spends six of them waiting between stations. A faster laser would save minutes. Shortening the waits saves hours.</p>
     <p>You can only shorten a wait you can see. When every machine reports when it started and stopped each job, the gaps between stations show up on the dashboard instead of in the delivery date.</p>
 
     <h2>Where fabrication shops lose output</h2>
@@ -131,7 +141,12 @@
     <p>These four drains stay invisible without live monitoring.</p>
 
     <h2>Monitoring laser cutting and shearing machines</h2>
-    <p>Industrial IoT systems capture signals such as laser machine run status, sheet cutting cycle completion and shearing machine cycle counts.</p>
+    <p>Industrial IoT systems capture signals such as:</p>
+    <ul>
+      <li>Laser machine run status</li>
+      <li>Sheet cutting cycle completion</li>
+      <li>Shearing machine cycle counts</li>
+    </ul>
 
     <h2>Tracking coil and material use</h2>
     <p>With suitable sensors, coil usage and material consumption can be tracked, so you can see how efficiently material turns into parts.</p>
@@ -139,14 +154,39 @@
     <p>Material efficiency shows how many parts you get per unit of raw material, which matters most in coil and sheet metal work.</p>
 
     <h2>How M-Connect monitors a fabrication shop</h2>
-    <p>M-Connect brings the fabrication processes onto one screen, live and shift by shift. It covers laser cutting machine monitoring, shearing machine cycle tracking and production dashboards.</p>
-    <p>From that data a fabrication plant can see equipment utilisation, material efficiency and production throughput, then use it to run its operations better, waste less material and produce more with the same machines.</p>
+    <p>M-Connect brings the fabrication processes onto one screen, live and shift by shift. It covers:</p>
+    <ul>
+      <li>Laser cutting machine monitoring</li>
+      <li>Shearing machine cycle tracking</li>
+      <li>Coil usage analytics, where coil sensors are fitted <span class="tbc">To confirm</span></li>
+      <li>Production dashboards</li>
+    </ul>
+
+    <h2>What the numbers show</h2>
+    <p>Production analytics give a fabrication plant insight into:</p>
+    <ul>
+      <li>Equipment utilisation</li>
+      <li>Material efficiency</li>
+      <li>Production throughput</li>
+    </ul>
+
+    <h2>What it means for fabrication businesses</h2>
+    <p>Live monitoring helps a fabrication plant run its operations better, waste less material and produce more with the same machines.</p>
+
+    <h2>Conclusion</h2>
+    <p>Industrial IoT platforms such as M-Connect give fabrication plants live information about their operations, so they can raise productivity and use their resources more efficiently.</p>
   </article>
 
-  <aside class="aside" aria-label="Related pages">
-    <p>To track plan against actual for every machine and every shift, read about <a href="../../production-monitoring-software/">production monitoring software</a>.</p>
-    <p>Customer story: <a href="../../case-studies/welding-machine-digital-monitoring/">welding monitoring at Bull Machines</a>.</p>
-    <p><a class="btn btn-p" href="../../request-demo/">Request a demo</a></p>
+  <aside class="aside" aria-label="Related pages and next steps">
+    <div class="kf">
+      <dl>
+        <div><dt>Topic</dt><dd>Fabrication, laser cutting, sheet metal</dd></div>
+        <div><dt>You’ll learn</dt><dd>Why output is lost in the handovers, and which signals show it</dd></div>
+      </dl>
+    </div>
+    <a class="lcard" href="../../production-monitoring-software/"><p class="eb" style="margin:0">Related solution</p><h3>Production monitoring software</h3><p>Plan against actual for every machine and every shift.</p><span class="more">See production monitoring <span aria-hidden="true">→</span></span></a>
+    <div class="cblock"><span class="k">See it on your floor</span><p>We’ll show you M-Connect on a fabrication line from laser to assembly.</p><a class="btn btn-p" href="../../request-demo/">Request a demo <span aria-hidden="true">→</span></a></div>
+    <a class="tlink" href="../../case-studies/welding-machine-digital-monitoring/">Customer story: welding at Bull Machines <span aria-hidden="true">→</span></a>
   </aside>
 </div>
 </section>
@@ -155,17 +195,18 @@
 <section class="band on-navy " aria-labelledby="sb">
 <div class="wrap">
   <div>
+    <p class="eb">Request a demo</p>
     <h2 id="sb">See where your jobs wait.</h2>
     <p>Tell us your fabrication processes, from laser to assembly. We’ll show you M-Connect tracking them on one screen.</p>
     <div class="ctas">
-      <a class="btn btn-p" href="../../request-demo/">Request a demo</a>
+      <a class="btn btn-p" href="../../request-demo/">Request a demo <span aria-hidden="true">→</span></a>
       <a class="btn btn-wa" href="https://wa.me/917448295779"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>WhatsApp us</a>
     </div>
   </div>
   <div class="reach">
-    <span class="k">Call</span><a href="tel:+919788817888">+91 97888 17888</a>
-    <span class="k">Email</span><a href="mailto:sales@themaestro.in">sales@themaestro.in</a>
-    <span class="k">Hours</span>Mon–Sat, 9 AM–6 PM IST
+    <span class="k">CALL</span><a href="tel:+919788817888">+91 97888 17888</a>
+    <span class="k">EMAIL</span><a href="mailto:sales@themaestro.in">sales@themaestro.in</a>
+    <span class="k">HOURS</span>Mon–Sat, 9 AM–6 PM IST
   </div>
 </div>
 </section>
@@ -218,6 +259,8 @@ document.documentElement.classList.add('js');
 (function(){var b=document.getElementById('burger'),h=document.getElementById('hdr');
 b.addEventListener('click',function(){var o=h.classList.toggle('open');b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu');});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&h.classList.contains('open')){h.classList.remove('open');b.setAttribute('aria-expanded','false');b.focus();}});})();
+(function(){var els=document.querySelectorAll('.fi');if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){els.forEach(function(e){e.classList.add('in')});return;}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px'});els.forEach(function(e){io.observe(e)});})();
 </script>
 
 </body>

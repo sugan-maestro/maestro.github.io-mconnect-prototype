@@ -13,14 +13,27 @@
 <link rel="preload" href="../../assets/fonts/OpenSans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/site.css">
 <style>
-/* ---- blog post ---- */
-.formula{font:600 16px/24px Montserrat,sans-serif;color:var(--ink);background:var(--panel);border-radius:8px;padding:12px 16px}
-.ovx{overflow-x:auto}
-.prose figure.ex{margin:28px 0}
-.prose table.ex{margin:0;min-width:520px}
-.prose figure.ex p.ft{font:600 16px/24px Montserrat,sans-serif;color:var(--ink);margin:0 0 10px}
-.aside{gap:0;border-top:1px solid var(--bd);padding-top:20px}
-.aside p{margin:0 0 16px;font-size:15.5px;line-height:24px}
+/* ---- blog post additions ---- */
+.prose .dpanel{margin:28px 0 24px;padding:24px}
+.dtop{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.dtop .eb{margin:0}
+.formula{font:600 16px/24px Montserrat,sans-serif;color:var(--ink);background:var(--panel);border:1px solid var(--bd);border-radius:12px;padding:14px 18px}
+.prose .dpanel p.small{margin:12px 0 0}
+.prose .point{margin:24px 0}
+.prose .point p{margin:8px 0 0}
+.mtr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.mtr .bx{background:#fff;border:1px solid var(--bd);border-radius:12px;padding:16px 18px;font-size:15px;line-height:23px}
+.mtr .bx.need{border:1.5px dashed var(--navy)}
+.mtr .bx .k{display:block;font:700 12px/1 Montserrat,sans-serif;letter-spacing:.1em;color:var(--ort);margin-bottom:8px}
+.mtr .bx.need .k{color:var(--navy)}
+.mtr .bx b{display:block;font:600 16px/24px Montserrat,sans-serif;color:var(--ink);margin-bottom:4px}
+.mtr .join{grid-column:1/-1;position:relative;margin-top:28px;background:var(--navy);border-color:var(--navy);color:#DCE3F2}
+.mtr .join b{color:#fff}.mtr .join .k{color:#FFB083}
+.mtr .join .tbc{color:#FFB083}
+.mtr .join::before{content:"";position:absolute;left:50%;top:-24px;height:18px;border-left:2.5px solid var(--or)}
+.mtr .join::after{content:"";position:absolute;left:calc(50% - 5px);top:-8px;border-left:6px solid transparent;border-right:6px solid transparent;border-top:8px solid var(--or)}
+@media (max-width:700px){.mtr{grid-template-columns:minmax(0,1fr)}}
+.aside .cblock p{margin:8px 0 16px;font-size:15.5px;line-height:24px}
 </style>
 </head>
 <body>
@@ -69,55 +82,79 @@
 <section class="hero plain" aria-labelledby="h1">
 <div class="wrap">
   <nav class="crumb" aria-label="Breadcrumb"><a href="../../">Home</a> / <a href="../../blogs/">Blog</a> / Energy monitoring</nav>
+  <p class="eb">Energy management</p>
   <h1 id="h1">Which machine is burning your electricity?</h1>
   <p class="lead measure" style="margin-top:22px">Machine-level energy monitoring measures how much electricity each machine draws in each state, instead of one figure for the whole plant at the end of the month. It needs a meter on each machine.</p>
+  <div class="byline"><span><b>Author:</b> <span class="tbc">To confirm</span></span><span><b>Date:</b> <span class="tbc">To confirm</span></span><span>5 min read</span></div>
 </div>
 </section>
 
 <!-- ARTICLE -->
 <section class="sec" aria-labelledby="s1">
 <div class="wrap art-g">
-  <article class="prose">
+  <article class="prose fi">
     <h2 id="s1">Energy as a manufacturing cost</h2>
     <p>Machine-level energy monitoring measures how much electricity each machine draws in each state (running, idle and standing by) instead of giving you one figure for the whole plant at the end of the month. That is the difference between knowing your EB bill went up and knowing which machine did it.</p>
     <p>Most plants have one main meter. It cannot tell you that a compressor runs all night, that an induction furnace draws nearly as much idling as cutting, or that one shift consistently costs more per part than the other. A meter on each machine can.</p>
     <p>Energy sits next to the <a href="../../blogs/machine-capacity-analysis/">idle hours a monitoring system has already found</a>: the same idle machine is both lost output and a standing electricity bill.</p>
 
-    <h2>The metering requirement</h2>
-    <p>Energy readings need separate metering hardware: an energy meter on each machine’s supply, installed by an electrician. Machine monitoring on its own records when a machine runs, idles or stops. It does not measure electricity, and energy monitoring is not a standard M-Connect feature.</p>
+    <div class="point">
+      <b class="mont">The metering requirement</b>
+      <p>Energy readings need separate metering hardware: an energy meter on each machine’s supply, installed by an electrician. Machine monitoring on its own records when a machine runs, idles or stops. It does not measure electricity. Energy monitoring is not a standard M-Connect feature. Whether M-Connect can show your meters’ readings alongside machine state is a question for each project. <span class="tbc">To confirm</span></p>
+    </div>
 
     <h2>Why a plant meter is not enough</h2>
-    <p>A plant meter does not show how individual machines use power in different production states. Machine-level meters show which equipment uses the most energy, and with a meter on each machine you can see power use during machining cycles, idle states and standby.</p>
+    <p>Traditional monitoring does not show how individual machines use power in different production states. Machine-level meters show which equipment uses the most energy; a plant meter cannot.</p>
+
+    <h2>Measuring energy machine by machine</h2>
+    <p>With a meter on each machine, you can see power use during:</p>
+    <ul>
+      <li>Machining cycles</li>
+      <li>Idle states</li>
+      <li>Standby</li>
+    </ul>
 
     <h2>What you need to measure it</h2>
-    <figure class="ex">
-      <p class="ft">Two sources of data, and what they give together</p>
-      <div class="ovx"><table class="ex">
-        <caption class="sr">Two sources of data, and what they give together</caption>
-        <thead><tr><th scope="col">Data</th><th scope="col">What it tells you</th><th scope="col">Where it comes from</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">Machine state</th><td>Running, idle, stopped</td><td>Machine monitoring, with the machine connected directly or through a gateway. No meter is needed for this part.</td></tr>
-          <tr><th scope="row">Energy reading</th><td>kWh per machine</td><td>A separate energy meter on the machine’s supply. This is extra hardware.</td></tr>
-          <tr><th scope="row">Both together</th><td>Energy in each state, and per part</td><td>Matching the meter readings to machine state and part count.</td></tr>
-        </tbody>
-      </table></div>
-      <figcaption>A summary of what is needed, not a description of a standard M-Connect feature.</figcaption>
+    <figure class="dpanel">
+      <div class="dtop"><p class="eb">Two sources, one answer</p><span class="badge line">Illustrative</span></div>
+      <div class="mtr">
+        <div class="bx"><span class="k">MACHINE STATE</span><b>Running, idle, stopped</b>From machine monitoring: the machine connects directly or through a gateway. No meter needed for this part.</div>
+        <div class="bx need"><span class="k">ENERGY READING</span><b>kWh per machine</b>From a separate energy meter on the machine’s supply. This is extra hardware.</div>
+        <div class="bx join"><span class="k">TOGETHER</span><b>Energy in each state, and per part</b>Matching the two shows what each machine uses while running and while idle. Whether this is shown in M-Connect: <span class="tbc">To confirm</span></div>
+      </div>
+      <p class="small">A diagram of what is needed, not a description of a standard M-Connect feature. Text version: machine state comes from machine monitoring; energy readings come from a separate meter; combining the two gives energy per state and per part.</p>
     </figure>
-    <p>If you also want energy figures, raise it during the machine survey so the metering can be discussed alongside the rest of the installation.</p>
+    <p>The M-Connect catalogue lists energy meters over Modbus among the connections of the MCWHV6 edge gateway. <span class="tbc">To confirm</span> If you want energy figures, raise it during the machine survey so the meters can be planned with the rest of the installation.</p>
 
     <h2>The metric that matters</h2>
     <p class="formula">Energy intensity = energy consumed ÷ parts produced</p>
     <p>This tells you how efficient a process is. Energy intensity, in kWh per part, is the most useful figure for comparing machines across shifts and production runs. You need both the meter reading and the part count to work it out.</p>
-    <p>With meter readings matched to machine state, a plant can find its energy-intensive machines, the energy used while machines sit idle, and where energy use can be cut.</p>
 
-    <h2>Start with the idle hours</h2>
-    <p>Manufacturers can cut running costs by making machines more energy-efficient and by scheduling production better. The first step costs nothing extra: cut the idle hours, and the electricity those idle machines draw goes with them. Machine monitoring tells you when and for how long each machine sits idle, which is often where the waste starts.</p>
+    <h2>What energy data shows</h2>
+    <p>With meter readings matched to machine state, a plant can find:</p>
+    <ul>
+      <li>Energy-intensive machines</li>
+      <li>Energy used while machines sit idle</li>
+      <li>Where energy use can be cut</li>
+    </ul>
+
+    <h2>Managing energy</h2>
+    <p>Manufacturers can cut running costs by making machines more energy-efficient and by scheduling production better. The first step costs nothing extra: cut the idle hours, and the electricity those idle machines draw goes with them.</p>
+
+    <h2>Conclusion</h2>
+    <p>Machine-level energy monitoring gives the visibility needed to control energy costs. It needs metering hardware on each machine. Machine monitoring tells you when and for how long each machine sits idle, which is often where the waste starts.</p>
   </article>
 
-  <aside class="aside" aria-label="Related pages">
-    <p>For running, idle and stopped time on every machine, by shift, see our <a href="../../manufacturing-monitoring-software/">machine monitoring software</a>.</p>
-    <p>Next: <a href="../../how-it-works/">how machines connect to M-Connect</a>.</p>
-    <p><a class="btn btn-p" href="../../request-demo/">Request a demo</a></p>
+  <aside class="aside" aria-label="Related pages and next steps">
+    <div class="kf">
+      <dl>
+        <div><dt>Topic</dt><dd>Machine-level power use, energy per part</dd></div>
+        <div><dt>Needs</dt><dd>A separate energy meter on each machine</dd></div>
+      </dl>
+    </div>
+    <a class="lcard" href="../../manufacturing-monitoring-software/"><p class="eb" style="margin:0">Related page</p><h3>Machine monitoring software</h3><p>Running, idle and stopped time for every machine, by shift.</p><span class="more">See the software <span aria-hidden="true">→</span></span></a>
+    <div class="cblock"><span class="k">Ask about your plant</span><p>Planning meters? Raise it in the free machine survey.</p><a class="btn btn-p" href="../../request-demo/">Request a demo <span aria-hidden="true">→</span></a></div>
+    <a class="tlink" href="../../how-it-works/">How machines connect to M-Connect <span aria-hidden="true">→</span></a>
   </aside>
 </div>
 </section>
@@ -126,17 +163,18 @@
 <section class="band on-navy " aria-labelledby="sb">
 <div class="wrap">
   <div>
+    <p class="eb">Request a demo</p>
     <h2 id="sb">Start with the idle hours.</h2>
     <p>Tell us your machine count. We’ll show you how M-Connect measures running and idle time on machines like yours.</p>
     <div class="ctas">
-      <a class="btn btn-p" href="../../request-demo/">Request a demo</a>
+      <a class="btn btn-p" href="../../request-demo/">Request a demo <span aria-hidden="true">→</span></a>
       <a class="btn btn-wa" href="https://wa.me/917448295779"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>WhatsApp us</a>
     </div>
   </div>
   <div class="reach">
-    <span class="k">Call</span><a href="tel:+919788817888">+91 97888 17888</a>
-    <span class="k">Email</span><a href="mailto:sales@themaestro.in">sales@themaestro.in</a>
-    <span class="k">Hours</span>Mon–Sat, 9 AM–6 PM IST
+    <span class="k">CALL</span><a href="tel:+919788817888">+91 97888 17888</a>
+    <span class="k">EMAIL</span><a href="mailto:sales@themaestro.in">sales@themaestro.in</a>
+    <span class="k">HOURS</span>Mon–Sat, 9 AM–6 PM IST
   </div>
 </div>
 </section>
@@ -189,6 +227,8 @@ document.documentElement.classList.add('js');
 (function(){var b=document.getElementById('burger'),h=document.getElementById('hdr');
 b.addEventListener('click',function(){var o=h.classList.toggle('open');b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu');});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&h.classList.contains('open')){h.classList.remove('open');b.setAttribute('aria-expanded','false');b.focus();}});})();
+(function(){var els=document.querySelectorAll('.fi');if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){els.forEach(function(e){e.classList.add('in')});return;}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px'});els.forEach(function(e){io.observe(e)});})();
 </script>
 
 </body>

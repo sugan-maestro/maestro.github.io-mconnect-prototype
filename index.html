@@ -13,27 +13,26 @@
 <link rel="preload" href="./assets/fonts/OpenSans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="./assets/site.css">
 <style>
-/* hero */
+/* ---- Home additions ---- */
 .hero h1.seo{font-size:20px;line-height:28px;font-weight:600;color:var(--ink);max-width:48ch}
-.display{font:700 50px/56px Montserrat,sans-serif;color:var(--navy);letter-spacing:-.02em;margin-top:16px;max-width:15ch;text-wrap:balance}
-.hero .lead.out{font-size:19px;line-height:30px;max-width:52ch;margin-top:22px}
-.hero-top{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:center}
-.hero-top .frame{margin:0}
-.hero .hubd{margin-top:56px}
-.hero .after{margin-top:20px}
-/* customers */
-.cust{margin-top:32px}
-.cust li{display:grid;grid-template-columns:minmax(0,.32fr) minmax(0,.68fr);gap:24px;align-items:baseline}
-.cust a{font:600 17px/26px Montserrat,sans-serif;text-decoration:none}
-.cust a:hover{text-decoration:underline}
-.cust small{display:block;font:400 14px/22px 'Open Sans',sans-serif;color:var(--mu)}
+.display{font:700 56px/62px Montserrat,sans-serif;color:var(--navy);letter-spacing:-.02em;margin-top:16px;max-width:15ch}
+.hero .lead.out{font-size:19px;line-height:30px;max-width:56ch;margin-top:22px}
+.hv{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:56px;align-items:center}
+.hv .frame{margin:0}
+a.lg{text-decoration:none;transition:border-color .15s}
+a.lg:hover{border-color:var(--navy)}
+.logos .lg .go{display:block;font:600 13px/1 Montserrat,sans-serif;color:var(--navy);margin-top:10px}
+.trust-g{margin-top:28px}
+.trust-g .logos{margin-top:0}
 /* before and after */
+.ba .top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.ba .top .eb{margin:0}
 .ba h3{margin-bottom:16px}
-.paper{background:#fff;border:1px solid var(--bd);border-radius:12px;padding:22px 24px;font-family:'Segoe Print','Bradley Hand','Comic Sans MS',cursive;color:#33415C;font-size:16px;line-height:26px}
-.paper .ph{display:flex;justify-content:space-between;gap:12px;border-bottom:1.5px solid #C9CDD3;padding-bottom:8px;margin-bottom:4px;font-weight:700}
+.paper{background:#FBF8EF;border:1px solid #E5DECB;border-radius:12px;padding:22px 24px;font-family:'Segoe Print','Bradley Hand','Comic Sans MS',cursive;color:#33415C;font-size:16px;line-height:26px}
+.paper .ph{display:flex;justify-content:space-between;gap:12px;border-bottom:1.5px solid #C9C1AA;padding-bottom:8px;margin-bottom:4px;font-weight:700}
 .paper ol{list-style:none;margin:0;padding:0}
-.paper li{display:grid;grid-template-columns:120px 1fr;gap:12px;border-bottom:1px solid var(--bd);padding:7px 0}
-.paper li.x{color:#8A8F96}
+.paper li{display:grid;grid-template-columns:120px 1fr;gap:12px;border-bottom:1px solid #E5DECB;padding:7px 0}
+.paper li.x{color:#9A8F73}
 .digi{background:#fff;border:1px solid var(--bd);border-radius:12px;padding:22px 24px}
 .digi .dh{display:flex;justify-content:space-between;gap:12px;font:600 14px/20px Montserrat,sans-serif;color:var(--ink)}
 .tl{display:flex;height:30px;border-radius:6px;overflow:hidden;margin-top:14px;border:1px solid var(--bd)}
@@ -51,19 +50,16 @@
 .stops li{display:grid;grid-template-columns:110px 56px 1fr;gap:10px;padding:8px 0;border-top:1px solid var(--bd)}
 .stops li b{font-weight:600;color:var(--ink)}
 .ba-note{margin-top:14px;font-size:15px;line-height:24px}
-/* plant hub */
-.ph-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:start}
-.ph-g .plist{margin-top:6px}
-.ph-g .plist li{display:grid;grid-template-columns:180px 1fr;gap:16px}
-/* solutions */
-.sol li{display:grid;grid-template-columns:minmax(0,.32fr) minmax(0,.68fr);gap:24px;align-items:baseline}
-.sol a{font:600 18px/26px Montserrat,sans-serif;text-decoration:none}
-.sol a:hover{text-decoration:underline}
+/* plant hub block */
+.ph-g{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:start}
+.ph-g .grid2{margin-top:0}
+.ph-g .own{margin-top:28px}
+.sol .lcard .ic{color:var(--or)}
 @media (max-width:900px){
   .display{font-size:40px;line-height:44px}
   .hero .lead.out{font-size:17px;line-height:28px}
-  .hero-top,.ph-g{grid-template-columns:minmax(0,1fr);gap:32px}
-  .cust li,.sol li,.ph-g .plist li{grid-template-columns:minmax(0,1fr);gap:4px}
+  .hv,.trust-g,.ph-g{grid-template-columns:minmax(0,1fr);gap:16px}
+  .ph-g{gap:32px}
   .paper,.digi{padding:18px}
   .paper li{grid-template-columns:96px 1fr}
   .tot{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -113,185 +109,63 @@
 </header>
 
 <main id="main">
+<!-- 1 HERO -->
 <section class="hero" aria-labelledby="h1">
 <div class="wrap">
-  <div class="hero-top">
+  <div class="hv">
     <div>
-      <h1 id="h1" class="seo">M-Connect: the Industrial IoT and MES Platform for Indian Factories</h1>
-      <p class="display">Every machine on your floor, live on one screen.</p>
-      <p class="lead out">See how long each machine ran, how long it sat idle and how fast every job moved, using the machines you already own.</p>
-      <div class="ctas">
-        <a class="btn btn-p" href="./request-demo/">Request a demo</a>
-        <a class="btn btn-s" href="./plant-hub/">Explore Plant Hub</a>
-      </div>
+    <h1 id="h1" class="seo">M-Connect: the Industrial IoT and MES Platform for Indian Factories</h1>
+    <p class="display">Every machine on your floor. Live, on one screen.</p>
+    <p class="lead out">Know how long each machine ran, sat idle, and how fast every job moved, from the machines you already own.</p>
+    <div class="ctas">
+      <a class="btn btn-p" href="./request-demo/">Request a demo <span aria-hidden="true">→</span></a>
+      <a class="btn btn-s" href="./plant-hub/">Explore Plant Hub</a>
     </div>
-    <figure class="frame">
+    </div>
+    <figure class="frame" style="margin:0">
       <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
       <img fetchpriority="high" src="./assets/img/oee-screen.webp" width="1382" height="540" alt="M-Connect OEE report screen showing availability, performance, quality and OEE for each machine">
-      <figcaption class="cap"><span>The OEE report shows availability, performance and quality for each machine.</span><span class="tag">Demo data</span></figcaption>
+      <figcaption class="cap"><span>M-Connect OEE report: availability × performance × quality, machine by machine.</span><span class="tag">Demo data</span></figcaption>
     </figure>
   </div>
-  <div class="dpanel hubd">
-    <svg class="d-desk" viewBox="0 0 1100 452" role="img" aria-labelledby="dgT dgD">
-      <title id="dgT">How M-Connect works</title>
-      <desc id="dgD">Inside your factory network, networked CNC and PLC machines connect to Plant Hub directly. Older and manual machines, including welding sets, connect through an M-Connect gateway. Plant Hub, the on-premise server with two LAN ports and RAID SSD storage, shows running, idle and cycle time, operator performance, downtime reasons and OEE, delivered via live dashboards and the mobile app, WhatsApp and email alerts, and built-in AI and MCP tools.</desc>
-      <defs>
-        <marker id="ao" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#F26B21"/></marker>
-        <marker id="an" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#1F4A99"/></marker>
-      </defs>
-      <!-- your factory network -->
-      <rect x="4" y="8" width="664" height="436" rx="14" fill="#fff" fill-opacity=".45" stroke="#C9D3E8"/>
-      <text x="24" y="36" font-family="Montserrat" font-weight="700" font-size="11.5" letter-spacing="1.2" fill="#1F4A99">YOUR FACTORY NETWORK</text>
-      <!-- direct: networked machines -->
-      <g class="k-direct">
-        <rect x="24" y="70" width="214" height="64" rx="12" fill="#fff" stroke="#E2E3E4"/>
-        <circle cx="44" cy="91" r="5" fill="#F26B21"/>
-        <text x="58" y="96" font-family="Montserrat" font-weight="700" font-size="15" fill="#1F2328">Networked CNC</text>
-        <text x="44" y="120" font-family="Open Sans" font-size="12.5" fill="#6D6F73">e.g. FANUC FOCAS, OPC UA</text>
-        <rect x="24" y="150" width="214" height="64" rx="12" fill="#fff" stroke="#E2E3E4"/>
-        <circle cx="44" cy="171" r="5" fill="#F26B21"/>
-        <text x="58" y="176" font-family="Montserrat" font-weight="700" font-size="15" fill="#1F2328">Networked PLC</text>
-        <text x="44" y="200" font-family="Open Sans" font-size="12.5" fill="#6D6F73">e.g. Siemens S7, Mitsubishi</text>
-        <path d="M238 102 C 330 102, 384 150, 456 188" fill="none" stroke="#F26B21" stroke-width="2.5" marker-end="url(#ao)"/>
-        <path d="M238 182 C 320 182, 384 208, 452 220" fill="none" stroke="#F26B21" stroke-width="2.5" marker-end="url(#ao)"/>
-        <text x="286" y="88" font-family="Montserrat" font-weight="700" font-size="12" letter-spacing="1.2" fill="#C4480C">DIRECT</text>
-      </g>
-      <!-- through a gateway: older and manual machines -->
-      <g class="k-gw">
-        <rect x="24" y="300" width="214" height="64" rx="12" fill="#fff" stroke="#E2E3E4"/>
-        <circle cx="44" cy="321" r="5" fill="#1F4A99"/>
-        <text x="58" y="326" font-family="Montserrat" font-weight="700" font-size="15" fill="#1F2328">Older &amp; manual</text>
-        <text x="44" y="350" font-family="Open Sans" font-size="12.5" fill="#6D6F73">incl. welding sets</text>
-        <path class="dash" d="M238 332 C 272 332, 296 340, 320 340" fill="none" stroke="#1F4A99" stroke-width="2" stroke-dasharray="6 4"/>
-        <path class="dash" d="M398 326 C 428 312, 452 296, 472 282" fill="none" stroke="#1F4A99" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#an)"/>
-        <a href="./industrial-iot-gateways/" aria-label="M-Connect gateways">
-          <polygon points="360,298 397,319 397,361 360,382 323,361 323,319" fill="#1F4A99"/>
-          <text x="360" y="338" text-anchor="middle" font-family="Montserrat" font-weight="700" font-size="11" letter-spacing="1" fill="#fff">GATEWAY</text>
-          <text x="360" y="354" text-anchor="middle" font-family="Open Sans" font-size="10.5" fill="#DCE3F2">if needed</text>
-        </a>
-        <text x="360" y="406" text-anchor="middle" font-family="Open Sans" font-size="12" fill="#3F454B">MCWHV5, MCHMIV5, MCTOUV5, MCWHV6</text>
-      </g>
-      <!-- Plant Hub -->
-      <circle cx="544" cy="230" r="102" fill="none" stroke="#1F4A99" stroke-opacity=".25" stroke-dasharray="3 5"/>
-      <circle cx="544" cy="230" r="84" fill="#1F4A99"/>
-      <g fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" transform="translate(533 176)"><rect x="0" y="0" width="22" height="26" rx="3"/><path d="M5 7h12M5 13h12M5 19h6"/></g>
-      <text x="544" y="237" text-anchor="middle" font-family="Montserrat" font-weight="700" font-size="17" letter-spacing="1.5" fill="#fff">PLANT HUB</text>
-      <text x="544" y="259" text-anchor="middle" font-family="Open Sans" font-size="12.5" fill="#DCE3F2">on-premise</text>
-      <text x="544" y="358" text-anchor="middle" font-family="Open Sans" font-size="12.5" fill="#3F454B">2 LAN ports, RAID SSD storage</text>
-      <!-- what you see -->
-      <text x="820" y="40" font-family="Montserrat" font-weight="700" font-size="11.5" letter-spacing="1.2" fill="#C4480C">WHAT YOU SEE</text>
-      <g font-family="Montserrat" font-weight="600" font-size="13.5" fill="#1F2328">
-        <rect x="820" y="52" width="262" height="40" rx="20" fill="#fff" stroke="#F26B21" stroke-width="1.5"/><text x="842" y="77">Running, idle &amp; cycle time</text>
-        <rect x="820" y="100" width="262" height="40" rx="20" fill="#fff" stroke="#F26B21" stroke-width="1.5"/><text x="842" y="125">Operator performance</text>
-        <rect x="820" y="148" width="262" height="40" rx="20" fill="#fff" stroke="#F26B21" stroke-width="1.5"/><text x="842" y="173">Downtime reasons</text>
-        <rect x="820" y="196" width="262" height="40" rx="20" fill="#fff" stroke="#F26B21" stroke-width="1.5"/><text x="842" y="221">OEE by machine &amp; shift</text>
-      </g>
-      <g fill="none" stroke="#F26B21" stroke-width="2">
-        <path d="M618 192 C 700 110, 740 72, 812 72" marker-end="url(#ao)"/>
-        <path d="M626 204 C 710 150, 750 120, 812 120" marker-end="url(#ao)"/>
-        <path d="M628 218 C 716 190, 756 168, 812 168" marker-end="url(#ao)"/>
-        <path d="M628 230 C 716 228, 756 216, 812 216" marker-end="url(#ao)"/>
-      </g>
-      <!-- delivered via -->
-      <text x="820" y="272" font-family="Montserrat" font-weight="700" font-size="11.5" letter-spacing="1.2" fill="#1F4A99">DELIVERED VIA</text>
-      <g font-family="Montserrat" font-weight="600" font-size="13.5" fill="#fff">
-        <rect x="820" y="284" width="262" height="40" rx="20" fill="#1F4A99"/><text x="842" y="309">Live dashboards &amp; mobile app</text>
-        <rect x="820" y="332" width="262" height="40" rx="20" fill="#1F4A99"/><text x="842" y="357">WhatsApp &amp; email alerts</text>
-        <rect x="820" y="380" width="262" height="40" rx="20" fill="#1F4A99"/><text x="842" y="405">Built-in AI &amp; MCP tools</text>
-      </g>
-      <g fill="none" stroke="#1F4A99" stroke-width="1.5">
-        <path d="M622 266 C 700 300, 760 304, 812 304" marker-end="url(#an)"/>
-        <path d="M604 290 C 680 340, 760 352, 812 352" marker-end="url(#an)"/>
-        <path d="M584 304 C 650 386, 760 400, 812 400" marker-end="url(#an)"/>
-      </g>
-    </svg>
-    <svg class="d-mob" viewBox="0 0 340 732" role="img" aria-labelledby="dmT">
-      <title id="dmT">How M-Connect works, top to bottom: networked CNC and PLC machines connect directly, older and manual machines through a gateway, into Plant Hub inside your factory network, out to what you see and how it is delivered.</title>
-      <defs><marker id="ao2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#F26B21"/></marker><marker id="an2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#1F4A99"/></marker></defs>
-      <rect x="4" y="4" width="332" height="392" rx="14" fill="#fff" fill-opacity=".45" stroke="#C9D3E8"/>
-      <text x="18" y="27" font-family="Montserrat" font-weight="700" font-size="10.5" letter-spacing="1" fill="#1F4A99">YOUR FACTORY NETWORK</text>
-      <g class="k-direct">
-        <rect x="16" y="40" width="148" height="58" rx="12" fill="#fff" stroke="#E2E3E4"/>
-        <circle cx="31" cy="60" r="4.5" fill="#F26B21"/>
-        <text x="42" y="65" font-family="Montserrat" font-weight="700" font-size="13.5" fill="#1F2328">CNC &amp; PLC</text>
-        <text x="31" y="87" font-family="Open Sans" font-size="11.5" fill="#6D6F73">networked</text>
-        <path d="M90 98 C 90 150, 116 190, 134 212" fill="none" stroke="#F26B21" stroke-width="2.5" marker-end="url(#ao2)"/>
-        <text x="24" y="156" font-family="Montserrat" font-weight="700" font-size="11" letter-spacing="1" fill="#C4480C">DIRECT</text>
-      </g>
-      <g class="k-gw">
-        <rect x="176" y="40" width="148" height="58" rx="12" fill="#fff" stroke="#E2E3E4"/>
-        <circle cx="191" cy="60" r="4.5" fill="#1F4A99"/>
-        <text x="202" y="65" font-family="Montserrat" font-weight="700" font-size="13.5" fill="#1F2328">Older &amp; manual</text>
-        <text x="191" y="87" font-family="Open Sans" font-size="11.5" fill="#6D6F73">incl. welding sets</text>
-        <path class="dash" d="M250 98 V 120" fill="none" stroke="#1F4A99" stroke-width="2" stroke-dasharray="6 4"/>
-        <a href="./industrial-iot-gateways/" aria-label="M-Connect gateways">
-          <polygon points="250,122 277,137.5 277,168.5 250,184 223,168.5 223,137.5" fill="#1F4A99"/>
-          <text x="250" y="152" text-anchor="middle" font-family="Montserrat" font-weight="700" font-size="9.5" fill="#fff">GATEWAY</text>
-          <text x="250" y="165" text-anchor="middle" font-family="Open Sans" font-size="9" fill="#DCE3F2">if needed</text>
-        </a>
-        <path class="dash" d="M240 186 C 228 198, 218 206, 208 214" fill="none" stroke="#1F4A99" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#an2)"/>
-      </g>
-      <circle cx="170" cy="272" r="72" fill="none" stroke="#1F4A99" stroke-opacity=".25" stroke-dasharray="3 5"/>
-      <circle cx="170" cy="272" r="60" fill="#1F4A99"/>
-      <text x="170" y="276" text-anchor="middle" font-family="Montserrat" font-weight="700" font-size="15" letter-spacing="1.2" fill="#fff">PLANT HUB</text>
-      <text x="170" y="296" text-anchor="middle" font-family="Open Sans" font-size="11.5" fill="#DCE3F2">on-premise</text>
-      <text x="170" y="370" text-anchor="middle" font-family="Open Sans" font-size="11.5" fill="#3F454B">2 LAN ports, RAID SSD storage</text>
-      <path d="M170 380 V 424" stroke="#F26B21" stroke-width="2" marker-end="url(#ao2)"/>
-      <text x="20" y="448" font-family="Montserrat" font-weight="700" font-size="11" letter-spacing="1" fill="#C4480C">WHAT YOU SEE</text>
-      <g font-family="Montserrat" font-weight="600" font-size="12.5" fill="#1F2328">
-        <rect x="20" y="458" width="300" height="34" rx="17" fill="#fff" stroke="#F26B21" stroke-width="1.5"/><text x="38" y="480">Running, idle &amp; cycle time</text>
-        <rect x="20" y="498" width="300" height="34" rx="17" fill="#fff" stroke="#F26B21" stroke-width="1.5"/><text x="38" y="520">Operator performance &amp; OEE</text>
-        <rect x="20" y="538" width="300" height="34" rx="17" fill="#fff" stroke="#F26B21" stroke-width="1.5"/><text x="38" y="560">Downtime reasons</text>
-      </g>
-      <text x="20" y="602" font-family="Montserrat" font-weight="700" font-size="11" letter-spacing="1" fill="#1F4A99">DELIVERED VIA</text>
-      <g font-family="Montserrat" font-weight="600" font-size="12.5" fill="#fff">
-        <rect x="20" y="612" width="300" height="34" rx="17" fill="#1F4A99"/><text x="38" y="634">Live dashboards &amp; mobile app</text>
-        <rect x="20" y="652" width="300" height="34" rx="17" fill="#1F4A99"/><text x="38" y="674">WhatsApp &amp; email alerts</text>
-        <rect x="20" y="692" width="300" height="34" rx="17" fill="#1F4A99"/><text x="38" y="714">Built-in AI &amp; MCP tools</text>
-      </g>
-    </svg>
-    <div class="legend"><span class="lg-direct"><i></i>Direct</span><span class="lg-gw"><i class="gw"></i>Through a gateway, if needed</span></div>
-    <details class="textv"><summary>Text version of this diagram</summary>
-      <ul>
-        <li>Inside your factory network, networked CNC and PLC machines with a supported protocol (for example FANUC FOCAS, OPC UA, Siemens S7 over OPC UA, or Mitsubishi MC Protocol) connect to Plant Hub directly.</li>
-        <li>Older controls, manual machines and welding sets connect through an M-Connect gateway (MCWHV5, MCHMIV5, MCTOUV5 or MCWHV6). No controller changes.</li>
-        <li>Plant Hub is the on-premise server in your factory, with two LAN ports and RAID SSD storage. It shows running, idle and cycle time, operator performance, downtime reasons and OEE by machine and shift.</li>
-        <li>It delivers them through live dashboards and the mobile app, WhatsApp and email alerts (add-on), and built-in AI and MCP tools.</li>
-      </ul>
-    </details>
-  </div>
-  <p class="after"><a class="tlink" href="./how-it-works/">Check whether your machines connect directly or need a gateway</a></p>
   <div class="hero-pad"></div>
 </div>
 </section>
 
+<!-- 2 TRUSTED BY -->
 <section class="sec" aria-labelledby="s1">
 <div class="wrap">
-  <div class="shead">
-    <h2 id="s1">Factories around Coimbatore run on M-Connect</h2>
+  <div class="shead fi">
+    <p class="eb">Trusted by</p>
+    <h2 id="s1">Running in Coimbatore factories.</h2>
     <div class="rule" aria-hidden="true"></div>
-    <p class="lead measure">Three manufacturers have published what they changed after connecting their machines.</p>
+    <p class="lead measure">Three manufacturers have published what happened when they put M-Connect on their machines. Read each story.</p>
   </div>
-  <ul class="plist cust">
-    <li><a href="./case-studies/production-monitoring-erp-integration/">LGB<small>L.G. Balakrishnan &amp; Bros Ltd., stamping</small></a><p>Handwritten stamping logs were replaced by machine data that feeds output and downtime into SAP.</p></li>
-    <li><a href="./case-studies/welding-machine-digital-monitoring/">Bull Machines<small>Bull Machines Pvt. Ltd., welding</small></a><p>Arc-on time is measured for every welding set, so utilisation is a number rather than a guess.</p></li>
-    <li><a href="./case-studies/automotive-component-traceability/">Doiter Castings<small>Doiter Castings Pvt. Ltd., die-casting</small></a><p>Twelve near-identical die-cast components each get a barcode-linked digital identity, so every part can be traced.</p></li>
-  </ul>
+  <div class="trust-g fi">
+    <div class="logos">
+      <a class="lg" href="./case-studies/production-monitoring-erp-integration/">LGB<small>L.G. Balakrishnan &amp; Bros Ltd. · stamping</small><span class="go">Read the story →</span></a>
+      <a class="lg" href="./case-studies/welding-machine-digital-monitoring/">Bull Machines<small>Bull Machines Pvt. Ltd. · welding</small><span class="go">Read the story →</span></a>
+      <a class="lg" href="./case-studies/automotive-component-traceability/">Doiter Castings<small>Doiter Castings Pvt. Ltd. · die-casting</small><span class="go">Read the story →</span></a>
+    </div>
+  </div>
 </div>
 </section>
 
+<!-- 3 BEFORE AND AFTER -->
 <section class="sec cv" aria-labelledby="s2">
 <div class="wrap">
-  <div class="shead">
-    <h2 id="s2">One shift, written on paper and recorded by M-Connect</h2>
+  <div class="shead fi">
+    <p class="eb">Before and after</p>
+    <h2 id="s2">The same shift, on paper and on screen.</h2>
     <div class="rule" aria-hidden="true"></div>
-    <p class="lead measure">A shift log is usually written from memory at the end of the shift. M-Connect records every run, idle period and stop as it happens.</p>
+    <p class="lead measure">A shift log is written from memory, often at the end of the shift. M-Connect records every run, idle and stop as it happens, with no one writing anything down.</p>
   </div>
-  <div class="grid2">
+  <div class="grid2 fi">
     <div class="ba">
-      <h3>The handwritten log</h3>
-      <div class="paper" role="img" aria-label="Example handwritten shift log for machine CNC 04, shift A: start 6:00, tool change 8:15 to 8:45, waiting for material at 10:30 with no end time, output about 180, remark machine OK.">
-        <div class="ph" aria-hidden="true"><span>CNC 04, Shift A</span><span>6:00–2:00</span></div>
+      <div class="top"><p class="eb">Before: paper</p><span class="badge line">Illustrative</span></div>
+      <h3>Handwritten shift log</h3>
+      <div class="paper" role="img" aria-label="Illustrative handwritten shift log for machine CNC 04, shift A: start 6:00, tool change 8:15 to 8:45, waiting for material at 10:30 with no end time, output about 180, remark machine OK.">
+        <div class="ph" aria-hidden="true"><span>CNC 04 · Shift A</span><span>6:00–2:00</span></div>
         <ol aria-hidden="true">
           <li><span>6:00</span><span>Started</span></li>
           <li><span>8:15–8:45</span><span>Tool change</span></li>
@@ -300,12 +174,13 @@
           <li class="x"><span>Remarks</span><span>Machine OK</span></li>
         </ol>
       </div>
-      <p class="ba-note">The times are rounded and one stop has no end time. The short stop after 12:58 and the idle gaps between cycles are missing.</p>
+      <p class="ba-note">Times are rounded. One stop has no end time. The short stop after 12:58 and the idle gaps between cycles are not written down at all.</p>
     </div>
     <div class="ba">
-      <h3>The same shift in M-Connect</h3>
+      <div class="top"><p class="eb">After: M-Connect</p><span class="badge line">Illustrative</span></div>
+      <h3>Digital record of the same shift</h3>
       <div class="digi">
-        <div class="dh"><span>CNC 04, Shift A</span><span>06:00–14:00</span></div>
+        <div class="dh"><span>CNC 04 · Shift A</span><span>06:00–14:00</span></div>
         <div class="tl" role="img" aria-label="Shift timeline from 06:00 to 14:00: running, with three stops and two idle gaps.">
           <i class="r" style="flex:134"></i><i class="s" style="flex:33"></i><i class="r" style="flex:60"></i><i class="d" style="flex:20"></i><i class="r" style="flex:21"></i><i class="s" style="flex:11"></i><i class="r" style="flex:101"></i><i class="d" style="flex:38"></i><i class="s" style="flex:6"></i><i class="r" style="flex:56"></i>
         </div>
@@ -323,79 +198,211 @@
           <li><span>12:58–13:04</span><b>6 min</b><span>Quality check</span></li>
         </ul>
       </div>
-      <p class="ba-note">Every stop has a start, an end and a reason, and the part count comes from the machine.</p>
+      <p class="ba-note">Every stop has a start, an end and a reason. The part count comes from the machine, not from memory.</p>
     </div>
   </div>
-  <p class="note">Both panels show an example 8-hour shift, not customer data.</p>
+  <p class="note fi">Both panels are illustrative examples for one 8-hour shift.</p>
 </div>
 </section>
 
-<section class="sec" aria-labelledby="s4">
+<!-- 4 HOW M-CONNECT WORKS -->
+<section class="sec" aria-labelledby="s3">
+<div class="wrap">
+  <div class="shead fi">
+    <p class="eb">How M-Connect works</p>
+    <h2 id="s3">Your machines, into Plant Hub, onto one screen.</h2>
+    <div class="rule" aria-hidden="true"></div>
+    <p class="lead measure">Compatible machines connect directly over your network. Others connect through an M-Connect gateway. No controller changes.</p>
+  </div>
+  <div class="dpanel hubd">
+    <svg class="d-desk" viewBox="-12 26 844 412" role="img" aria-labelledby="dgT dgD">
+      <title id="dgT">How M-Connect works</title>
+      <desc id="dgD">Five machines connect to Plant Hub: two networked CNCs directly, three through M-Connect gateways. Plant Hub sits on your factory network and feeds live dashboards, the mobile app, WhatsApp and email notifications as an add-on, and built-in AI with MCP tools.</desc>
+      <!-- your factory network -->
+      <rect x="372" y="96" width="236" height="338" rx="16" fill="#fff" fill-opacity=".4" stroke="#1F4A99" stroke-opacity=".35" stroke-dasharray="4 5"/>
+      <text class="cap" x="388" y="118">YOUR FACTORY NETWORK</text>
+      <!-- direct wires -->
+      <g class="k-direct">
+        <path class="wire" stroke="#F26B21" d="M160 64 C290 64 300 190 400 190"/>
+        <path class="wire" stroke="#F26B21" d="M160 146 C290 146 300 227 400 227"/>
+        <text class="cap or" x="236" y="58">DIRECT</text>
+      </g>
+      <!-- gateway wires: the only moving lines -->
+      <g class="k-gw">
+        <path class="wire dash" stroke="#9AA1AC" stroke-dasharray="5 5" d="M160 228 H214"/>
+        <path class="wire dash" stroke="#9AA1AC" stroke-dasharray="5 5" d="M298 228 C340 228 350 264 400 264"/>
+        <path class="wire dash" stroke="#1F4A99" stroke-dasharray="5 5" d="M160 310 H214"/>
+        <path class="wire dash" stroke="#1F4A99" stroke-dasharray="5 5" d="M298 310 C340 310 350 301 400 301"/>
+        <path class="wire dash" stroke="#1F4A99" stroke-dasharray="5 5" d="M160 392 H214"/>
+        <path class="wire dash" stroke="#1F4A99" stroke-dasharray="5 5" d="M298 392 C340 392 350 338 400 338"/>
+        <text class="cap" x="214" y="204">GATEWAY</text>
+      </g>
+      <!-- outputs -->
+      <g>
+        <path class="wire" stroke="#1F4A99" d="M584 265 C620 265 600 144 650 144"/>
+        <path class="wire" stroke="#1F4A99" d="M584 265 C620 265 600 224 650 224"/>
+        <path class="wire" stroke="#1F4A99" d="M584 265 C620 265 600 304 650 304"/>
+        <path class="wire" stroke="#1F4A99" d="M584 265 C620 265 600 384 650 384"/>
+      </g>
+      <!-- machines -->
+      <g class="k-direct">
+        <rect x="0" y="40" width="160" height="48" rx="10" fill="#fff" stroke="#E2E3E4"/><circle cx="16" cy="58" r="4" fill="#22A55B"/>
+        <text class="t" x="28" y="62">CNC-001</text><text class="s" x="16" y="78">networked CNC, running</text>
+        <rect x="0" y="122" width="160" height="48" rx="10" fill="#fff" stroke="#E2E3E4"/><circle cx="16" cy="140" r="4" fill="#22A55B"/>
+        <text class="t" x="28" y="144">VMC-002</text><text class="s" x="16" y="160">networked CNC, running</text>
+      </g>
+      <g class="k-gw">
+        <rect x="0" y="204" width="160" height="48" rx="10" fill="#fff" stroke="#E2E3E4"/><circle cx="16" cy="222" r="4" fill="#9AA1AC"/>
+        <text class="t" x="28" y="226">LSR-002</text><text class="s" x="16" y="242">older control, offline</text>
+        <rect x="0" y="286" width="160" height="48" rx="10" fill="#fff" stroke="#E2E3E4"/><circle cx="16" cy="304" r="4" fill="#E5484D"/>
+        <text class="t" x="28" y="308">MOULD-001</text><text class="s" x="16" y="324">moulding machine, stopped</text>
+        <rect x="0" y="368" width="160" height="48" rx="10" fill="#fff" stroke="#E2E3E4"/><circle cx="16" cy="386" r="4" fill="#22A55B"/>
+        <text class="t" x="28" y="390">WELD-003</text><text class="s" x="16" y="406">welding set, running</text>
+        <a href="./industrial-iot-gateways/" aria-label="MCWHV5 gateway"><rect class="chip" x="214" y="214" width="84" height="28" rx="14"/><text class="g" x="256" y="232">MCWHV5</text></a>
+        <a href="./industrial-iot-gateways/" aria-label="MCHMIV5 gateway"><rect class="chip" x="214" y="296" width="84" height="28" rx="14"/><text class="g" x="256" y="314">MCHMIV5</text></a>
+        <a href="./industrial-iot-gateways/" aria-label="MCWHV6 gateway"><rect class="chip" x="214" y="378" width="84" height="28" rx="14"/><text class="g" x="256" y="396">MCWHV6</text></a>
+      </g>
+      <!-- Plant Hub -->
+      <g>
+        <rect x="400" y="150" width="180" height="230" rx="14" fill="#1F4A99"/>
+        <text class="hub" x="420" y="182">PLANT HUB</text>
+        <text class="hs" x="420" y="200">on-premise server</text>
+        <rect class="port" x="396" y="186" width="8" height="8" rx="2"/><rect class="port" x="396" y="223" width="8" height="8" rx="2"/>
+        <rect class="port" x="396" y="260" width="8" height="8" rx="2"/><rect class="port" x="396" y="297" width="8" height="8" rx="2"/>
+        <rect class="port" x="396" y="334" width="8" height="8" rx="2"/><rect class="port" x="576" y="261" width="8" height="8" rx="2"/>
+        <text class="hl" x="414" y="262">LAN 2</text><text class="hs" x="414" y="276">shop floor</text>
+        <text class="hl" x="566" y="262" text-anchor="end">LAN 1</text><text class="hs" x="566" y="276" text-anchor="end">users</text>
+        <rect x="420" y="318" width="64" height="32" rx="6" fill="none" stroke="#8FA9DA"/><rect x="496" y="318" width="64" height="32" rx="6" fill="none" stroke="#8FA9DA"/>
+        <text class="hs" x="452" y="338" text-anchor="middle">SSD</text><text class="hs" x="528" y="338" text-anchor="middle">SSD</text>
+        <text class="hs" x="420" y="368">RAID, redundant storage</text>
+      </g>
+      <!-- what you see -->
+      <g>
+        <rect x="650" y="118" width="172" height="52" rx="10" fill="#fff" stroke="#F26B21"/><text class="t" x="666" y="140">Live dashboards</text><text class="s" x="666" y="157">every machine, live</text>
+        <rect x="650" y="198" width="172" height="52" rx="10" fill="#fff" stroke="#F26B21"/><text class="t" x="666" y="220">Mobile app</text><text class="s" x="666" y="237">role-based logins</text>
+        <rect x="650" y="278" width="172" height="52" rx="10" fill="#fff" stroke="#F26B21" stroke-dasharray="4 4"/><text class="t" x="666" y="300">WhatsApp and email</text><text class="s" x="666" y="317">optional add-on</text>
+        <rect x="650" y="358" width="172" height="52" rx="10" fill="#fff" stroke="#F26B21"/><text class="t" x="666" y="380">Built-in AI and MCP</text><text class="s" x="666" y="397">ready for AI tools</text>
+      </g>
+    </svg>
+    <svg class="d-mob" viewBox="0 0 340 694" role="img" aria-labelledby="dmT">
+      <title id="dmT">How M-Connect works: two networked CNCs connect to Plant Hub directly and three machines through gateways. Plant Hub feeds dashboards, the mobile app, notifications and AI tools.</title>
+      <g class="k-direct">
+        <path class="wire" stroke="#F26B21" d="M150 34 H296 V300"/><path class="wire" stroke="#F26B21" d="M150 88 H296"/>
+        <text class="cap or" x="190" y="26">DIRECT</text>
+        <rect x="0" y="12" width="150" height="44" rx="10" fill="#fff" stroke="#E2E3E4"/><circle cx="14" cy="28" r="4" fill="#22A55B"/><text class="t" x="26" y="32">CNC-001</text><text class="s" x="14" y="48">networked CNC</text>
+        <rect x="0" y="66" width="150" height="44" rx="10" fill="#fff" stroke="#E2E3E4"/><circle cx="14" cy="82" r="4" fill="#22A55B"/><text class="t" x="26" y="86">VMC-002</text><text class="s" x="14" y="102">networked CNC</text>
+      </g>
+      <g class="k-gw">
+        <path class="wire dash" stroke="#1F4A99" stroke-dasharray="5 5" d="M150 152 H320 V300"/><path class="wire dash" stroke="#1F4A99" stroke-dasharray="5 5" d="M150 206 H320"/><path class="wire dash" stroke="#1F4A99" stroke-dasharray="5 5" d="M150 260 H320"/>
+        <text class="cap" x="172" y="134">GATEWAY</text>
+        <rect x="0" y="130" width="150" height="44" rx="10" fill="#fff" stroke="#E2E3E4"/><circle cx="14" cy="146" r="4" fill="#9AA1AC"/><text class="t" x="26" y="150">LSR-002</text><text class="s" x="14" y="166">older control</text>
+        <rect x="0" y="184" width="150" height="44" rx="10" fill="#fff" stroke="#E2E3E4"/><circle cx="14" cy="200" r="4" fill="#E5484D"/><text class="t" x="26" y="204">MOULD-001</text><text class="s" x="14" y="220">moulding machine</text>
+        <rect x="0" y="238" width="150" height="44" rx="10" fill="#fff" stroke="#E2E3E4"/><circle cx="14" cy="254" r="4" fill="#22A55B"/><text class="t" x="26" y="258">WELD-003</text><text class="s" x="14" y="274">welding set</text>
+        <a href="./industrial-iot-gateways/" aria-label="MCWHV5 gateway"><rect class="chip" x="172" y="140" width="84" height="24" rx="12"/><text class="g" x="214" y="156">MCWHV5</text></a>
+        <a href="./industrial-iot-gateways/" aria-label="MCHMIV5 gateway"><rect class="chip" x="172" y="194" width="84" height="24" rx="12"/><text class="g" x="214" y="210">MCHMIV5</text></a>
+        <a href="./industrial-iot-gateways/" aria-label="MCWHV6 gateway"><rect class="chip" x="172" y="248" width="84" height="24" rx="12"/><text class="g" x="214" y="264">MCWHV6</text></a>
+      </g>
+      <rect x="2" y="292" width="336" height="146" rx="14" fill="#fff" fill-opacity=".4" stroke="#1F4A99" stroke-opacity=".35" stroke-dasharray="4 5"/>
+      <rect x="14" y="300" width="312" height="110" rx="12" fill="#1F4A99"/>
+      <text class="hub" x="30" y="330">PLANT HUB</text><text class="hs" x="30" y="348">on-premise server</text>
+      <text class="hs" x="30" y="372">LAN 2 shop floor, LAN 1 users</text><text class="hs" x="30" y="392">RAID SSD storage</text>
+      <text class="cap" x="16" y="430">YOUR FACTORY NETWORK</text>
+      <path class="wire" stroke="#1F4A99" d="M170 410 V448 M8 448 H170 M8 448 V650 M8 478 H20 M8 534 H20 M8 590 H20 M8 646 H20"/>
+      <rect x="20" y="456" width="318" height="44" rx="10" fill="#fff" stroke="#F26B21"/><text class="t" x="36" y="476">Live dashboards</text><text class="s" x="36" y="492">every machine, live</text>
+      <rect x="20" y="512" width="318" height="44" rx="10" fill="#fff" stroke="#F26B21"/><text class="t" x="36" y="532">Mobile app</text><text class="s" x="36" y="548">role-based logins</text>
+      <rect x="20" y="568" width="318" height="44" rx="10" fill="#fff" stroke="#F26B21" stroke-dasharray="4 4"/><text class="t" x="36" y="588">WhatsApp and email</text><text class="s" x="36" y="604">optional add-on</text>
+      <rect x="20" y="624" width="318" height="44" rx="10" fill="#fff" stroke="#F26B21"/><text class="t" x="36" y="644">Built-in AI and MCP</text><text class="s" x="36" y="660">ready for AI tools</text>
+    </svg>
+    <div class="legend"><span class="lg-direct"><i></i>Direct</span><span class="lg-gw"><i class="gw"></i>Through a gateway, if needed</span></div>
+    <details class="textv"><summary>Text version of this diagram</summary>
+      <ul>
+        <li>Networked CNC machines with a supported protocol (for example FANUC FOCAS or OPC UA) connect to Plant Hub directly.</li>
+        <li>Older controls, moulding machines without a supported protocol, manual machines and welding sets connect through an M-Connect gateway (MCWHV5, MCHMIV5, MCTOUV5 or MCWHV6). No controller changes.</li>
+        <li>Plant Hub is the on-premise server on your factory network: LAN 2 for the shop floor, LAN 1 for users, and RAID SSD storage.</li>
+        <li>It feeds live dashboards, the mobile app with role-based logins, WhatsApp and email notifications as an optional add-on, and built-in AI with MCP tools.</li>
+      </ul>
+    </details>
+  </div>
+  <p style="margin-top:24px"><a class="tlink" href="./how-it-works/">Will it work with my machines? See how it works <span aria-hidden="true">→</span></a></p>
+</div>
+</section>
+
+<!-- 5 PLANT HUB -->
+<section class="sec cv" aria-labelledby="s4">
 <div class="wrap ph-g">
-  <div>
-    <h2 id="s4">Plant Hub runs M-Connect inside your factory network</h2>
+  <div class="fi">
+    <p class="eb">Plant Hub</p>
+    <h2 id="s4">It runs in your factory. You own it.</h2>
     <div class="rule" aria-hidden="true"></div>
-    <p class="lead">Plant Hub is the on-premise server that collects every machine’s data and runs M-Connect. Production data stays on your network, and you buy it as a one-time investment.</p>
-    <p style="margin-top:24px"><a class="tlink" href="./plant-hub/">How Plant Hub is sized and what it includes</a></p>
+    <p class="lead">Plant Hub is the on-premise server that brings every machine’s data together and runs M-Connect inside your factory. Your production data stays on your network.</p>
+    <p class="own"><b>Own it.</b> One-time investment · 10 to 100+ machines per Plant Hub, added in blocks of 10 · notifications and cloud backup as optional add-ons.</p>
+    <p style="margin-top:24px"><a class="tlink" href="./plant-hub/">Explore Plant Hub <span aria-hidden="true">→</span></a></p>
   </div>
-  <ul class="plist">
-    <li><b>Capacity</b><span>10 to 100+ machines per Plant Hub, added in blocks of 10.</span></li>
-    <li><b>Network</b><span>Two LAN ports: one for your users, one for the shop floor.</span></li>
-    <li><b>Storage</b><span>SSD storage with RAID redundancy.</span></li>
-    <li><b>Setup</b><span>Plug-and-play, with no complex IT setup.</span></li>
-    <li><b>Add-ons</b><span>WhatsApp and email notifications, and cloud backup.</span></li>
-  </ul>
+  <div class="grid2 fi">
+    <div class="fcard"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 4l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><h3>On-premise</h3></div><p>Your production data stays on your own network, in your own factory.</p></div>
+    <div class="fcard"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="6" rx="1"/><rect x="14" y="3" width="7" height="6" rx="1"/><rect x="8.5" y="15" width="7" height="6" rx="1"/><path d="M6.5 9v3h11V9M12 12v3"/></svg><h3>Two LAN ports</h3></div><p>One for your users. One dedicated to the shop-floor connection.</p></div>
+    <div class="fcard"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="8" ry="2.5"/><path d="M4 5.5v6c0 1.4 3.6 2.5 8 2.5s8-1.1 8-2.5v-6M4 11.5v6c0 1.4 3.6 2.5 8 2.5s8-1.1 8-2.5v-6"/></svg><h3>SSD storage with RAID</h3></div><p>Fast and reliable, with built-in redundancy.</p></div>
+    <div class="fcard"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2v5M15 2v5M6 7h12v4a6 6 0 0 1-12 0zM12 17v5"/></svg><h3>Plug-and-play</h3></div><p>No complex IT setup.</p></div>
+  </div>
 </div>
 </section>
 
-<section class="sec cv" aria-labelledby="s5">
+<!-- 6 WHAT YOUR FACTORY GAINS -->
+<section class="sec" aria-labelledby="s5">
 <div class="wrap">
-  <div class="shead">
-    <h2 id="s5">What your team sees once the machines are connected</h2>
+  <div class="shead fi">
+    <p class="eb">What your factory gains</p>
+    <h2 id="s5">What you see once your machines are connected.</h2>
     <div class="rule" aria-hidden="true"></div>
   </div>
-  <div class="cols2" style="margin-top:32px">
-    <div><h3>Running and idle time</h3><p>For every machine, by shift, day or week, recorded automatically.</p></div>
-    <div><h3>Cycle time</h3><p>How long each job takes on each machine, so slow machines stand out.</p></div>
-    <div><h3>Operator performance</h3><p>Output and efficiency by operator and by shift.</p></div>
-    <div><h3>Mixed machine floors</h3><p>CNC, PLC and manual machines on the same screens, with no controller changes.</p></div>
+  <div class="grid3 fi">
+    <div class="fcard"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><h3>Running &amp; idle time</h3></div><p>Every machine, by shift, day or week, automatically.</p></div>
+    <div class="fcard"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18a8 8 0 1 1 16 0"/><path d="m12 18 4-6"/><path d="M8 18h8"/></svg><h3>True cycle time</h3></div><p>Know how long each job takes; spot slow machines.</p></div>
+    <div class="fcard"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.2a6.5 6.5 0 0 1 3.5 5.8"/></svg><h3>Operator performance</h3></div><p>Output and efficiency by person and by shift.</p></div>
+    <div class="fcard"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0 5 5L21 13l-8 8-3-3 8-8-1.3-1.3a4 4 0 0 1-5-5z" transform="rotate(0)"/><path d="M3 21l6-6"/></svg><h3>Preventive maintenance</h3></div><p>Scheduled tasks and service tickets, not breakdowns. <span class="tbc">To confirm</span></p></div>
+    <div class="fcard"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/></svg><h3>Paperless quality</h3></div><p>Digital checksheets and defect logs replace paper. <span class="tbc">To confirm</span></p></div>
+    <div class="fcard"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V11l5 3V11l5 3V7l8 4v10z"/><path d="M7 17h2M12 17h2M17 17h2"/></svg><h3>Works with your machines</h3></div><p>CNC, PLC and manual machines, with no controller changes.</p></div>
   </div>
-  <p style="margin-top:32px"><a class="tlink" href="./manufacturing-monitoring-software/">See the software platform</a></p>
+  <p style="margin-top:24px"><a class="tlink" href="./manufacturing-monitoring-software/">See the software platform <span aria-hidden="true">→</span></a></p>
 </div>
 </section>
 
-<section class="sec" aria-labelledby="s6">
+<!-- 7 SOLUTIONS -->
+<section class="sec cv sol" aria-labelledby="s6">
 <div class="wrap">
-  <div class="shead">
-    <h2 id="s6">Start with the problem you have today</h2>
+  <div class="shead fi">
+    <p class="eb">Solutions</p>
+    <h2 id="s6">Start with the problem you have today.</h2>
     <div class="rule" aria-hidden="true"></div>
   </div>
-  <ul class="plist sol" style="margin-top:32px">
-    <li><a href="./oee-monitoring-software/">OEE monitoring</a><p>Availability, performance and quality calculated automatically for each machine, on live OEE dashboards.</p></li>
-    <li><a href="./production-monitoring-software/">Production monitoring</a><p>Machine status, output and downtime against the plan, shift by shift.</p></li>
-    <li><a href="./manufacturing-execution-system/">MES</a><p>Work orders, machines and operators in one record, followed from plan to actual output.</p></li>
-  </ul>
+  <div class="grid3 fi">
+    <a class="lcard" href="./oee-monitoring-software/"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18a8 8 0 1 1 16 0"/><path d="m12 18 4-6"/><path d="M8 18h8"/></svg></span><h3>OEE monitoring</h3><p>Track availability, performance and quality on live OEE dashboards, calculated automatically, machine by machine.</p><span class="more">Explore OEE monitoring →</span></a>
+    <a class="lcard" href="./production-monitoring-software/"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V4M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-6"/></svg></span><h3>Production monitoring</h3><p>See machine status, output, downtime and production against target, shift by shift.</p><span class="more">Explore production monitoring →</span></a>
+    <a class="lcard" href="./manufacturing-execution-system/"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3.5 6 1.2 1.2L7 5M3.5 12l1.2 1.2L7 11M3.5 18l1.2 1.2L7 17"/></svg></span><h3>MES</h3><p>Connect work orders, machines and operators, and follow each order from plan to actual output.</p><span class="more">Explore MES →</span></a>
+  </div>
 </div>
 </section>
 
-<section class="sec cv" aria-labelledby="s7">
+<!-- 8 COMMON QUESTIONS -->
+<section class="sec" aria-labelledby="s7">
 <div class="wrap">
-  <div class="shead">
-    <h2 id="s7">Questions buyers ask first</h2>
+  <div class="shead fi">
+    <p class="eb">Common questions</p>
+    <h2 id="s7">What buyers ask us first.</h2>
     <div class="rule" aria-hidden="true"></div>
   </div>
-  <div class="faq">
+  <div class="faq fi">
     <details>
       <summary>Will M-Connect work with our machines?</summary>
-      <div class="a"><p>M-Connect works with CNC, PLC and manual machines, with no controller changes. Machines whose controller speaks a supported machine language (OPC UA, FANUC FOCAS, Mitsubishi MC Protocol, Siemens S7 OPC UA or EUROMAP 77) connect directly over your network. Older controls, manual machines and welding sets connect through an M-Connect gateway.</p><p>A free machine survey decides the route for each machine. <a href="./how-it-works/">How M-Connect connects your machines</a>.</p></div>
+      <div class="a"><p>M-Connect works with CNC, PLC and manual machines, with no controller changes. Machines whose controller speaks a supported machine language (OPC UA, FANUC FOCAS, Mitsubishi MC Protocol, Siemens S7 OPC UA or EUROMAP 77) connect directly over your network. Others, such as older controls, manual machines and welding sets, connect through an M-Connect gateway.</p><p>A free machine survey decides the route for each machine. <a href="./how-it-works/">How M-Connect connects your machines</a>.</p></div>
     </details>
     <details>
       <summary>Where is our production data stored?</summary>
-      <div class="a"><p>On Plant Hub, the on-premise server in your factory, on its RAID SSD storage. Your production data stays on your network.</p></div>
+      <div class="a"><p>On Plant Hub, the on-premise server in your factory, on its RAID SSD storage. Your production data stays on your network.</p><p>Data leaves the factory only for the add-ons and tools you switch on: WhatsApp and email notifications, cloud backup, and external AI tools connected through MCP. <span class="tbc">To confirm</span></p></div>
     </details>
     <details>
       <summary>How long does installation take?</summary>
-      <div class="a"><p>Installation follows five steps: survey, network plan, configuration, validation and go-live. Machines can be added gradually. <a href="./how-it-works/">See the steps</a>.</p></div>
+      <div class="a"><p>A standard deployment is running within 30 days, and machines can be added gradually without stopping production. <span class="tbc">To confirm</span></p><p>It follows five steps: survey, network plan, configure, validate and go live. <a href="./how-it-works/">See the steps</a>.</p></div>
     </details>
     <details>
       <summary>How is M-Connect priced?</summary>
@@ -406,25 +413,26 @@
       <div class="a"><p>Yes. The M-Connect mobile app runs on Android and iOS, with role-based logins, so operators, supervisors and managers each see their own view.</p></div>
     </details>
   </div>
-  <p style="margin-top:24px"><a class="tlink" href="./faq/">See all questions in the FAQ</a></p>
+  <p style="margin-top:24px"><a class="tlink" href="./faq/">See all questions in the FAQ <span aria-hidden="true">→</span></a></p>
 </div>
 </section>
 </main>
 
-<section class="band on-navy after-cv" aria-labelledby="sb">
+<section class="band on-navy " aria-labelledby="sb">
 <div class="wrap">
   <div>
+    <p class="eb">Request a demo</p>
     <h2 id="sb">See M-Connect sized to your machine count.</h2>
     <p>Tell us what’s on your floor and we’ll show you M-Connect running on machines like yours.</p>
     <div class="ctas">
-      <a class="btn btn-p" href="./request-demo/">Request a demo</a>
+      <a class="btn btn-p" href="./request-demo/">Request a demo <span aria-hidden="true">→</span></a>
       <a class="btn btn-wa" href="https://wa.me/917448295779"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>WhatsApp us</a>
     </div>
   </div>
   <div class="reach">
-    <span class="k">Call</span><a href="tel:+919788817888">+91 97888 17888</a>
-    <span class="k">Email</span><a href="mailto:sales@themaestro.in">sales@themaestro.in</a>
-    <span class="k">Hours</span>Mon–Sat, 9 AM–6 PM IST
+    <span class="k">CALL</span><a href="tel:+919788817888">+91 97888 17888</a>
+    <span class="k">EMAIL</span><a href="mailto:sales@themaestro.in">sales@themaestro.in</a>
+    <span class="k">HOURS</span>Mon–Sat, 9 AM–6 PM IST
   </div>
 </div>
 </section>
@@ -477,6 +485,8 @@ document.documentElement.classList.add('js');
 (function(){var b=document.getElementById('burger'),h=document.getElementById('hdr');
 b.addEventListener('click',function(){var o=h.classList.toggle('open');b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu');});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&h.classList.contains('open')){h.classList.remove('open');b.setAttribute('aria-expanded','false');b.focus();}});})();
+(function(){var els=document.querySelectorAll('.fi');if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){els.forEach(function(e){e.classList.add('in')});return;}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px'});els.forEach(function(e){io.observe(e)});})();
 </script>
 
 </body>

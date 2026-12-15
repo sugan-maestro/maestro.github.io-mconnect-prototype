@@ -6,22 +6,23 @@
 <meta name="theme-color" content="#1F4A99">
 <meta name="robots" content="noindex, nofollow">
 <title>How to Find the Bottleneck Machine in CNC Production</title>
-<meta name="description" content="Your slowest machine sets your output. How to find the true bottleneck in a multi-machine CNC shop using cycle time, queue and utilisation data, with a worked example.">
+<meta name="description" content="Your slowest machine sets your output. How to find the real bottleneck in a multi-machine CNC shop using cycle time, queue and utilisation data, with a worked example.">
 <link rel="canonical" href="https://mconnecti4.com/blogs/cnc-bottleneck-machine-analysis">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://mconnecti4.com/#organization", "name": "M-Connect by Maestro Technology", "url": "https://mconnecti4.com", "logo": "https://mconnecti4.com/assets/images/favicon.svg", "parentOrganization": {"@type": "Organization", "name": "Maestro Technology Services Pvt. Ltd."}, "address": {"@type": "PostalAddress", "streetAddress": "Site No. 4, Maestro Building, SP Garden, Sathy Road, Vilankurichi", "addressLocality": "Coimbatore", "postalCode": "641035", "addressRegion": "Tamil Nadu", "addressCountry": "IN"}, "sameAs": ["https://www.linkedin.com/company/maestrotech", "https://www.youtube.com/user/TheMaestrotechnology", "https://www.instagram.com/maestrotechnology/"]}, {"@type": "Article", "headline": "How to find the bottleneck machine in your CNC shop", "description": "Your slowest machine sets your output. How to find the true bottleneck in a multi-machine CNC shop using cycle time, queue and utilisation data, with a worked example.", "url": "https://mconnecti4.com/blogs/cnc-bottleneck-machine-analysis", "author": {"@id": "https://mconnecti4.com/#organization"}, "publisher": {"@id": "https://mconnecti4.com/#organization"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://mconnecti4.com/#organization", "name": "M-Connect by Maestro Technology", "url": "https://mconnecti4.com", "logo": "https://mconnecti4.com/assets/images/favicon.svg", "parentOrganization": {"@type": "Organization", "name": "Maestro Technology Services Pvt. Ltd."}, "address": {"@type": "PostalAddress", "streetAddress": "Site No. 4, Maestro Building, SP Garden, Sathy Road, Vilankurichi", "addressLocality": "Coimbatore", "postalCode": "641035", "addressRegion": "Tamil Nadu", "addressCountry": "IN"}, "sameAs": ["https://www.linkedin.com/company/maestrotech", "https://www.youtube.com/user/TheMaestrotechnology", "https://www.instagram.com/maestrotechnology/"]}, {"@type": "Article", "headline": "How to find the bottleneck machine in your CNC shop", "description": "Your slowest machine sets your output. How to find the real bottleneck in a multi-machine CNC shop using cycle time, queue and utilisation data, with a worked example.", "url": "https://mconnecti4.com/blogs/cnc-bottleneck-machine-analysis", "author": {"@id": "https://mconnecti4.com/#organization"}, "publisher": {"@id": "https://mconnecti4.com/#organization"}}]}</script>
 <link rel="preload" href="../../assets/fonts/Montserrat.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/OpenSans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/site.css">
 <style>
-/* ---- blog post ---- */
-.formula{font:600 16px/24px Montserrat,sans-serif;color:var(--ink);background:var(--panel);border-radius:8px;padding:12px 16px}
+/* ---- blog post additions ---- */
+.prose .dpanel{margin:28px 0 24px;padding:24px}
+.dtop{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.dtop .eb{margin:0}
+.formula{font:600 16px/24px Montserrat,sans-serif;color:var(--ink);background:var(--panel);border:1px solid var(--bd);border-radius:12px;padding:14px 18px}
 .ovx{overflow-x:auto}
-.prose figure.ex{margin:28px 0}
-.prose table.ex{margin:0;min-width:520px}
-.prose figure.ex p.ft{font:600 16px/24px Montserrat,sans-serif;color:var(--ink);margin:0 0 10px}
-.prose table.ex .hl{background:#FDEBDF;color:var(--ink);font-weight:600}
-.aside{gap:0;border-top:1px solid var(--bd);padding-top:20px}
-.aside p{margin:0 0 16px;font-size:15.5px;line-height:24px}
+.prose table.ex{background:#fff;margin:0;min-width:520px}
+.prose table.ex td.hl,.prose table.ex th.hl{background:#FDEBDF;color:var(--ink);font-weight:600}
+.prose .dpanel p.small{margin:12px 0 0}
+.aside .cblock p{margin:8px 0 16px;font-size:15.5px;line-height:24px}
 </style>
 </head>
 <body>
@@ -70,19 +71,21 @@
 <section class="hero plain" aria-labelledby="h1">
 <div class="wrap">
   <nav class="crumb" aria-label="Breadcrumb"><a href="../../">Home</a> / <a href="../../blogs/">Blog</a> / Bottleneck machine</nav>
+  <p class="eb">CNC optimisation</p>
   <h1 id="h1">How to find the bottleneck machine in your CNC shop</h1>
   <p class="lead measure" style="margin-top:22px">The bottleneck is the machine with the longest queue in front of it and the highest utilisation behind it, and in most CNC shops it is not the machine everyone blames.</p>
+  <div class="byline"><span><b>Author:</b> <span class="tbc">To confirm</span></span><span><b>Date:</b> <span class="tbc">To confirm</span></span><span>5 min read</span></div>
 </div>
 </section>
 
 <!-- ARTICLE -->
 <section class="sec" aria-labelledby="s1">
 <div class="wrap art-g">
-  <article class="prose">
+  <article class="prose fi">
     <h2 id="s1">The bottleneck problem in CNC production</h2>
     <p>Output for the whole line is capped by the bottleneck machine, so buying capacity anywhere else changes nothing. When one machine’s throughput is much lower than the rest, it restricts the output of the entire line.</p>
-    <p>It is hard to find because the two things you need to see it are the two things a production register does not record: the measured cycle time per part on each machine, and how long work waits between operations. Both come straight off the machine, through <a href="../../manufacturing-monitoring-software/">machine monitoring software</a> reading cycle time and machine signals.</p>
-    <p>For related reading, see <a href="../../blogs/machine-capacity-analysis/">how much capacity your existing machines are losing</a>, and how performance loss shows up in <a href="../../oee-monitoring-software/">OEE monitoring software</a>.</p>
+    <p>It is hard to find because the two things you need to see it are the two things a production register does not record: real cycle time per part on each machine, and how long work waits between operations. Both come straight off the machine, through <a href="../../manufacturing-monitoring-software/">machine monitoring software</a> reading cycle time and machine signals.</p>
+    <p>Related: <a href="../../blogs/machine-capacity-analysis/">how much capacity your existing machines are losing</a>, and how performance loss shows up in <a href="../../oee-monitoring-software/">OEE monitoring software</a>.</p>
 
     <h2>Production flow in multi-machine shops</h2>
     <p>Machining usually takes several operations, such as turning, milling, drilling and finishing. Each one adds to the final output. If one machine runs slower than the others, it limits the capacity of the whole line.</p>
@@ -97,10 +100,10 @@
     <p>Together these show which machine is holding the flow back. Comparing cycle time across machines points to the CNC that is limiting throughput.</p>
 
     <h2>A worked example</h2>
-    <figure class="ex">
-      <p class="ft">Three operations on one part (illustrative figures)</p>
+    <figure class="dpanel">
+      <div class="dtop"><p class="eb">Three operations, one part</p><span class="badge line">Illustrative</span></div>
       <div class="ovx"><table class="ex">
-        <caption class="sr">Three operations on one part (illustrative figures)</caption>
+        <caption class="sr">Worked example: cycle time, availability and effective throughput for three machines</caption>
         <thead><tr><th scope="col">Operation</th><th scope="col">Cycle time</th><th scope="col">Parts/hour at full run</th><th scope="col">Availability</th><th scope="col">Effective parts/hour</th></tr></thead>
         <tbody>
           <tr><th scope="row">Turning (CNC 1)</th><td>4 min</td><td>15</td><td>80%</td><td>12</td></tr>
@@ -108,14 +111,14 @@
           <tr><th scope="row">Drilling (CNC 3)</th><td>3 min</td><td>20</td><td>70%</td><td>14</td></tr>
         </tbody>
       </table></div>
-      <figcaption>Effective parts/hour = (60 ÷ cycle time) × availability. The figures are made up to show the method.</figcaption>
+      <p class="small">Effective parts/hour = (60 ÷ cycle time) × availability. Made-up figures to show the method.</p>
     </figure>
-    <p>Everyone blames the drilling machine: it has the lowest availability, at 70%, and it is often seen standing. But it can still make 14 parts an hour. The milling machine runs 90% of the time and makes only 9, so milling is the bottleneck.</p>
+    <p>Everyone blames the drilling machine: it has the lowest availability, at 70%, and it is often seen standing. But it can still make 14 parts an hour. The milling machine runs 90% of the time and makes only 9. That is the bottleneck.</p>
     <p>Over an 8-hour shift, the line can ship at most 9 × 8 = 72 parts. Turning feeds 12 an hour into milling, so the queue in front of the VMC grows by 3 parts every hour, about 24 parts by the end of the shift. Meanwhile drilling waits for work, which is why it looks idle.</p>
     <p>The data gives the answer the floor walk missed. Spending on drilling changes nothing. Cutting setup time or tool changes on the VMC, or moving some milling work to another machine, raises output for the whole line.</p>
 
     <h2>The machine signals you need</h2>
-    <p>Machine signal data shows how each machine performs over a shift. The important signals are:</p>
+    <p>Machine signal data shows how each machine really performs. The important signals are:</p>
     <ul>
       <li>Cycle start signals</li>
       <li>Cycle complete signals</li>
@@ -131,18 +134,36 @@
       <li>Machine comparison dashboards</li>
       <li>Live cycle time monitoring</li>
       <li>Throughput analytics</li>
+      <li>Bottleneck identification reports <span class="tbc">To confirm</span></li>
     </ul>
     <p>Because M-Connect compares machines live, a bottleneck becomes visible to supervisors as it forms, not at the end of the month.</p>
 
     <h2>What to do once you have found it</h2>
-    <p>Once the bottleneck is known, typical fixes are better production scheduling, balancing work across machines, shorter setups and better tool management.</p>
-    <p>Knowing the true constraint also leads to better investment decisions. Many factories can raise throughput by improving the equipment they already have before adding machines. Without accurate machine data, though, the bottleneck stays hidden, and the money goes to the machine everyone blames.</p>
+    <p>Once the bottleneck is known, typical fixes are:</p>
+    <ul>
+      <li>Better production scheduling</li>
+      <li>Balancing work across machines</li>
+      <li>Shorter setups</li>
+      <li>Better tool management</li>
+    </ul>
+
+    <h2>What it means for factory owners</h2>
+    <p>Knowing the real constraint leads to better investment decisions and better use of what you already have. Many factories can raise throughput by improving existing equipment before adding machines.</p>
+
+    <h2>Conclusion</h2>
+    <p>Without accurate machine data, bottlenecks stay hidden. Industrial IoT platforms like M-Connect give the visibility needed to find the constraint and raise output for the whole line.</p>
   </article>
 
-  <aside class="aside" aria-label="Related pages">
-    <p>To see availability and performance loss per machine, shift by shift, read about <a href="../../oee-monitoring-software/">OEE monitoring software</a>.</p>
-    <p>Next article: <a href="../../blogs/machine-capacity-analysis/">measure the capacity you already have</a>.</p>
-    <p><a class="btn btn-p" href="../../request-demo/">Request a demo</a></p>
+  <aside class="aside" aria-label="Related pages and next steps">
+    <div class="kf">
+      <dl>
+        <div><dt>Topic</dt><dd>CNC machines, bottleneck analysis, throughput</dd></div>
+        <div><dt>You’ll learn</dt><dd>The three metrics, a worked example, and the signals to capture</dd></div>
+      </dl>
+    </div>
+    <a class="lcard" href="../../oee-monitoring-software/"><p class="eb" style="margin:0">Related solution</p><h3>OEE monitoring software</h3><p>See availability and performance loss per machine, shift by shift.</p><span class="more">See OEE monitoring <span aria-hidden="true">→</span></span></a>
+    <div class="cblock"><span class="k">See it on your machines</span><p>We’ll show you cycle time and utilisation side by side on machines like yours.</p><a class="btn btn-p" href="../../request-demo/">Request a demo <span aria-hidden="true">→</span></a></div>
+    <a class="tlink" href="../../blogs/machine-capacity-analysis/">Next: measure the capacity you already have <span aria-hidden="true">→</span></a>
   </aside>
 </div>
 </section>
@@ -151,17 +172,18 @@
 <section class="band on-navy " aria-labelledby="sb">
 <div class="wrap">
   <div>
+    <p class="eb">Request a demo</p>
     <h2 id="sb">Find the bottleneck on your own floor.</h2>
     <p>Tell us your machines and operations. We’ll show you cycle time and utilisation side by side, machine by machine.</p>
     <div class="ctas">
-      <a class="btn btn-p" href="../../request-demo/">Request a demo</a>
+      <a class="btn btn-p" href="../../request-demo/">Request a demo <span aria-hidden="true">→</span></a>
       <a class="btn btn-wa" href="https://wa.me/917448295779"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>WhatsApp us</a>
     </div>
   </div>
   <div class="reach">
-    <span class="k">Call</span><a href="tel:+919788817888">+91 97888 17888</a>
-    <span class="k">Email</span><a href="mailto:sales@themaestro.in">sales@themaestro.in</a>
-    <span class="k">Hours</span>Mon–Sat, 9 AM–6 PM IST
+    <span class="k">CALL</span><a href="tel:+919788817888">+91 97888 17888</a>
+    <span class="k">EMAIL</span><a href="mailto:sales@themaestro.in">sales@themaestro.in</a>
+    <span class="k">HOURS</span>Mon–Sat, 9 AM–6 PM IST
   </div>
 </div>
 </section>
@@ -214,6 +236,8 @@ document.documentElement.classList.add('js');
 (function(){var b=document.getElementById('burger'),h=document.getElementById('hdr');
 b.addEventListener('click',function(){var o=h.classList.toggle('open');b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu');});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&h.classList.contains('open')){h.classList.remove('open');b.setAttribute('aria-expanded','false');b.focus();}});})();
+(function(){var els=document.querySelectorAll('.fi');if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){els.forEach(function(e){e.classList.add('in')});return;}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px'});els.forEach(function(e){io.observe(e)});})();
 </script>
 
 </body>
