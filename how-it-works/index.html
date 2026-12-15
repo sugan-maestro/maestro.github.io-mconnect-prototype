@@ -91,91 +91,112 @@
     <div class="rule" aria-hidden="true"></div>
     <p class="lead measure">Plant Hub is the on-premise server that runs M-Connect in your factory. Each machine reaches it directly or through a gateway. Either way, you see the same dashboards.</p>
   </div>
-  <div class="dpanel fi">
-    <svg class="d-desk" viewBox="0 0 1100 400" role="img" aria-labelledby="dgT dgD">
-      <title id="dgT">How M-Connect connects your machines</title>
-      <desc id="dgD">Compatible machines connect directly to Plant Hub over your network. Other machines, such as older controls, manual machines and welding sets, connect through an M-Connect gateway. Plant Hub then serves live dashboards, the mobile app and alerts.</desc>
-      <defs>
-        <marker id="ao" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#F26B21"/></marker>
-        <marker id="an" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#1F4A99"/></marker>
-      </defs>
-      <!-- compatible machines -->
-      <rect x="10" y="30" width="270" height="112" rx="12" fill="#fff" stroke="#E2E3E4"/>
-      <g fill="none" stroke="#F26B21" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" transform="translate(134 46)"><rect x="0" y="0" width="22" height="16" rx="2"/><path d="M5 20h12M11 16v4"/></g>
-      <text x="145" y="94" text-anchor="middle" font-family="Montserrat" font-weight="700" font-size="16" fill="#1F2328">Compatible machines</text>
-      <text x="145" y="116" text-anchor="middle" font-family="Open Sans" font-size="13" fill="#6D6F73">CNC &amp; PLC with a supported</text>
-      <text x="145" y="133" text-anchor="middle" font-family="Open Sans" font-size="13" fill="#6D6F73">language, switched on</text>
-      <!-- other machines -->
-      <rect x="10" y="250" width="270" height="112" rx="12" fill="#fff" stroke="#E2E3E4"/>
-      <g fill="none" stroke="#1F4A99" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" transform="translate(134 266)"><rect x="0" y="0" width="22" height="16" rx="2"/><path d="M5 20h12M11 16v4"/></g>
-      <text x="145" y="314" text-anchor="middle" font-family="Montserrat" font-weight="700" font-size="16" fill="#1F2328">Other machines</text>
-      <text x="145" y="336" text-anchor="middle" font-family="Open Sans" font-size="13" fill="#6D6F73">older controls, manual machines,</text>
-      <text x="145" y="353" text-anchor="middle" font-family="Open Sans" font-size="13" fill="#6D6F73">welding sets</text>
-      <!-- direct path -->
-      <path d="M280 86 C 400 86, 470 116, 540 162" fill="none" stroke="#F26B21" stroke-width="2.5" marker-end="url(#ao)"/>
-      <text x="318" y="68" font-family="Montserrat" font-weight="700" font-size="12" letter-spacing="1.2" fill="#C4480C">DIRECT</text>
-      <text x="374" y="68" font-family="Open Sans" font-size="12.5" fill="#3F454B">over your network</text>
-      <!-- gateway path -->
-      <path class="dash" d="M280 306 L 356 306" fill="none" stroke="#1F4A99" stroke-width="2" stroke-dasharray="6 4"/>
-      <polygon points="400,262 438,284 438,328 400,350 362,328 362,284" fill="#1F4A99"/>
-      <text x="400" y="304" text-anchor="middle" font-family="Montserrat" font-weight="700" font-size="11" letter-spacing="1" fill="#fff">GATEWAY</text>
-      <text x="400" y="320" text-anchor="middle" font-family="Open Sans" font-size="10.5" fill="#DCE3F2">if needed</text>
-      <text x="400" y="376" text-anchor="middle" font-family="Open Sans" font-size="12.5" fill="#3F454B">reads the machine’s signals</text>
-      <path class="dash" d="M442 306 C 486 306, 514 292, 548 268" fill="none" stroke="#1F4A99" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#an)"/>
-      <!-- hub -->
-      <circle cx="620" cy="215" r="104" fill="none" stroke="#1F4A99" stroke-opacity=".25" stroke-dasharray="3 5"/>
-      <circle cx="620" cy="215" r="86" fill="#1F4A99"/>
-      <g fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" transform="translate(609 160)"><rect x="0" y="0" width="22" height="26" rx="3"/><path d="M5 7h12M5 13h12M5 19h6"/></g>
-      <text x="620" y="222" text-anchor="middle" font-family="Montserrat" font-weight="700" font-size="17" letter-spacing="1.5" fill="#fff">PLANT HUB</text>
-      <text x="620" y="244" text-anchor="middle" font-family="Open Sans" font-size="12.5" fill="#DCE3F2">on-premise</text>
+  <div class="dpanel hubd">
+    <svg class="d-desk" viewBox="-12 26 844 412" role="img" aria-labelledby="dgT dgD">
+      <title id="dgT">How M-Connect works</title>
+      <desc id="dgD">Five machines connect to Plant Hub: two networked CNCs directly, three through M-Connect gateways. Plant Hub sits on your factory network and feeds live dashboards, the mobile app, WhatsApp and email notifications as an add-on, and built-in AI with MCP tools.</desc>
+      <!-- your factory network -->
+      <rect x="372" y="96" width="236" height="338" rx="16" fill="#fff" fill-opacity=".4" stroke="#1F4A99" stroke-opacity=".35" stroke-dasharray="4 5"/>
+      <text class="cap" x="388" y="118">YOUR FACTORY NETWORK</text>
+      <!-- direct wires -->
+      <g class="k-direct">
+        <path class="wire" stroke="#F26B21" d="M160 64 C290 64 300 190 400 190"/>
+        <path class="wire" stroke="#F26B21" d="M160 146 C290 146 300 227 400 227"/>
+        <text class="cap or" x="236" y="58">DIRECT</text>
+      </g>
+      <!-- gateway wires: the only moving lines -->
+      <g class="k-gw">
+        <path class="wire dash" stroke="#9AA1AC" stroke-dasharray="5 5" d="M160 228 H214"/>
+        <path class="wire dash" stroke="#9AA1AC" stroke-dasharray="5 5" d="M298 228 C340 228 350 264 400 264"/>
+        <path class="wire dash" stroke="#1F4A99" stroke-dasharray="5 5" d="M160 310 H214"/>
+        <path class="wire dash" stroke="#1F4A99" stroke-dasharray="5 5" d="M298 310 C340 310 350 301 400 301"/>
+        <path class="wire dash" stroke="#1F4A99" stroke-dasharray="5 5" d="M160 392 H214"/>
+        <path class="wire dash" stroke="#1F4A99" stroke-dasharray="5 5" d="M298 392 C340 392 350 338 400 338"/>
+        <text class="cap" x="214" y="204">GATEWAY</text>
+      </g>
+      <!-- outputs -->
+      <g>
+        <path class="wire" stroke="#1F4A99" d="M584 265 C620 265 600 144 650 144"/>
+        <path class="wire" stroke="#1F4A99" d="M584 265 C620 265 600 224 650 224"/>
+        <path class="wire" stroke="#1F4A99" d="M584 265 C620 265 600 304 650 304"/>
+        <path class="wire" stroke="#1F4A99" d="M584 265 C620 265 600 384 650 384"/>
+      </g>
+      <!-- machines -->
+      <g class="k-direct">
+        <rect x="0" y="40" width="160" height="48" rx="10" fill="#fff" stroke="#E2E3E4"/><circle cx="16" cy="58" r="4" fill="#22A55B"/>
+        <text class="t" x="28" y="62">CNC-001</text><text class="s" x="16" y="78">networked CNC, running</text>
+        <rect x="0" y="122" width="160" height="48" rx="10" fill="#fff" stroke="#E2E3E4"/><circle cx="16" cy="140" r="4" fill="#22A55B"/>
+        <text class="t" x="28" y="144">VMC-002</text><text class="s" x="16" y="160">networked CNC, running</text>
+      </g>
+      <g class="k-gw">
+        <rect x="0" y="204" width="160" height="48" rx="10" fill="#fff" stroke="#E2E3E4"/><circle cx="16" cy="222" r="4" fill="#9AA1AC"/>
+        <text class="t" x="28" y="226">LSR-002</text><text class="s" x="16" y="242">older control, offline</text>
+        <rect x="0" y="286" width="160" height="48" rx="10" fill="#fff" stroke="#E2E3E4"/><circle cx="16" cy="304" r="4" fill="#E5484D"/>
+        <text class="t" x="28" y="308">MOULD-001</text><text class="s" x="16" y="324">moulding machine, stopped</text>
+        <rect x="0" y="368" width="160" height="48" rx="10" fill="#fff" stroke="#E2E3E4"/><circle cx="16" cy="386" r="4" fill="#22A55B"/>
+        <text class="t" x="28" y="390">WELD-003</text><text class="s" x="16" y="406">welding set, running</text>
+        <a href="../industrial-iot-gateways/" aria-label="MCWHV5 gateway"><rect class="chip" x="214" y="214" width="84" height="28" rx="14"/><text class="g" x="256" y="232">MCWHV5</text></a>
+        <a href="../industrial-iot-gateways/" aria-label="MCHMIV5 gateway"><rect class="chip" x="214" y="296" width="84" height="28" rx="14"/><text class="g" x="256" y="314">MCHMIV5</text></a>
+        <a href="../industrial-iot-gateways/" aria-label="MCWHV6 gateway"><rect class="chip" x="214" y="378" width="84" height="28" rx="14"/><text class="g" x="256" y="396">MCWHV6</text></a>
+      </g>
+      <!-- Plant Hub -->
+      <g>
+        <rect x="400" y="150" width="180" height="230" rx="14" fill="#1F4A99"/>
+        <text class="hub" x="420" y="182">PLANT HUB</text>
+        <text class="hs" x="420" y="200">on-premise server</text>
+        <rect class="port" x="396" y="186" width="8" height="8" rx="2"/><rect class="port" x="396" y="223" width="8" height="8" rx="2"/>
+        <rect class="port" x="396" y="260" width="8" height="8" rx="2"/><rect class="port" x="396" y="297" width="8" height="8" rx="2"/>
+        <rect class="port" x="396" y="334" width="8" height="8" rx="2"/><rect class="port" x="576" y="261" width="8" height="8" rx="2"/>
+        <text class="hl" x="414" y="262">LAN 2</text><text class="hs" x="414" y="276">shop floor</text>
+        <text class="hl" x="566" y="262" text-anchor="end">LAN 1</text><text class="hs" x="566" y="276" text-anchor="end">users</text>
+        <rect x="420" y="318" width="64" height="32" rx="6" fill="none" stroke="#8FA9DA"/><rect x="496" y="318" width="64" height="32" rx="6" fill="none" stroke="#8FA9DA"/>
+        <text class="hs" x="452" y="338" text-anchor="middle">SSD</text><text class="hs" x="528" y="338" text-anchor="middle">SSD</text>
+        <text class="hs" x="420" y="368">RAID, redundant storage</text>
+      </g>
       <!-- what you see -->
-      <text x="830" y="138" font-family="Montserrat" font-weight="700" font-size="11.5" letter-spacing="1.2" fill="#C4480C">WHAT YOU SEE</text>
-      <g font-family="Montserrat" font-weight="600" font-size="13.5" fill="#1F2328">
-        <rect x="830" y="150" width="260" height="40" rx="20" fill="#fff" stroke="#F26B21" stroke-width="1.5"/><text x="850" y="175">Live dashboards</text>
-        <rect x="830" y="198" width="260" height="40" rx="20" fill="#fff" stroke="#F26B21" stroke-width="1.5"/><text x="850" y="223">Mobile app</text>
-        <rect x="830" y="246" width="260" height="40" rx="20" fill="#fff" stroke="#F26B21" stroke-width="1.5"/><text x="850" y="271">WhatsApp &amp; email alerts (add-on)</text>
-      </g>
-      <g fill="none" stroke="#F26B21" stroke-width="2">
-        <path d="M700 185 C 750 172, 780 170, 822 170" marker-end="url(#ao)"/>
-        <path d="M706 216 L 822 218" marker-end="url(#ao)"/>
-        <path d="M700 246 C 750 260, 780 266, 822 266" marker-end="url(#ao)"/>
+      <g>
+        <rect x="650" y="118" width="172" height="52" rx="10" fill="#fff" stroke="#F26B21"/><text class="t" x="666" y="140">Live dashboards</text><text class="s" x="666" y="157">every machine, live</text>
+        <rect x="650" y="198" width="172" height="52" rx="10" fill="#fff" stroke="#F26B21"/><text class="t" x="666" y="220">Mobile app</text><text class="s" x="666" y="237">role-based logins</text>
+        <rect x="650" y="278" width="172" height="52" rx="10" fill="#fff" stroke="#F26B21" stroke-dasharray="4 4"/><text class="t" x="666" y="300">WhatsApp and email</text><text class="s" x="666" y="317">optional add-on</text>
+        <rect x="650" y="358" width="172" height="52" rx="10" fill="#fff" stroke="#F26B21"/><text class="t" x="666" y="380">Built-in AI and MCP</text><text class="s" x="666" y="397">ready for AI tools</text>
       </g>
     </svg>
-    <svg class="d-mob" viewBox="0 0 340 520" role="img" aria-labelledby="dmT">
-      <title id="dmT">How M-Connect connects your machines, top to bottom: compatible machines connect directly, other machines connect through a gateway, both into Plant Hub, which serves dashboards, the mobile app and alerts.</title>
-      <defs><marker id="ao2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#F26B21"/></marker><marker id="an2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#1F4A99"/></marker></defs>
-      <rect x="6" y="4" width="156" height="84" rx="12" fill="#fff" stroke="#E2E3E4"/>
-      <text x="84" y="32" text-anchor="middle" font-family="Montserrat" font-weight="700" font-size="13.5" fill="#1F2328">Compatible</text>
-      <text x="84" y="52" text-anchor="middle" font-family="Open Sans" font-size="11.5" fill="#6D6F73">CNC &amp; PLC with a</text>
-      <text x="84" y="69" text-anchor="middle" font-family="Open Sans" font-size="11.5" fill="#6D6F73">supported language</text>
-      <rect x="178" y="4" width="156" height="84" rx="12" fill="#fff" stroke="#E2E3E4"/>
-      <text x="256" y="32" text-anchor="middle" font-family="Montserrat" font-weight="700" font-size="13.5" fill="#1F2328">Other machines</text>
-      <text x="256" y="52" text-anchor="middle" font-family="Open Sans" font-size="11.5" fill="#6D6F73">older, manual,</text>
-      <text x="256" y="69" text-anchor="middle" font-family="Open Sans" font-size="11.5" fill="#6D6F73">welding sets</text>
-      <path d="M84 88 C 84 140, 104 170, 124 196" fill="none" stroke="#F26B21" stroke-width="2.5" marker-end="url(#ao2)"/>
-      <text x="20" y="150" font-family="Montserrat" font-weight="700" font-size="11" letter-spacing="1" fill="#C4480C">DIRECT</text>
-      <path class="dash" d="M256 88 V 108" fill="none" stroke="#1F4A99" stroke-width="2" stroke-dasharray="6 4"/>
-      <polygon points="256,110 284,126 284,158 256,174 228,158 228,126" fill="#1F4A99"/>
-      <text x="256" y="141" text-anchor="middle" font-family="Montserrat" font-weight="700" font-size="9.5" fill="#fff">GATEWAY</text>
-      <text x="256" y="154" text-anchor="middle" font-family="Open Sans" font-size="9" fill="#DCE3F2">if needed</text>
-      <path class="dash" d="M246 176 C 236 190, 226 198, 216 206" fill="none" stroke="#1F4A99" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#an2)"/>
-      <circle cx="170" cy="262" r="62" fill="#1F4A99"/>
-      <text x="170" y="267" text-anchor="middle" font-family="Montserrat" font-weight="700" font-size="15" letter-spacing="1.2" fill="#fff">PLANT HUB</text>
-      <text x="170" y="286" text-anchor="middle" font-family="Open Sans" font-size="11.5" fill="#DCE3F2">on-premise</text>
-      <path d="M170 324 V 354" stroke="#F26B21" stroke-width="2" marker-end="url(#ao2)"/>
-      <text x="20" y="380" font-family="Montserrat" font-weight="700" font-size="11" letter-spacing="1" fill="#C4480C">WHAT YOU SEE</text>
-      <g font-family="Montserrat" font-weight="600" font-size="12.5" fill="#1F2328">
-        <rect x="20" y="390" width="300" height="34" rx="17" fill="#fff" stroke="#F26B21" stroke-width="1.5"/><text x="38" y="412">Live dashboards</text>
-        <rect x="20" y="430" width="300" height="34" rx="17" fill="#fff" stroke="#F26B21" stroke-width="1.5"/><text x="38" y="452">Mobile app</text>
-        <rect x="20" y="470" width="300" height="34" rx="17" fill="#fff" stroke="#F26B21" stroke-width="1.5"/><text x="38" y="492">WhatsApp &amp; email alerts (add-on)</text>
+    <svg class="d-mob" viewBox="0 0 340 694" role="img" aria-labelledby="dmT">
+      <title id="dmT">How M-Connect works: two networked CNCs connect to Plant Hub directly and three machines through gateways. Plant Hub feeds dashboards, the mobile app, notifications and AI tools.</title>
+      <g class="k-direct">
+        <path class="wire" stroke="#F26B21" d="M150 34 H296 V300"/><path class="wire" stroke="#F26B21" d="M150 88 H296"/>
+        <text class="cap or" x="190" y="26">DIRECT</text>
+        <rect x="0" y="12" width="150" height="44" rx="10" fill="#fff" stroke="#E2E3E4"/><circle cx="14" cy="28" r="4" fill="#22A55B"/><text class="t" x="26" y="32">CNC-001</text><text class="s" x="14" y="48">networked CNC</text>
+        <rect x="0" y="66" width="150" height="44" rx="10" fill="#fff" stroke="#E2E3E4"/><circle cx="14" cy="82" r="4" fill="#22A55B"/><text class="t" x="26" y="86">VMC-002</text><text class="s" x="14" y="102">networked CNC</text>
       </g>
+      <g class="k-gw">
+        <path class="wire dash" stroke="#1F4A99" stroke-dasharray="5 5" d="M150 152 H320 V300"/><path class="wire dash" stroke="#1F4A99" stroke-dasharray="5 5" d="M150 206 H320"/><path class="wire dash" stroke="#1F4A99" stroke-dasharray="5 5" d="M150 260 H320"/>
+        <text class="cap" x="172" y="134">GATEWAY</text>
+        <rect x="0" y="130" width="150" height="44" rx="10" fill="#fff" stroke="#E2E3E4"/><circle cx="14" cy="146" r="4" fill="#9AA1AC"/><text class="t" x="26" y="150">LSR-002</text><text class="s" x="14" y="166">older control</text>
+        <rect x="0" y="184" width="150" height="44" rx="10" fill="#fff" stroke="#E2E3E4"/><circle cx="14" cy="200" r="4" fill="#E5484D"/><text class="t" x="26" y="204">MOULD-001</text><text class="s" x="14" y="220">moulding machine</text>
+        <rect x="0" y="238" width="150" height="44" rx="10" fill="#fff" stroke="#E2E3E4"/><circle cx="14" cy="254" r="4" fill="#22A55B"/><text class="t" x="26" y="258">WELD-003</text><text class="s" x="14" y="274">welding set</text>
+        <a href="../industrial-iot-gateways/" aria-label="MCWHV5 gateway"><rect class="chip" x="172" y="140" width="84" height="24" rx="12"/><text class="g" x="214" y="156">MCWHV5</text></a>
+        <a href="../industrial-iot-gateways/" aria-label="MCHMIV5 gateway"><rect class="chip" x="172" y="194" width="84" height="24" rx="12"/><text class="g" x="214" y="210">MCHMIV5</text></a>
+        <a href="../industrial-iot-gateways/" aria-label="MCWHV6 gateway"><rect class="chip" x="172" y="248" width="84" height="24" rx="12"/><text class="g" x="214" y="264">MCWHV6</text></a>
+      </g>
+      <rect x="2" y="292" width="336" height="146" rx="14" fill="#fff" fill-opacity=".4" stroke="#1F4A99" stroke-opacity=".35" stroke-dasharray="4 5"/>
+      <rect x="14" y="300" width="312" height="110" rx="12" fill="#1F4A99"/>
+      <text class="hub" x="30" y="330">PLANT HUB</text><text class="hs" x="30" y="348">on-premise server</text>
+      <text class="hs" x="30" y="372">LAN 2 shop floor, LAN 1 users</text><text class="hs" x="30" y="392">RAID SSD storage</text>
+      <text class="cap" x="16" y="430">YOUR FACTORY NETWORK</text>
+      <path class="wire" stroke="#1F4A99" d="M170 410 V448 M8 448 H170 M8 448 V650 M8 478 H20 M8 534 H20 M8 590 H20 M8 646 H20"/>
+      <rect x="20" y="456" width="318" height="44" rx="10" fill="#fff" stroke="#F26B21"/><text class="t" x="36" y="476">Live dashboards</text><text class="s" x="36" y="492">every machine, live</text>
+      <rect x="20" y="512" width="318" height="44" rx="10" fill="#fff" stroke="#F26B21"/><text class="t" x="36" y="532">Mobile app</text><text class="s" x="36" y="548">role-based logins</text>
+      <rect x="20" y="568" width="318" height="44" rx="10" fill="#fff" stroke="#F26B21" stroke-dasharray="4 4"/><text class="t" x="36" y="588">WhatsApp and email</text><text class="s" x="36" y="604">optional add-on</text>
+      <rect x="20" y="624" width="318" height="44" rx="10" fill="#fff" stroke="#F26B21"/><text class="t" x="36" y="644">Built-in AI and MCP</text><text class="s" x="36" y="660">ready for AI tools</text>
     </svg>
-    <div class="legend" aria-hidden="true"><span><i></i>Direct</span><span><i class="gw"></i>Through a gateway, if needed</span></div>
+    <div class="legend"><span class="lg-direct"><i></i>Direct</span><span class="lg-gw"><i class="gw"></i>Through a gateway, if needed</span></div>
     <details class="textv"><summary>Text version of this diagram</summary>
       <ul>
-        <li>Compatible machines (CNC and PLC controls with a supported machine language that is switched on) connect directly to Plant Hub over your network.</li>
-        <li>Other machines, such as older controls, manual machines and welding sets, connect through an M-Connect gateway. The gateway reads the machine’s signals and passes them to Plant Hub.</li>
-        <li>Plant Hub runs M-Connect on site and serves live dashboards, the mobile app, and WhatsApp and email alerts (add-on).</li>
+        <li>Networked CNC machines with a supported protocol (for example FANUC FOCAS or OPC UA) connect to Plant Hub directly.</li>
+        <li>Older controls, moulding machines without a supported protocol, manual machines and welding sets connect through an M-Connect gateway (MCWHV5, MCHMIV5, MCTOUV5 or MCWHV6). No controller changes.</li>
+        <li>Plant Hub is the on-premise server on your factory network: LAN 2 for the shop floor, LAN 1 for users, and RAID SSD storage.</li>
+        <li>It feeds live dashboards, the mobile app with role-based logins, WhatsApp and email notifications as an optional add-on, and built-in AI with MCP tools.</li>
       </ul>
     </details>
   </div>
@@ -200,11 +221,11 @@
         <tr><th scope="row">OPC UA<span>Open industrial standard</span></th>
           <td data-l="Usually found on">Many newer CNC controls, PLCs and machines.</td>
           <td data-l="What it reads">The values the machine maker publishes, such as machine status and part counts.</td>
-          <td data-l="What to check">The machine has an OPC UA server and it is switched on. On some machines it is a paid option. <span class="tbc">To confirm</span></td></tr>
+          <td data-l="What to check">The machine has an OPC UA server and it is switched on. On some machines it is a paid option.</td></tr>
         <tr><th scope="row">FANUC FOCAS<span>FANUC CNC controls</span></th>
           <td data-l="Usually found on">CNC machines with a FANUC control.</td>
-          <td data-l="What it reads">Machine status, such as running, idle and alarms, plus part counts and the active program. <span class="tbc">To confirm</span></td>
-          <td data-l="What to check">The control’s Ethernet port is connected and FOCAS is enabled. Some older controls may need an option added. <span class="tbc">To confirm</span></td></tr>
+          <td data-l="What it reads">Machine status, such as running, idle and alarms, plus part counts and the active program.</td>
+          <td data-l="What to check">The control’s Ethernet port is connected and FOCAS is enabled. Some older controls may need an option added.</td></tr>
         <tr><th scope="row">Mitsubishi MC Protocol<span>Mitsubishi PLCs</span></th>
           <td data-l="Usually found on">Machines run by a Mitsubishi PLC.</td>
           <td data-l="What it reads">The PLC values that hold the machine’s status and counts.</td>
@@ -212,15 +233,15 @@
         <tr><th scope="row">Siemens S7 OPC UA<span>Siemens S7 PLCs</span></th>
           <td data-l="Usually found on">Machines run by a Siemens S7 PLC.</td>
           <td data-l="What it reads">The PLC values made available through its OPC UA server.</td>
-          <td data-l="What to check">The PLC model supports OPC UA, the server is switched on in the PLC program, and any licence it needs is in place. <span class="tbc">To confirm</span></td></tr>
+          <td data-l="What to check">The PLC model supports OPC UA, the server is switched on in the PLC program, and any licence it needs is in place.</td></tr>
         <tr><th scope="row">EUROMAP 77<span>Injection moulding standard</span></th>
           <td data-l="Usually found on">Injection moulding machines.</td>
           <td data-l="What it reads">Machine status and moulding cycle and job information, in a standard format.</td>
-          <td data-l="What to check">The machine supports EUROMAP 77. On many machines it is an option from the machine maker. <span class="tbc">To confirm</span></td></tr>
+          <td data-l="What to check">The machine supports EUROMAP 77. On many machines it is an option from the machine maker.</td></tr>
       </tbody>
     </table>
   </div>
-  <div class="tnote fi"><span class="badge line">Draft · rows marked “to confirm” need checking with the product team</span><span class="small">Not on the list? The machine can still connect, through a gateway.</span></div>
+  <div class="tnote fi"><span class="small">Not on the list? The machine can still connect, through a gateway.</span></div>
 </div>
 </section>
 
@@ -409,7 +430,7 @@
       <a href="https://www.instagram.com/maestrotechnology/" aria-label="Maestro on Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
     </span>
   </div>
-  <span class="concept">Concept site for review, not the live site. Phone and WhatsApp numbers follow the MD’s decision 1.</span>
+  <span class="concept">Concept site for review, not the live site.</span>
 </div>
 </footer>
 
