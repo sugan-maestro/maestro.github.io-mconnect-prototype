@@ -26,7 +26,7 @@ q('main h1:not(.seo):not(.sr), .display, main h2:not(.sr), .band h2').forEach(fu
 
 /* 2. hero enters on load */
 q('.hero .wrap > *:not(h1):not(.hv):not(.hero-g):not(.hero-pad), .hero .hv > div > *:not(h1):not(.display), .hero .hv > figure, .hero .hero-g > * > *:not(h1)').forEach(function(e,i){
-  if(e.closest('.kt'))return;e.classList.add('hrv');e.style.setProperty('--d',(0.12+i*0.08).toFixed(2)+'s');e.classList.remove('fi');});
+  if(e.closest('.kt'))return;e.classList.add('hrv');e.style.setProperty('--d',(0.04+i*0.05).toFixed(2)+'s');e.classList.remove('fi');});
 
 /* 3. hero screen: 3D view that flattens as you scroll */
 var hf=d.querySelector('.hero .hv .frame, .hero .frame');
