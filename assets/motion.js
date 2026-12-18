@@ -17,7 +17,7 @@ root.classList.add('mo');
 
 /* 1. kinetic headings: split into words (the HTML source keeps plain text for search engines) */
 function split(el){var i=0;(function walk(n){[].slice.call(n.childNodes).forEach(function(c){
-  if(c.nodeType===3){var f=d.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(function(p){if(!p)return;
+  if(c.nodeType===3){var f=d.createDocumentFragment();c.textContent.split(/(\s+)|(?<=[-\u2010\u2013\u2014\/])(?=\S)/).forEach(function(p){if(!p)return;
     if(/^\s+$/.test(p)){f.appendChild(d.createTextNode(p));return;}
     var o=d.createElement('span'),s=d.createElement('span');o.className='w';s.textContent=p;s.style.setProperty('--i',i++);o.appendChild(s);f.appendChild(o);});
     n.replaceChild(f,c);}

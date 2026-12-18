@@ -5,20 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#1F4A99">
 <meta name="robots" content="noindex, nofollow">
-<title>Welding Machine Monitoring Case Study | Bull Machines</title>
-<meta name="description" content="Bull Machines, Coimbatore, could not tell how long its welding machines actually welded. How arc-on monitoring turned estimated utilisation into a measured, shift-wise number.">
+<title>Welding Machine Arc-On Time Monitoring | Bull Machines Case Study</title>
+<meta name="description" content="How Bull Machines replaced estimated welding utilisation with measured arc-on and idle time, using M-Connect gateways, a central dashboard and automatic shift-wise reports.">
 <link rel="canonical" href="https://mconnecti4.com/case-studies/welding-machine-digital-monitoring">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://mconnecti4.com/#organization", "name": "M-Connect by Maestro Technology", "url": "https://mconnecti4.com", "logo": "https://mconnecti4.com/assets/images/favicon.svg", "parentOrganization": {"@type": "Organization", "name": "Maestro Technology Services Pvt. Ltd."}, "address": {"@type": "PostalAddress", "streetAddress": "Site No. 4, Maestro Building, SP Garden, Sathy Road, Vilankurichi", "addressLocality": "Coimbatore", "postalCode": "641035", "addressRegion": "Tamil Nadu", "addressCountry": "IN"}, "sameAs": ["https://www.linkedin.com/company/maestrotech", "https://www.youtube.com/user/TheMaestrotechnology", "https://www.instagram.com/maestrotechnology/"]}]}</script>
 <link rel="preload" href="../../assets/fonts/Montserrat.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/OpenSans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/site.css">
-<style>.st-side{display:grid;gap:16px}.st-side .logos{margin-top:0}.st-side .slot{min-height:240px}.dtop{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}.dtop .eb{margin:0}.shift-g{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:start}.shift-g .slot{min-height:320px;background:#fff}@media (max-width:900px){.shift-g{grid-template-columns:minmax(0,1fr);gap:24px}}</style>
+
 <script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/maestro.github.io-mconnect-prototype/*"},"eagerness":"moderate"}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<!-- Release B menu (final): Product, Solutions, Customers, Resources, About, Contact, phone, one orange button -->
+<!-- Menu after MD feedback 18 Dec: Product, Solutions, Resources (Case studies, Digital transformation...), About, Contact, phone, one orange button -->
 <header class="hdr" id="hdr">
 <div class="wrap">
   <a class="logo" href="../../" aria-label="M-Connect home"><img src="../../assets/img/mconnect-navy.png" alt="M-Connect Industrial IoT" width="192" height="28"></a>
@@ -28,7 +28,7 @@
         <li><a href="../../how-it-works/">How it works<small>Direct or through a gateway</small></a></li>
         <li><a href="../../plant-hub/">Plant Hub<small>The on-premises server</small></a></li>
         <li><a href="../../manufacturing-monitoring-software/">Software platform<small>What your team sees and does</small></a></li>
-        <li><a href="../../industrial-iot-gateways/">Gateways<small>Four models, one for each machine</small></a></li>
+        <li><a href="../../industrial-iot-gateways/">Gateways<small>Three models, one for each need</small></a></li>
       </ul></div></li>
     <li><button class="dt" type="button" aria-haspopup="true">Solutions <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
       <div class="dd"><ul>
@@ -36,9 +36,10 @@
         <li><a href="../../production-monitoring-software/">Production monitoring</a></li>
         <li><a href="../../manufacturing-execution-system/">MES</a></li>
       </ul></div></li>
-    <li><a href="../../case-studies/" aria-current="page">Customers</a></li>
-    <li><button class="dt" type="button" aria-haspopup="true">Resources <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+    <li><button class="dt cur" type="button" aria-haspopup="true">Resources <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
       <div class="dd"><ul>
+        <li><a href="../../case-studies/">Case studies<small>Real plant problems and how they were solved</small></a></li>
+        <li><a href="../../digital-transformation/">Digital transformation<small>A practical path, one machine at a time</small></a></li>
         <li><a href="../../blogs/">Blog</a></li>
         <li><a href="../../blogs/#m-connect-4-1">Product updates</a></li>
         <li><a href="../../faq/">FAQ</a></li>
@@ -50,139 +51,72 @@
   <div class="hdr-r">
     <a class="tel" href="tel:+919788817888" aria-label="Call +91 97888 17888"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg><span>+91 97888 17888</span></a>
     <a class="btn btn-p" href="../../request-demo/" style="min-height:44px;padding:0 20px">Request a demo</a>
-    <a class="maestro" href="https://themaestro.in" aria-label="Maestro Technology Services"><img src="../../assets/img/maestro.png" alt="Maestro" width="100" height="24"></a>
   </div>
   <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
 </div>
 </header>
 
 <main id="main">
-<!-- HERO: logo + photo -->
-<section class="hero" aria-labelledby="h1">
+<section class="hero plain cs-hero" aria-labelledby="h1">
 <div class="wrap">
   <nav class="crumb" aria-label="Breadcrumb"><a href="../../">Home</a> / <a href="../../case-studies/">Case studies</a> / Bull Machines</nav>
-  <div class="hero-g">
-    <div>
-      <p class="eb">Customer story · Construction &amp; agricultural equipment</p>
-      <h1 id="h1">How Bull Machines put a number on welding machine utilisation</h1>
-      <p class="lead">Bull Machines could not measure how much of a shift its welding machines spent actually welding. Utilisation was estimated from observation and manual logs, and supervisors walked the floor to find out what a screen should have told them. M-Connect gateways now read arc-on and arc-off at each welding machine.</p>
-      <div class="meta"><span><b>Client:</b> Bull Machines Pvt. Ltd.</span><span><b>Industry:</b> Construction &amp; agricultural equipment</span><span><b>Location:</b> Trichy Road, Coimbatore</span></div>
-      <div class="ctas">
-        <a class="btn btn-p" href="../../request-demo/">Request a demo <span aria-hidden="true">→</span></a>
-        <a class="btn btn-wa" href="https://wa.me/917448295779"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>WhatsApp us</a>
-      </div>
-    </div>
-    <div class="st-side">
-      <div class="logos"><div class="lg">Bull Machines Pvt. Ltd.</div></div>
-    </div>
-  </div>
-  <div class="hero-pad"></div>
+  <p class="eb">Equipment manufacturing · Welding</p>
+  <h1 id="h1">Measuring Welding Machine Utilisation Through <span class="nw">Arc-On</span> Time Monitoring</h1>
+  <p class="cs-co">Bull Machines Pvt. Ltd.</p>
+  <p class="lead measure">Bull Machines could not measure how much of a shift its welding machines spent actually welding. M-Connect gateways now detect the arc state at every welding machine.</p>
+  <dl class="cs-facts"><div><dt>Industry</dt><dd>Construction and agricultural equipment</dd></div><div><dt>Location</dt><dd>Trichy Road, Coimbatore</dd></div><div><dt>Solution</dt><dd>M-Connect Industrial IoT platform</dd></div><div><dt>Connection</dt><dd>Gateways at each welding machine</dd></div></dl>
+  <div class="ctas"><a class="btn btn-p" href="../../request-demo/">Request a demo <span aria-hidden="true">→</span></a><a class="btn btn-s" href="#results">See the results</a></div>
 </div>
 </section>
 
-<!-- STORY -->
 <section class="sec" aria-labelledby="s1">
-<div class="wrap art-g">
-  <article class="prose fi">
-    <h2 id="s1">The problem: nobody knew the real arc-on time</h2>
-    <p>Bull Machines Pvt. Ltd. makes construction and agricultural equipment on Trichy Road, Coimbatore, for domestic and international markets. It is part of the AV Group, which has more than six decades of industrial history. In the fabrication shop, manual and robotic welding decide structural strength, dimensional accuracy and how much the shop can turn out.</p>
-    <p>Yet welding was tracked through manual logs and what operators reported. That caused three problems:</p>
-    <ul>
-      <li><b>Little live visibility.</b> Manual logs and operator inputs gave only a rough picture of what each welding machine was doing.</li>
-      <li><b>Utilisation was guessed.</b> With nothing automatic, nobody could measure real arc running time and idle time across shifts.</li>
-      <li><b>Late, patchy information.</b> Data from manual records arrived late and did not always agree, which made analysis and decisions hard.</li>
-    </ul>
-    <p>Before M-Connect there was no arc-on measurement, utilisation was estimated rather than measured, logs were inconsistent and late, and there was no view by shift.</p>
-
-    <h3>What the shop needed</h3>
-    <ul>
-      <li>Live status for each welding machine, specifically arc running and idle</li>
-      <li>Industrial IoT gateways on the welding machines to detect the arc state automatically</li>
-      <li>Central dashboards so supervisors can see every machine’s state across the shop floor</li>
-    </ul>
-
-    <h2>What was installed</h2>
-    <p>Maestro Technology Services deployed M-Connect across the welding shop, focused on arc running and idle states. It went in with little disruption to production and fitted into the existing shop-floor setup.</p>
-    <table>
-      <caption class="sr">What was installed at Bull Machines</caption>
-      <thead><tr><th scope="col">Item</th><th scope="col">What the record shows</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">Machine connection</th><td>An M-Connect industrial IoT gateway at each welding machine. No machine modification was needed.</td></tr>
-        <tr><th scope="row">Software</th><td>Central M-Connect dashboard with shift-wise and daily reports.</td></tr>
-      </tbody>
-    </table>
-    <h3>1. Gateway at each welding machine</h3>
-    <p>The gateways read the electrical signals that match each machine’s operating state. That gives continuous, automatic detection of arc-on and arc-off events, with no operator input and no change to the welding machine.</p>
-    <h3>2. Live machine activity</h3>
-    <p>Each welding machine’s state is tracked live, separating arc running (productive) from idle, in every shift. The team sees actual use against available production time, shift by shift and machine by machine.</p>
-    <h3>3. One dashboard for the shop</h3>
-    <p>All machine data comes together in one M-Connect dashboard for supervisors and operations staff. They can spot underperforming machines, long idle periods and anything unusual without walking the floor. Reports come shift-wise and daily for structured reviews.</p>
-
-    <h2>The result</h2>
-    <p>Manual, inconsistent tracking was replaced by automatic machine monitoring.</p>
-    <ul>
-      <li>Live arc-on and idle states for every welding machine on the floor</li>
-      <li>Arc running time captured automatically, with no manual estimates</li>
-      <li>Shift-wise and daily utilisation reports produced automatically</li>
-      <li>A central dashboard for supervisors, without floor walks</li>
-      <li>A solid base for improving welding productivity step by step</li>
-    </ul>
-    <p>The honest version of this result is not a percentage. A supervisor who used to walk the shop to see which welding stations were live now opens one screen, and the daily utilisation report is produced without anyone compiling it. What the plant does with that number is a separate decision, but now it has one.</p>
-    <p>The same signals feed M-Connect’s <a href="../../manufacturing-monitoring-software/">machine monitoring software</a> and <a href="../../production-monitoring-software/">production monitoring software</a>. For the background, read <a href="../../blogs/welding-machine-utilization-iot/">how much of a welding shift is actually arc-on time</a>.</p>
-
-  </article>
-
-  <aside class="aside" aria-label="Key facts and next steps">
-    <div class="kf">
-      <dl>
-        <div><dt>Client</dt><dd>Bull Machines Pvt. Ltd., Trichy Road, Coimbatore</dd></div>
-        <div><dt>Industry</dt><dd>Construction and agricultural equipment</dd></div>
-        <div><dt>Problem</dt><dd>Welding utilisation estimated, not measured</dd></div>
-        <div><dt>Installed</dt><dd>Gateways at each welding machine, central dashboard</dd></div>
-        <div><dt>Connection</dt><dd>Through gateways, no machine modification</dd></div>
-        <div><dt>Result</dt><dd>Arc-on time measured, shift reports automatic</dd></div>
-      </dl>
-    </div>
-    <a class="lcard" href="../../production-monitoring-software/"><h3>Production monitoring</h3><p>Live machine state and shift reports against the plan.</p><span class="more">See production monitoring <span aria-hidden="true">→</span></span></a>
-    <a class="btn btn-s" href="../../request-demo/">Request a demo</a>
-  </aside>
+<div class="wrap cs-two">
+  <div class="fi"><p class="eb">Project overview</p><h2 id="s1">The plant and the problem.</h2><div class="rule" aria-hidden="true"></div><p class="cs-p">Bull Machines Pvt. Ltd. manufactures construction and agricultural equipment and is part of the AV Group. In its fabrication shop, manual and robotic welding are critical to structural strength, dimensional accuracy and throughput.</p><p class="cs-p">Welding utilisation was estimated from observation and manual logs. Supervisors walked the floor to find out what a dashboard should have told them.</p></div>
+  <div class="cs-obj fi"><p class="eb">Objective</p><p class="cs-oi">The project set out to give the fabrication shop:</p><ol><li>Real-time monitoring of each welding machine’s state: arc running or idle</li><li>Industrial IoT gateways on the welding machines for automatic arc-state detection</li><li>Central dashboards so supervisors can see machine states across the shop floor</li></ol></div>
 </div>
 </section>
 
-<!-- APPROVED SHIFT VIEW -->
 <section class="sec cv" aria-labelledby="s2">
 <div class="wrap">
-  <div class="shead fi">
-    <p class="eb">The shift view</p>
-    <h2 id="s2">What the supervisor sees for one shift.</h2>
-    <div class="rule" aria-hidden="true"></div>
-  </div>
-  <div class="shift-g fi">
-    <div>
-      <p>For each welding machine, the shift view shows:</p>
-      <ul class="incl" style="margin-top:16px">
-        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span><b>Arc-on time.</b> How long the machine was actually welding.</span></li>
-        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span><b>Idle time.</b> How long it was on but not welding.</span></li>
-        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span><b>Live state.</b> Which stations are welding right now.</span></li>
-        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span><b>Shift and daily reports.</b> Produced automatically, for the review meeting.</span></li>
-      </ul>
-    </div>
-  </div>
+  <div class="shead fi"><p class="eb">Business challenge</p><h2 id="s2">What stood in the way.</h2><div class="rule" aria-hidden="true"></div><p class="lead measure">Welding operations had no structured digital monitoring.</p></div>
+  <ol class="cs-grid fi"><li class="cs-c"><span class="cs-n">01</span><h3>Limited real-time visibility</h3><p>Machine activity was tracked through manual logs and operator inputs.</p></li><li class="cs-c"><span class="cs-n">02</span><h3>Utilisation estimated, not measured</h3><p>Actual arc running time and idle time could not be measured across shifts.</p></li><li class="cs-c"><span class="cs-n">03</span><h3>Delayed operational insight</h3><p>Manual records were late and inconsistent, which made analysis and decisions difficult.</p></li></ol>
 </div>
 </section>
 
-<!-- MORE STORIES -->
 <section class="sec" aria-labelledby="s3">
 <div class="wrap">
-  <div class="shead fi">
-    <p class="eb">More customer stories</p>
-    <h2 id="s3">Two more Coimbatore factories.</h2>
-    <div class="rule" aria-hidden="true"></div>
-  </div>
-  <div class="grid2 fi">
-    <a class="lcard" href="../../case-studies/automotive-component-traceability/"><p class="eb" style="margin:0">Doiter Castings · Automotive</p><h3>How Doiter Castings told twelve identical components apart</h3><p>Automated inspection and a barcode-linked digital record for every die-cast part.</p><span class="more">Read the story <span aria-hidden="true">→</span></span></a>
-    <a class="lcard" href="../../case-studies/production-monitoring-erp-integration/"><p class="eb" style="margin:0">L.G. Balakrishnan &amp; Bros · Stamping</p><h3>How LGB connected its stamping machines to SAP</h3><p>Handwritten run time and downtime replaced by live machine data, with a reason required before a stopped machine restarts.</p><span class="more">Read the story <span aria-hidden="true">→</span></span></a>
-  </div>
+  <div class="shead fi"><p class="eb">Implemented solution</p><h2 id="s3">What M-Connect put in place.</h2><div class="rule" aria-hidden="true"></div><p class="lead measure">Maestro Technology Services deployed the M-Connect Industrial IoT platform in the welding shop, with minimal disruption to production and no machine modification.</p></div>
+  <ol class="cs-grid fi"><li class="cs-s"><span class="cs-n">01</span><h3>Industrial IoT gateways</h3><p>Gateways at each welding machine capture the electrical signals that show its operating state.</p></li><li class="cs-s"><span class="cs-n">02</span><h3>Arc-state detection</h3><p>Arc-on and arc-off events are detected automatically, with no operator input.</p></li><li class="cs-s"><span class="cs-n">03</span><h3>Central dashboard</h3><p>Live machine states are visible to supervisors and production teams across the facility.</p></li></ol>
+</div>
+</section>
+
+<section class="sec cv" aria-labelledby="s4">
+<div class="wrap">
+  <div class="shead fi"><p class="eb">Implementation process</p><h2 id="s4">How the data flows.</h2><div class="rule" aria-hidden="true"></div></div>
+  <ol class="cs-flow fi" style="--n:3"><li><b>Connect</b><span>A gateway is fitted at each welding machine.</span></li><li><b>Detect</b><span>Arc-on and idle states are captured continuously, shift by shift.</span></li><li><b>Show</b><span>All machines appear on one dashboard, with shift-wise and daily reports.</span></li></ol>
+</div>
+</section>
+
+<section class="sec" id="results" aria-labelledby="s5">
+<div class="wrap">
+  <div class="shead fi"><p class="eb">Results and business impact</p><h2 id="s5">What changed.</h2><div class="rule" aria-hidden="true"></div></div>
+  <ul class="cs-res fi"><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span><b>Real-time visibility</b>Arc-on and idle states are visible for every welding machine on the floor.</span></li><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span><b>Arc-on time measured</b>Arc running time is captured automatically, replacing estimation.</span></li><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span><b>Automatic reports</b>Shift-wise and daily utilisation reports are produced without manual compiling.</span></li><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span><b>No floor walks</b>Supervisors see machine states on one screen instead of walking the shop.</span></li></ul>
+  <p class="cs-conc fi">The supervisor who used to walk the shop to see which welding stations were live now opens one screen, and the daily utilisation report is produced without anyone compiling it. The plant now has a measured number to improve against.</p>
+  <p class="cs-src">Source: the published Bull Machines case study. The original project document was not available.</p>
+</div>
+</section>
+
+<section class="sec cv" aria-labelledby="s6">
+<div class="wrap">
+  <div class="shead fi"><p class="eb">Relevant M-Connect capabilities</p><h2 id="s6">The parts of M-Connect behind this project.</h2><div class="rule" aria-hidden="true"></div></div>
+  <div class="grid4 fi"><a class="lcard" href="../../industrial-iot-gateways/"><h3>Industrial IoT gateways</h3><p>Read welding machines with no machine modification.</p><span class="more">Learn more <span aria-hidden="true">→</span></span></a><a class="lcard" href="../../manufacturing-monitoring-software/"><h3>Machine monitoring</h3><p>Live states across the shop floor.</p><span class="more">Learn more <span aria-hidden="true">→</span></span></a><a class="lcard" href="../../production-monitoring-software/"><h3>Production monitoring</h3><p>Shift-wise and daily reports.</p><span class="more">Learn more <span aria-hidden="true">→</span></span></a><a class="lcard" href="../../oee-monitoring-software/"><h3>OEE and utilisation</h3><p>Measured run and idle time per machine.</p><span class="more">Learn more <span aria-hidden="true">→</span></span></a></div>
+</div>
+</section>
+
+<section class="sec" aria-labelledby="s7">
+<div class="wrap">
+  <div class="shead fi"><p class="eb">More case studies</p><h2 id="s7">Other challenges, other solutions.</h2><div class="rule" aria-hidden="true"></div></div>
+  <div class="grid2 fi"><a class="lcard cs-card" href="../../case-studies/production-monitoring-erp-integration/"><p class="eb">Automotive stamping</p><h3>Digitising Stamping Operations and Integrating Production Data with SAP</h3><p class="cs-co">L.G. Balakrishnan &amp; Bros Ltd.</p><span class="more">Read case study <span aria-hidden="true">→</span></span></a><a class="lcard cs-card" href="../../case-studies/automotive-component-traceability/"><p class="eb">Automotive castings</p><h3>Enabling Component Identification and Digital Traceability</h3><p class="cs-co">Doiter Castings Pvt. Ltd.</p><span class="more">Read case study <span aria-hidden="true">→</span></span></a></div>
 </div>
 </section>
 </main>
@@ -191,8 +125,8 @@
 <div class="wrap">
   <div>
     <p class="eb">Request a demo</p>
-    <h2 id="sb">How much are your welding machines really welding?</h2>
-    <p>Tell us how many welding sets you run and how you track them today. We’ll show you arc-on time on machines like yours.</p>
+    <h2 id="sb">Have a similar challenge on your shop floor?</h2>
+    <p>Tell us about your machines and the problem you want to solve. We’ll show you how M-Connect would approach it.</p>
     <div class="ctas">
       <a class="btn btn-p" href="../../request-demo/">Request a demo <span aria-hidden="true">→</span></a>
       <a class="btn btn-wa" href="https://wa.me/917448295779"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>WhatsApp us</a>
