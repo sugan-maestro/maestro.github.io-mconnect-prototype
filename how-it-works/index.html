@@ -18,7 +18,7 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<!-- Menu after MD feedback 18 Dec: Product, Solutions, Resources (Case studies, Digital transformation...), About, Contact, phone, one orange button -->
+<!-- Menu after MD feedback 18 Dec: Product, Solutions, Digital Transformation, Resources (Case studies...), About, Contact, phone, one orange button -->
 <header class="hdr" id="hdr">
 <div class="wrap">
   <a class="logo" href="../" aria-label="M-Connect home"><img src="../assets/img/mconnect-navy.png" alt="M-Connect Industrial IoT" width="192" height="28"></a>
@@ -36,10 +36,10 @@
         <li><a href="../production-monitoring-software/">Production monitoring</a></li>
         <li><a href="../manufacturing-execution-system/">MES</a></li>
       </ul></div></li>
+    <li><a href="../digital-transformation/">Digital Transformation</a></li>
     <li><button class="dt" type="button" aria-haspopup="true">Resources <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
       <div class="dd"><ul>
         <li><a href="../case-studies/">Case studies<small>Real plant problems and how they were solved</small></a></li>
-        <li><a href="../digital-transformation/">Digital transformation<small>A practical path, one machine at a time</small></a></li>
         <li><a href="../blogs/">Blog</a></li>
         <li><a href="../blogs/#m-connect-4-1">Product updates</a></li>
         <li><a href="../faq/">FAQ</a></li>
@@ -211,7 +211,7 @@
     <p class="eb">Machine languages</p>
     <h2 id="s2">The languages M-Connect speaks.</h2>
     <div class="rule" aria-hidden="true"></div>
-    <p class="lead measure">A machine connects directly when its controller speaks one of these languages and the language is switched on. If not, a gateway does the job.</p>
+    <p class="lead measure">A machine connects directly when its controller speaks one of these network languages and the language is switched on. If not, a gateway does the job. EUROMAP 67 is the exception in this list: it is a wired signal interface, so it always connects through a gateway.</p>
   </div>
   <div class="tblw fi">
     <table class="lt">
@@ -234,10 +234,10 @@
           <td data-l="Usually found on">Machines run by a Siemens S7 PLC.</td>
           <td data-l="What it reads">The PLC values made available through its OPC UA server.</td>
           <td data-l="What to check">The PLC model supports OPC UA, the server is switched on in the PLC program, and any licence it needs is in place.</td></tr>
-        <tr><th scope="row">EUROMAP 77<span>Injection moulding standard</span></th>
+        <tr><th scope="row">EUROMAP 67/77<span>Injection moulding standards</span></th>
           <td data-l="Usually found on">Injection moulding machines.</td>
-          <td data-l="What it reads">Machine status and moulding cycle and job information, in a standard format.</td>
-          <td data-l="What to check">The machine supports EUROMAP 77. On many machines it is an option from the machine maker.</td></tr>
+          <td data-l="What it reads"><b>EUROMAP 77:</b> machine status, cycle and job information over OPC UA, on the network.<br><b>EUROMAP 67:</b> status signals, such as automatic mode and mould open, on a wired connector made for robots.</td>
+          <td data-l="What to check"><b>EUROMAP 77</b> connects directly once the option is enabled; on many machines it is an option from the machine maker. <b>EUROMAP 67</b> is a wired signal interface, not a network protocol, so an M-Connect gateway reads its signals.</td></tr>
       </tbody>
     </table>
   </div>
@@ -277,7 +277,7 @@
     </fieldset>
     <fieldset class="wstep" data-k="proto">
       <legend tabindex="-1"><span class="wn">Protocol</span>Does its controller support one of the machine languages M-Connect reads?</legend>
-      <p class="hint">OPC UA, FANUC FOCAS, Mitsubishi MC Protocol, Siemens S7 OPC UA or EUROMAP 77. The machine’s manual or maker can tell you.</p>
+      <p class="hint">OPC UA, FANUC FOCAS, Mitsubishi MC Protocol, Siemens S7 OPC UA or, on injection moulding machines, EUROMAP 77. A machine with only a EUROMAP 67 connector counts as No: that is a wired signal interface, which a gateway reads. The machine’s manual or maker can tell you.</p>
       <div class="opts">
         <input type="radio" name="proto" id="a2y" value="y"><label for="a2y">Yes</label>
         <input type="radio" name="proto" id="a2n" value="n"><label for="a2n">No</label>
@@ -339,7 +339,7 @@
         <ul class="mach" aria-label="Machines that connect directly">
           <li class="d"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="9" width="26" height="14" rx="2"/><circle cx="10" cy="16" r="3.5"/><path d="M14 16h11M7 23v4M25 23v4"/></svg><b>CNC turning centre</b><small>CNC control, e.g. FANUC FOCAS</small></li>
           <li class="d"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="4" width="22" height="24" rx="2"/><path d="M16 4v9M13 13h6l-1 4h-4zM9 23h14"/></svg><b>CNC machining centre</b><small>CNC control, e.g. OPC UA</small></li>
-          <li class="d"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="12" width="26" height="10" rx="2"/><path d="M9 12V7h6v5M19 17h6M7 22v5M25 22v5"/></svg><b>Injection moulding machine</b><small>EUROMAP 77</small></li>
+          <li class="d"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="12" width="26" height="10" rx="2"/><path d="M9 12V7h6v5M19 17h6M7 22v5M25 22v5"/></svg><b>Injection moulding machine</b><small>EUROMAP 77 over OPC UA (EUROMAP 67 needs a gateway)</small></li>
           <li class="d"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 28V4h18v24M7 10h18M12 10v7h8v-7M10 22h12"/></svg><b>Stamping press</b><small>PLC, e.g. Mitsubishi MC Protocol</small></li>
           <li class="d"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 28h22M10 28v-6h12v6M16 22V12l7-5M23 7l3 3M16 12l-5-3"/><circle cx="16" cy="12" r="1.8"/></svg><b>Automated assembly machine</b><small>PLC, e.g. Siemens S7 OPC UA</small></li>
           <li class="d"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="18" width="26" height="8" rx="2"/><path d="M16 4v8M13 12h6M16 12v4M12 16l4 2 4-2"/></svg><b>CNC laser cutting machine</b><small>CNC control, e.g. OPC UA</small></li>
