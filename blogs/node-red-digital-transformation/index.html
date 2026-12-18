@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1F4A99">
+<meta name="robots" content="noindex, nofollow">
+<title>Node-RED in Digital Transformation: Small Tool, Big Impact</title>
+<meta name="description" content="Learn how Node-RED, a free open-source low-code tool, connects machines, APIs and databases to support digital transformation and Industrial IoT projects.">
+<link rel="canonical" href="https://mconnecti4.com/blogs/node-red-digital-transformation">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://mconnecti4.com/#organization", "name": "M-Connect by Maestro Technology", "url": "https://mconnecti4.com", "logo": "https://mconnecti4.com/assets/images/favicon.svg", "parentOrganization": {"@type": "Organization", "name": "Maestro Technology Services Pvt. Ltd."}, "address": {"@type": "PostalAddress", "streetAddress": "Site No. 4, Maestro Building, SP Garden, Sathy Road, Vilankurichi", "addressLocality": "Coimbatore", "postalCode": "641035", "addressRegion": "Tamil Nadu", "addressCountry": "IN"}, "sameAs": ["https://www.linkedin.com/company/maestrotech", "https://medium.com/@maestrotechnology", "https://www.youtube.com/user/TheMaestrotechnology", "https://www.instagram.com/maestrotechnology/"]}, {"@type": "Article", "headline": "Small Tool, Big Transformation: How Node-RED Can Power Every Company’s Digital Transformation Journey", "description": "Learn how Node-RED, a free open-source low-code tool, connects machines, APIs and databases to support digital transformation and Industrial IoT projects.", "url": "https://mconnecti4.com/blogs/node-red-digital-transformation", "author": {"@id": "https://mconnecti4.com/#organization"}, "publisher": {"@id": "https://mconnecti4.com/#organization"}}]}</script>
+<link rel="preload" href="../../assets/fonts/Montserrat.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/OpenSans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css">
+<style>.prose figure.fig{margin:28px 0 24px}.prose figure.fig img{display:block;width:100%;height:auto;border:1px solid var(--bd);border-radius:12px;background:#fff}.prose figure.fig figcaption{margin-top:10px;font-size:14px;line-height:22px;color:var(--mu);text-align:center;font-style:italic}.prose .flow{font:600 16px/24px Montserrat,"Montserrat Fallback",sans-serif;color:var(--ink);background:var(--panel);border:1px solid var(--bd);border-radius:12px;padding:14px 18px}.pc{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:24px 0}.pc>div{border:1px solid var(--bd);border-radius:12px;padding:20px 22px;background:#fff}.pc>div.lim{border-top:3px solid var(--or)}.pc>div.adv{border-top:3px solid var(--navy)}.pc h3{margin:0 0 8px}.pc ul{margin:0}.prose blockquote.pull{margin:24px 0;padding:6px 0 6px 22px;border-left:4px solid var(--or);font:500 20px/32px Montserrat,"Montserrat Fallback",sans-serif;color:var(--ink)}.prose .lm{font-size:15px;line-height:24px}.prose p.note{font-size:13px;line-height:20px;color:var(--mu)}@media (max-width:640px){.pc{grid-template-columns:1fr}.prose blockquote.pull{font-size:18px;line-height:28px}}</style>
+<script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/maestro.github.io-mconnect-prototype/*"},"eagerness":"moderate"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- Menu after MD feedback 18 Dec: Product, Solutions, Digital Transformation, Resources (Case studies...), About, Contact, phone, one orange button -->
+<header class="hdr" id="hdr">
+<div class="wrap">
+  <a class="logo" href="../../" aria-label="M-Connect home"><img src="../../assets/img/mconnect-navy.png" alt="M-Connect Industrial IoT" width="192" height="28"></a>
+  <ul class="menu" id="menu" aria-label="Main">
+    <li><button class="dt" type="button" aria-haspopup="true">Product <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+      <div class="dd"><ul>
+        <li><a href="../../how-it-works/">How it works<small>Direct or through a gateway</small></a></li>
+        <li><a href="../../plant-hub/">Plant Hub<small>The on-premises server</small></a></li>
+        <li><a href="../../manufacturing-monitoring-software/">Software platform<small>What your team sees and does</small></a></li>
+        <li><a href="../../industrial-iot-gateways/">Gateways<small>Three models, one for each need</small></a></li>
+      </ul></div></li>
+    <li><button class="dt" type="button" aria-haspopup="true">Solutions <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+      <div class="dd"><ul>
+        <li><a href="../../oee-monitoring-software/">OEE monitoring</a></li>
+        <li><a href="../../production-monitoring-software/">Production monitoring</a></li>
+        <li><a href="../../manufacturing-execution-system/">MES</a></li>
+      </ul></div></li>
+    <li><a href="../../digital-transformation/">Digital Transformation</a></li>
+    <li><button class="dt cur" type="button" aria-haspopup="true">Resources <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+      <div class="dd"><ul>
+        <li><a href="../../case-studies/">Case studies<small>Real plant problems and how they were solved</small></a></li>
+        <li><a href="../../blogs/">Blog</a></li>
+        <li><a href="../../blogs/#m-connect-4-1">Product updates</a></li>
+        <li><a href="../../faq/">FAQ</a></li>
+        <li><a href="../../assets/docs/m-connect-brochure.pdf">Brochure (PDF)</a></li>
+      </ul></div></li>
+    <li><a href="../../about/">About</a></li>
+    <li><a href="../../contact/">Contact</a></li>
+  </ul>
+  <div class="hdr-r">
+    <a class="tel" href="tel:+919788817888" aria-label="Call +91 97888 17888"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg><span>+91 97888 17888</span></a>
+    <a class="btn btn-p" href="../../request-demo/" style="min-height:44px;padding:0 20px">Request a demo</a>
+  </div>
+  <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+</div>
+</header>
+
+<main id="main">
+<!-- HERO -->
+<section class="hero plain" aria-labelledby="h1">
+<div class="wrap">
+  <nav class="crumb" aria-label="Breadcrumb"><a href="../../">Home</a> / <a href="../../blogs/">Blog</a> / Node-RED</nav>
+  <p class="eb">Technology blog · Industrial IoT</p>
+  <h1 id="h1">Small Tool, Big Transformation: How Node-RED Can Power Every Company’s Digital Transformation Journey</h1>
+  <p class="lead measure" style="margin-top:22px">Does digital transformation always need a big software budget? Often it needs one small tool that connects what you already have.</p>
+  <div class="byline"><span>5 min read</span><span>December 2026</span></div>
+</div>
+</section>
+
+<!-- ARTICLE -->
+<section class="sec" aria-labelledby="s1">
+<div class="wrap art-g">
+  <article class="prose fi">
+    <figure class="fig"><img loading="lazy" decoding="async" src="../../assets/img/blog-nodered-hero.webp" width="1600" height="641" alt="Illustration: Node-RED in the centre, connected to a factory, the cloud, a database, a dashboard, business systems and wireless devices."></figure>
+    <p>Does digital transformation always need a big software budget? Picture a factory where the machines, the ERP system and the production spreadsheet all work well, yet none of them talk to each other. Supervisors copy figures by hand, and managers learn about yesterday’s stoppages only the next morning.</p>
+    <p>Problems like these rarely need a massive new platform. Often they need <b>one small tool that connects what you already have</b>. Node-RED is a good example.</p>
+
+    <h2 id="s1">What is Node-RED?</h2>
+    <p>Node-RED is a free, open-source tool for connecting devices, applications, APIs and databases. Instead of writing a full program, you drag blocks called nodes onto a canvas in your web browser, wire them together and click Deploy.</p>
+    <p>It was created at IBM in 2013 and is now hosted by the OpenJS Foundation under the Apache 2.0 licence. Because it runs on Node.js, it is light enough for a small edge device such as a Raspberry Pi, yet it can also run on a server or in the cloud.</p>
+    <figure class="fig"><img src="../../assets/img/blog-nodered-editor.webp" width="1600" height="385" loading="lazy" alt="The Node-RED editor showing a flow: machine status input, parse JSON, classify machine state, then send alert, save via API and processed record."><figcaption>The Node-RED editor running a machine-monitoring flow (Node-RED 5.0.10, test data).</figcaption></figure>
+
+    <h2>Why businesses need it</h2>
+    <p>Most companies add systems one at a time, so gaps build up:</p>
+    <ul>
+      <li><b>Disconnected systems</b>, each holding part of the picture</li>
+      <li><b>Manual data handling</b>, with figures copied between screens</li>
+      <li><b>Repetitive tasks</b> such as daily exports and reports</li>
+      <li><b>Delayed information</b> that arrives after the chance to act</li>
+      <li><b>Integration difficulties</b> with older machines and software</li>
+    </ul>
+    <p>Node-RED makes these connections visible and easy to change, so you can close one gap at a time.</p>
+
+    <h2>How it works</h2>
+    <p>Every flow follows the same pattern:</p>
+    <p class="flow">input → processing → output</p>
+    <p>Something happens, the message is shaped, and a result is delivered.</p>
+    <p>Take machine monitoring. A sensor or PLC reports the machine’s state to an IoT gateway, which publishes it over MQTT, a lightweight messaging protocol for devices. Node-RED receives the message, checks it, works out whether the machine is running, idle or in alarm, and sends the result to a database and a live dashboard. If a machine raises an alarm, the same flow can notify the team.</p>
+    <figure class="fig"><img src="../../assets/img/blog-nodered-architecture.webp" width="1600" height="612" loading="lazy" alt="Diagram: PLC and sensors, then IoT gateway, then MQTT broker, then Node-RED as the integration and logic layer, sending to a database or API, a dashboard and notifications."><figcaption>A typical machine-monitoring architecture with Node-RED as the logic layer.</figcaption></figure>
+
+    <h2>Single-board computers: intelligence at the machine</h2>
+    <p>A single-board computer (SBC) is a complete computer on one circuit board, such as a Raspberry Pi with an industrial expansion board (HAT), an industrial-grade Pi-based computer or another edge platform. Depending on the product, it adds RS-485, RS-232 or isolated I/O to read sensors, reach supported PLCs and communicate over Modbus or MQTT.</p>
+    <figure class="fig"><img src="../../assets/img/blog-nodered-sbc.webp" width="1600" height="398" loading="lazy" alt="Diagram: machine and sensors, then an industrial interface board, then a Raspberry Pi or industrial SBC running Node-RED, then MQTT or API, then a database and dashboard."><figcaption>Node-RED on an industrial single-board computer next to the machine.</figcaption></figure>
+    <p>Node-RED runs on compatible devices: the interface board receives signals, the SBC collects them and Node-RED processes them, raising alerts and forwarding data to a dashboard. For smaller manufacturers, this is an accessible way to monitor legacy machines or test IoT ideas.</p>
+    <p>A hobby Raspberry Pi is not factory-ready: check isolation, protocol support and environmental ratings first. <b>Node-RED provides the software workflow and an industrial SBC the local platform: together, a flexible starting point for Industrial IoT.</b></p>
+
+    <h2>Where it is used</h2>
+    <p>Node-RED’s applications fall into five broad areas: manufacturing and Industrial IoT, business process automation, data integration between old and new systems, smart monitoring and alerts, and energy and environmental monitoring. The same pattern works well beyond the factory floor.</p>
+    <figure class="fig"><img src="../../assets/img/blog-nodered-industries.webp" width="1600" height="512" loading="lazy" alt="Five illustrative examples: manufacturing, healthcare, logistics, agriculture and retail."><figcaption>Illustrative examples across five industries.</figcaption></figure>
+
+    <h2>What businesses gain</h2>
+    <p>The benefits come from fixing one workflow at a time. <b>Integration is faster</b> because thousands of ready-made nodes cover common protocols and services. <b>Repetitive manual work shrinks</b> as scheduled and event-driven flows take over, and information moves directly between systems, which <b>improves operational visibility</b>.</p>
+    <p>Because the software is open source and runs on modest hardware, teams can test ideas before making larger investments. Flows stay <b>flexible</b>: they can be changed, reused and moved as needs grow.</p>
+
+    <h2>Working with ERP, MES and other systems</h2>
+    <p>Node-RED complements existing systems rather than replacing them. It can receive IoT messages over MQTT, collect data from gateways, pass relevant information to ERP, MES and CRM applications, and prepare clean data for databases and dashboards. What is possible always depends on each system’s APIs, protocols and permissions.</p>
+
+    <h2>Advantages and limitations</h2>
+    <div class="pc">
+      <div class="adv"><h3>Advantages</h3><ul><li>Open source, with an active community</li><li>Visual and quick to prototype</li><li>Wide integration through core and community nodes</li><li>Extensible with JavaScript</li></ul></div>
+      <div class="lim"><h3>Limitations</h3><ul><li>Complex flows still need technical skills</li><li>Not secured by default: the editor must be protected</li><li>Large deployments need proper architecture, backups and monitoring</li><li>Machine connectivity depends on hardware and protocols</li></ul></div>
+    </div>
+    <p>Node-RED is <b>not a replacement for ERP, MES or industrial control systems</b>. It works best as a flexible layer between them.</p>
+
+    <h2>Getting started in five steps</h2>
+    <figure class="fig"><img src="../../assets/img/blog-nodered-steps.webp" width="1600" height="359" loading="lazy" alt="Five steps: identify a business problem, select a suitable use case, connect the required systems, test data, security and reliability, expand after validating results."><figcaption>Start small and expand only after the pilot proves its value.</figcaption></figure>
+    <p>Start with one problem people complain about every week. Choose a small, measurable use case, connect the systems it needs, and test the data, security and reliability. Expand to other workflows only after the pilot has proved useful.</p>
+
+    <h2>Big transformation can start small</h2>
+    <blockquote class="pull">“Big digital transformation doesn’t always start with big software. Sometimes, it starts with a small tool that connects systems, simplifies processes and solves one important business problem.”</blockquote>
+    <p>Which disconnected process in your business could you connect first?</p>
+
+    <p class="lm"><b>Learn more:</b> <a href="https://nodered.org/" rel="noopener">Node-RED website</a> · <a href="https://nodered.org/docs/" rel="noopener">Documentation</a> · <a href="https://flows.nodered.org/" rel="noopener">Flow library</a> · <a href="https://nodered.org/docs/getting-started/raspberrypi" rel="noopener">Running on Raspberry Pi</a></p>
+    <p class="note">Diagrams are original illustrations; examples are illustrative. Node-RED is a trademark of the OpenJS Foundation; this article is independent of the Node-RED project.</p>
+  </article>
+
+  <aside class="aside" aria-label="Related pages and next steps">
+    <div class="kf">
+      <dl>
+        <div><dt>Topic</dt><dd>Node-RED, Industrial IoT, digital transformation</dd></div>
+        <div><dt>You’ll learn</dt><dd>What Node-RED is, how a flow works, where it fits next to ERP and MES, and how to start small</dd></div>
+      </dl>
+    </div>
+    <a class="lcard" href="../../digital-transformation/"><p class="eb" style="margin:0">Related</p><h3>Digital transformation</h3><p>A practical path, one machine at a time.</p><span class="more">See the path <span aria-hidden="true">→</span></span></a>
+    <div class="cblock"><span class="k">Also on Medium</span><p>We publish our articles on Medium too.</p><a class="btn btn-s" href="https://medium.com/@maestrotechnology" rel="noopener">Follow us on Medium</a></div>
+    <a class="tlink" href="../../how-it-works/">How M-Connect connects machines <span aria-hidden="true">→</span></a>
+  </aside>
+</div>
+</section>
+</main>
+
+<section class="band on-navy " aria-labelledby="sb">
+<div class="wrap">
+  <div>
+    <p class="eb">Start small</p>
+    <h2 id="sb">Connect one machine first.</h2>
+    <p>Tell us your machine count and the process you want to connect. We’ll show you where to start.</p>
+    <div class="ctas">
+      <a class="btn btn-p" href="../../request-demo/">Request a demo <span aria-hidden="true">→</span></a>
+      <a class="btn btn-wa" href="https://wa.me/917448295779"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>WhatsApp us</a>
+    </div>
+  </div>
+  <div class="reach">
+    <span class="k">CALL</span><a href="tel:+919788817888">+91 97888 17888</a>
+    <span class="k">EMAIL</span><a href="mailto:sales@themaestro.in">sales@themaestro.in</a>
+    <span class="k">HOURS</span>Mon–Sat, 9 AM–6 PM IST
+  </div>
+</div>
+</section>
+
+<footer class="ftr">
+<div class="wrap">
+  <div class="fg">
+    <div>
+      <img loading="lazy" decoding="async" src="../../assets/img/mconnect-white.png" alt="M-Connect Industrial IoT" width="192" height="28" style="height:28px;width:auto">
+      <div class="lockup" aria-label="Connect, Monitor, Improve"><span>CONNECT</span><span class="m">MONITOR</span><span>IMPROVE</span></div>
+      <div class="stats"><div><b>900+</b><span>projects completed</span></div><div><b>14+</b><span>years in software &amp; IIoT</span></div><div><b>12+</b><span>countries served</span></div></div>
+      <div class="apps"><a href="https://play.google.com/store/apps/details?id=com.maestro.mconnect">Get it on Google Play</a><a href="https://apps.apple.com/in/app/mconnecti4/id6769354511">Download on the App Store</a></div>
+    </div>
+    <div><p class="fh">PRODUCT</p><ul>
+      <li><a href="../../how-it-works/">How it works</a></li><li><a href="../../plant-hub/">Plant Hub</a></li>
+      <li><a href="../../manufacturing-monitoring-software/">Software platform</a></li><li><a href="../../industrial-iot-gateways/">Gateways</a></li></ul></div>
+    <div><p class="fh">SOLUTIONS</p><ul>
+      <li><a href="../../oee-monitoring-software/">OEE monitoring</a></li><li><a href="../../production-monitoring-software/">Production monitoring</a></li>
+      <li><a href="../../manufacturing-execution-system/">MES</a></li><li><a href="../../case-studies/">Case studies</a></li></ul></div>
+    <div><p class="fh">RESOURCES</p><ul>
+      <li><a href="../../blogs/">Blog</a></li><li><a href="../../blogs/#m-connect-4-1">Product updates</a></li>
+      <li><a href="../../faq/">FAQ</a></li><li><a href="../../assets/docs/m-connect-brochure.pdf">Brochure (PDF)</a></li></ul></div>
+    <div><p class="fh">CONTACT</p>
+      <p>Maestro Technology Services Pvt. Ltd.<br>Site No. 4, Maestro Building, SP Garden,<br>Sathy Road, Vilankurichi, Coimbatore 641035</p>
+      <p style="margin-top:10px"><a href="tel:+919788817888">+91 97888 17888</a>, <a href="https://wa.me/917448295779">WhatsApp</a><br><a href="mailto:sales@themaestro.in">sales@themaestro.in</a><br>Mon–Sat, 9 AM–6 PM IST</p>
+      <a class="qr" href="../../request-demo/?src=qr"><img loading="lazy" decoding="async" src="../../assets/img/qr-demo.svg" alt="QR code for the Request a demo page" width="84" height="84"><span class="small">Scan to book a demo</span></a>
+    </div>
+  </div>
+  <div class="fbar">
+    <span>© 2026 Maestro Technology Services Pvt. Ltd.</span>
+    <a class="maestro" href="https://themaestro.in" aria-label="Maestro Technology Services website"><img loading="lazy" decoding="async" src="../../assets/img/maestro.png" alt="Maestro" width="100" height="24"></a>
+    <a href="../../privacy-policy/">Privacy</a><a href="../../terms/">Terms</a>
+    <span class="soc">
+      <a href="https://www.linkedin.com/company/maestrotech" aria-label="Maestro on LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.2c0-1.24-.02-2.84-1.73-2.84-1.73 0-2 1.35-2 2.75V21h-4z"/></svg></a>
+      <a href="https://medium.com/@maestrotechnology" aria-label="Maestro on Medium"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 12a6.75 6.75 0 1 1-13.5 0 6.75 6.75 0 0 1 13.5 0zm7.4 0c0 3.54-1.51 6.42-3.38 6.42S14.15 15.54 14.15 12s1.51-6.42 3.38-6.42 3.38 2.87 3.38 6.42zM24 12c0 3.17-.53 5.75-1.19 5.75s-1.19-2.58-1.19-5.75.53-5.75 1.19-5.75S24 8.83 24 12z"/></svg></a>
+      <a href="https://www.youtube.com/user/TheMaestrotechnology" aria-label="Maestro on YouTube"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.1V8.9l5.8 3.1z"/></svg></a>
+      <a href="https://www.instagram.com/maestrotechnology/" aria-label="Maestro on Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+    </span>
+  </div>
+  <span class="concept">Concept site for review, not the live site.</span>
+</div>
+</footer>
+
+<div class="mbar" role="region" aria-label="Quick contact">
+  <a class="btn btn-p" href="../../request-demo/">Request a demo</a>
+  <a class="btn btn-wa" href="https://wa.me/917448295779"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>WhatsApp</a>
+</div>
+
+<script>
+document.documentElement.classList.add('js');
+(function(){var b=document.getElementById('burger'),h=document.getElementById('hdr');
+b.addEventListener('click',function(){var o=h.classList.toggle('open');b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu');});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&h.classList.contains('open')){h.classList.remove('open');b.setAttribute('aria-expanded','false');b.focus();}});})();
+</script>
+<script src="../../assets/motion.js"></script>
+
+</body>
+</html>
