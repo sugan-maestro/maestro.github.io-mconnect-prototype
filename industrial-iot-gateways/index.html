@@ -179,7 +179,7 @@
     </ul>
     <p class="note">Most floors need a mix, and every machine can have a different gateway.</p>
   </div>
-  <form class="chk chooser" id="gch" aria-labelledby="gchT" onsubmit="return false">
+  <form class="chk chooser" id="gch" aria-labelledby="gchT" data-nosubmit>
     <p class="mont" id="gchT" style="font-weight:600;font-size:18px;line-height:26px;margin-bottom:18px">Try it for one of your machines</p>
     <fieldset class="q"><legend><b>Machine type</b></legend>
       <div class="pills">
@@ -299,6 +299,7 @@
 
 <script>
 document.documentElement.classList.add('js');
+[].forEach.call(document.querySelectorAll('form[data-nosubmit]'),function(f){f.addEventListener('submit',function(e){e.preventDefault();});});
 (function(){var b=document.getElementById('burger'),h=document.getElementById('hdr');
 b.addEventListener('click',function(){var o=h.classList.toggle('open');b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu');});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&h.classList.contains('open')){h.classList.remove('open');b.setAttribute('aria-expanded','false');b.focus();}});})();
