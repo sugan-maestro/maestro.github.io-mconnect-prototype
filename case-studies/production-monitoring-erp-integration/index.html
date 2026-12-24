@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#1F4A99">
 <meta name="robots" content="noindex, nofollow">
 <title>Stamping Data Integrated with SAP | LGB Case Study</title>
-<meta name="description" content="How L.G. Balakrishnan & Bros digitised its stamping unit: machine-counted output, a downtime interlock, tool and coil control, and production sent to SAP.">
+<meta name="description" content="How L.G. Balakrishnan & Bros connected its stamping presses to SAP: live machine states, machine-counted output, operator check-in and energy by work order.">
 <link rel="canonical" href="https://mconnecti4.com/case-studies/production-monitoring-erp-integration">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://mconnecti4.com/#organization", "name": "M-Connect by Maestro Technology", "url": "https://mconnecti4.com", "logo": "https://mconnecti4.com/assets/images/favicon.svg", "telephone": "+91-74484-17888", "email": "sales@themaestro.in", "contactPoint": {"@type": "ContactPoint", "telephone": "+91-74484-17888", "contactType": "sales", "email": "sales@themaestro.in", "areaServed": "IN", "availableLanguage": ["English", "Tamil"]}, "parentOrganization": {"@type": "Organization", "name": "Maestro Technology Services Pvt. Ltd."}, "address": {"@type": "PostalAddress", "streetAddress": "Site No. 4, Maestro Building, SP Garden, Sathy Road, Vilankurichi", "addressLocality": "Coimbatore", "postalCode": "641035", "addressRegion": "Tamil Nadu", "addressCountry": "IN"}, "sameAs": ["https://www.linkedin.com/company/maestrotech", "https://medium.com/@maestrotechnology", "https://www.youtube.com/user/TheMaestrotechnology", "https://www.instagram.com/maestrotechnology/"]}]}</script>
 <link rel="preload" href="../../assets/fonts/Montserrat.woff2" as="font" type="font/woff2" crossorigin>
@@ -63,60 +63,28 @@
   <p class="eb">Automotive stamping</p>
   <h1 id="h1">Digitising Stamping Operations and Integrating Production Data with SAP</h1>
   <p class="cs-co">L.G. Balakrishnan &amp; Bros Ltd.</p>
-  <p class="lead measure">How LGB’s Pongalur stamping unit replaced handwritten shift sheets and manual SAP entry with live machine data from M-Connect.</p>
-  <dl class="cs-facts"><div><dt>Industry</dt><dd>Automotive stamping and precision components</dd></div><div><dt>Location</dt><dd>Pongalur unit, near Coimbatore</dd></div><div><dt>Solution</dt><dd>M-Connect HMI gateways and platform</dd></div><div><dt>Integration</dt><dd>SAP ERP</dd></div></dl>
-  <div class="ctas"><a class="btn btn-p" href="../../request-demo/">Request a demo <span aria-hidden="true">→</span></a><a class="btn btn-s" href="#results">See the results</a></div>
+  <p class="lead measure">LGB wanted its stamping presses and SAP to show the same production figures, without handwritten shift sheets in between.</p>
+  <dl class="cs-facts"><div><dt>Industry</dt><dd>Automotive stamping and precision components</dd></div><div><dt>Location</dt><dd>Pongalur unit, near Coimbatore</dd></div></dl>
 </div>
 </section>
 
 <section class="sec" aria-labelledby="s1">
-<div class="wrap cs-two">
-  <div class="fi"><p class="eb">Project overview</p><h2 id="s1">The plant and the problem.</h2><div class="rule" aria-hidden="true"></div><p class="cs-p">L.G. Balakrishnan &amp; Bros Ltd. (LGB) grew from a transport operator into a technology-driven manufacturing organisation. Its products include timing and drive chains, sprockets, auto tensioners and guides, fine blanked components, precision machined parts, and belts and rubber products.</p><p class="cs-p">At its Pongalur unit, LGB makes automotive parts from sheet-metal coils on stamping presses. Machine run time and downtime were written by hand, and none of it reached SAP. Production planning and the shop floor were two separate accounts of the same shift.</p></div>
-  <div class="cs-obj fi"><p class="eb">Objective</p><p class="cs-oi">What the Pongalur unit needed to see:</p><ol><li>Connect the stamping machines through HMI-based industrial gateways</li><li>Capture each machine’s operating state in real time</li><li>Track operator logins and work orders</li><li>Monitor energy use machine by machine</li><li>Integrate production with the organisation’s SAP ERP</li></ol></div>
+<div class="wrap">
+  <div class="shead fi"><p class="eb">Objectives</p><h2 id="s1">What LGB wanted, and how we met it.</h2><div class="rule" aria-hidden="true"></div></div>
+  <table class="cs-goals fi" role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Objective</th><th scope="col" role="columnheader">How M-Connect met it</th></tr></thead><tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">See every press live</th><td role="cell"><a href="../../industrial-iot-gateways/">HMI gateways</a> on the presses show running, idle and off time, and count every piece.</td></tr><tr role="row"><th scope="row" role="rowheader">Know who ran which job</th><td role="cell">Operators check in and scan at the machine, which links the person, the work order and the machine.</td></tr><tr role="row"><th scope="row" role="rowheader">Track energy by machine</th><td role="cell">Power use is recorded by machine, shift and work order.</td></tr><tr role="row"><th scope="row" role="rowheader">Connect production to SAP</th><td role="cell"><a href="../../manufacturing-execution-system/">Work orders</a> come in from SAP. Parts produced go back after one approval.</td></tr></tbody></table>
 </div>
 </section>
 
-<section class="sec cv" aria-labelledby="s2">
+<section class="sec cv" id="results" aria-labelledby="s2">
 <div class="wrap">
-  <div class="shead fi"><p class="eb">Business challenge</p><h2 id="s2">What stood in the way.</h2><div class="rule" aria-hidden="true"></div><p class="lead measure">LGB follows customer orders for about six months before releasing them. A planner splits each order by part and by shift in SAP and fixes the plan a month ahead. On the stamping floor, output never followed the plan exactly. Orders are firm commitments, so every shortfall had to be recovered, yet nobody could explain it.</p></div>
-  <ol class="cs-grid fi"><li class="cs-c"><span class="cs-n">01</span><h3>Plan never matched output</h3><p>Planned 100 pieces, delivered 50 to 70, and nobody could say why.</p></li><li class="cs-c"><span class="cs-n">02</span><h3>Shift sheets could hide the truth</h3><p>Output was handwritten, so totals could match while each shift’s real performance stayed hidden.</p></li><li class="cs-c"><span class="cs-n">03</span><h3>No record of who did what</h3><p>It was hard to tell who ran which machine, when work started, or whether the plan was explained on time.</p></li><li class="cs-c"><span class="cs-n">04</span><h3>Delays blamed on production alone</h3><p>Late planning, missing tools or coil and slow maintenance all cut output, with no record of which.</p></li><li class="cs-c"><span class="cs-n">05</span><h3>Tool and coil wear tracked by hand</h3><p>A worn die damages parts, and an unexpected end of coil stops the press.</p></li><li class="cs-c"><span class="cs-n">06</span><h3>Long stoppages went unmeasured</h3><p>Coil changes and stoppages had no timing and no reliable reason.</p></li><li class="cs-c"><span class="cs-n">07</span><h3>Manual SAP data entry</h3><p>Shift sheets were keyed into SAP by hand, with five to six people involved.</p></li><li class="cs-c"><span class="cs-n">08</span><h3>Energy not linked to jobs</h3><p>Machine-level energy use could not be analysed against specific work orders.</p></li></ol>
+  <div class="shead fi"><p class="eb">Result</p><h2 id="s2">What changed.</h2><div class="rule" aria-hidden="true"></div></div>
+  <div class="cs-stat fi"><b>5–6 → 1</b><p>Five to six people used to key shift sheets into SAP. Now one approver verifies the data M-Connect sends.</p></div>
 </div>
 </section>
 
 <section class="sec" aria-labelledby="s3">
 <div class="wrap">
-  <div class="shead fi"><p class="eb">Implemented solution</p><h2 id="s3">What M-Connect put in place.</h2><div class="rule" aria-hidden="true"></div><p class="lead measure">Maestro Technology Services deployed the M-Connect Industrial IoT platform on the stamping presses. HMI-based gateways read each machine, the platform turns signals into records, and SAP stays in step with what happens on the floor. Each problem has a matching answer:</p></div>
-  <ol class="cs-grid fi"><li class="cs-s"><span class="cs-n">01</span><h3>Live machine data</h3><p>Running, idle and off time, plus pieces counted at the machine, show where each shift lost output.</p></li><li class="cs-s"><span class="cs-n">02</span><h3>Machine-counted output</h3><p>The machine counts every piece, so each shift’s real production is on record and cannot be adjusted by hand.</p></li><li class="cs-s"><span class="cs-n">03</span><h3>Operator check-in and scan</h3><p>Operators check in at shift start and scan at the machine, linking person, work order and machine. A late check-in asks for a reason.</p></li><li class="cs-s"><span class="cs-n">04</span><h3>One view across departments</h3><p>Start records, tool and raw-material readiness and maintenance response sit in one view.</p></li><li class="cs-s"><span class="cs-n">05</span><h3>Tool and coil life control</h3><p>Coil alerts say when to load the next coil. At its tool-life limit the machine stops for re-service.</p></li><li class="cs-s"><span class="cs-n">06</span><h3>Downtime interlock</h3><p>A reason is required before restart and is locked once entered. Stoppages beyond about five minutes reach management.</p></li><li class="cs-s"><span class="cs-n">07</span><h3>SAP integration, one approval</h3><p>Work orders flow in from SAP and every part produced goes back. One approver verifies, and new employees are fetched from SAP on scan.</p></li><li class="cs-s"><span class="cs-n">08</span><h3>Energy per machine, shift and job</h3><p>Power use is captured by machine, shift and work order, so energy can be analysed against specific jobs.</p></li></ol>
-</div>
-</section>
-
-<section class="sec cv" aria-labelledby="s4">
-<div class="wrap">
-  <div class="shead fi"><p class="eb">Implementation process</p><h2 id="s4">One shift, end to end.</h2><div class="rule" aria-hidden="true"></div></div>
-  <ol class="cs-flow fi" style="--n:5"><li><b>Check in</b><span>The operator checks in and scans at the machine.</span></li><li><b>Run</b><span>The press runs and the machine counts every piece.</span></li><li><b>Stop</b><span>At a stoppage, a reason is selected before restart.</span></li><li><b>Coil</b><span>When a coil is nearly done, an alert says to load the next.</span></li><li><b>Report</b><span>The shift report is approved once and SAP is updated.</span></li></ol>
-</div>
-</section>
-
-<section class="sec" id="results" aria-labelledby="s5">
-<div class="wrap">
-  <div class="shead fi"><p class="eb">Results and business impact</p><h2 id="s5">What changed.</h2><div class="rule" aria-hidden="true"></div></div>
-  <div class="cs-stat fi"><b>5–6 → 1</b><p>people keying shift sheets into SAP, replaced by one approver who verifies the data M-Connect sends.</p></div>
-  <ul class="cs-res fi"><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span><b>Transparent</b>Actual output is visible shift by shift, with no room for adjustment.</span></li><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span><b>Accountable</b>Planning, tooling and maintenance delays are found and shown.</span></li><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span><b>Protected</b>Tool and coil life is tracked, and the machine stops at the tool limit.</span></li><li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span><b>In sync</b>Production flows to SAP with one approval, not hand entry.</span></li></ul>
-  <p class="cs-conc fi">For LGB’s Pongalur unit, M-Connect turned a fully manual stamping floor into a transparent, SAP-aligned operation. The plan, the machine and the record now tell one story.</p>
-  <p class="cs-src">Source: LGB Pongalur case study (v9).</p>
-</div>
-</section>
-
-<section class="sec cv" aria-labelledby="s6">
-<div class="wrap">
-  <div class="shead fi"><p class="eb">Relevant M-Connect capabilities</p><h2 id="s6">The parts of M-Connect behind this project.</h2><div class="rule" aria-hidden="true"></div></div>
-  <div class="grid4 fi"><a class="lcard" href="../../production-monitoring-software/"><h3>Production monitoring</h3><p>Machine-counted output, shift by shift.</p><span class="more">Learn more <span aria-hidden="true">→</span></span></a><a class="lcard" href="../../manufacturing-execution-system/"><h3>MES and work orders</h3><p>Work orders in from SAP, actuals back.</p><span class="more">Learn more <span aria-hidden="true">→</span></span></a><a class="lcard" href="../../industrial-iot-gateways/"><h3>HMI gateways</h3><p>Operator check-in and reason codes at the machine.</p><span class="more">Learn more <span aria-hidden="true">→</span></span></a><a class="lcard" href="../../oee-monitoring-software/"><h3>OEE and downtime</h3><p>Running, idle and off time with locked reasons.</p><span class="more">Learn more <span aria-hidden="true">→</span></span></a></div>
-</div>
-</section>
-
-<section class="sec" aria-labelledby="s7">
-<div class="wrap">
-  <div class="shead fi"><p class="eb">More case studies</p><h2 id="s7">Other challenges, other solutions.</h2><div class="rule" aria-hidden="true"></div></div>
+  <div class="shead fi"><p class="eb">More case studies</p><h2 id="s3">Other objectives, other plants.</h2><div class="rule" aria-hidden="true"></div></div>
   <div class="grid2 fi"><a class="lcard cs-card" href="../../case-studies/welding-machine-digital-monitoring/"><p class="eb">Equipment manufacturing · Welding</p><h3>Measuring Welding Machine Utilisation Through <span class="nw">Arc-On</span> Time Monitoring</h3><p class="cs-co">Bull Machines Pvt. Ltd.</p><span class="more">Read case study <span aria-hidden="true">→</span></span></a><a class="lcard cs-card" href="../../case-studies/automotive-component-traceability/"><p class="eb">Automotive castings</p><h3>Enabling Component Identification and Digital Traceability</h3><p class="cs-co">Doiter Castings Pvt. Ltd.</p><span class="more">Read case study <span aria-hidden="true">→</span></span></a></div>
 </div>
 </section>
@@ -126,8 +94,8 @@
 <div class="wrap">
   <div>
     <p class="eb">Request a demo</p>
-    <h2 id="sb">Have a similar challenge on your shop floor?</h2>
-    <p>Tell us about your machines and the problem you want to solve. We’ll show you how M-Connect would approach it.</p>
+    <h2 id="sb">Have a similar objective for your shop floor?</h2>
+    <p>Tell us about your machines and what you want to achieve. We’ll show you how M-Connect would approach it.</p>
     <div class="ctas">
       <a class="btn btn-p" href="../../request-demo/">Request a demo <span aria-hidden="true">→</span></a>
       <a class="btn btn-wa" href="https://wa.me/917418295779"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>WhatsApp us</a>
